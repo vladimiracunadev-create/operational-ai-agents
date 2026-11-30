@@ -13,7 +13,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Cambiado
 
-- Acciones de CI actualizadas y fijadas por SHA: `setup-python` 7.1.0, `upload-artifact` 7.0.2, `deploy-pages` 5.0.1 y `codeql-action` 4.39.1.
+- Acciones de CI actualizadas y fijadas por SHA: `setup-python` 7.1.0, `upload-artifact` 7.0.2, `deploy-pages` 5.0.1 y `codeql-action` 4.39.5.
 - Dependabot agrupa `codeql-action`: `init` y `analyze` deben subir en el mismo cambio.
 
 ### Corregido
