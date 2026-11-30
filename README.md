@@ -80,7 +80,7 @@ flowchart LR
 
 ## 📚 Catálogo
 
-**31 agentes operacionales**, agrupados por el tipo de trabajo del que responden: 21 sobre repositorios, formación, publicación, incidentes, seguridad, [contenidos y datos](#contenidos-y-datos) y [búsqueda de trabajo](#búsqueda-de-trabajo), más 10 de [control financiero de solo lectura](#control-auditoría-y-reconciliación-financiera). La fuente canónica es **[`catalog/agents.yaml`](catalog/agents.yaml)**: los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas, el mapa de decisión y la landing page se generan desde ahí, y CI rechaza cualquier divergencia.
+**31 agentes operacionales**, agrupados por el tipo de trabajo del que responden: 21 sobre repositorios, formación, publicación, incidentes, seguridad, [contenidos y datos](#contenidos-y-datos) y [búsqueda de trabajo](#búsqueda-de-trabajo), más 10 de [control financiero de solo lectura](#control-auditoría-y-reconciliación-financiera). La fuente canónica es **[`catalog/agents.yaml`](catalog/agents.yaml)**: los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas, los diagramas SVG y la landing page se generan desde ahí, y CI rechaza cualquier divergencia.
 
 ### ¿Cuál necesito?
 
@@ -499,15 +499,7 @@ Audita y mejora un perfil profesional público alojado en un servicio de tercero
 
 Un coordinador reparte la búsqueda entre especialistas. **Ninguno pide contraseñas, resuelve CAPTCHA ni envía postulaciones:** eso lo haces tú. Los datos se piden la primera vez y se guardan en una carpeta privada que eliges, fuera de este repositorio.
 
-```mermaid
-flowchart LR
-    C["🧳 job-search-coordinator"] --> P["🎯 candidate-profile-agent<br/>perfil.md"]
-    C --> A["📮 job-application-agent<br/>borradores y reportes"]
-    C --> V["🧐 independent-verification-agent<br/>segunda lectura"]
-    C --> H{{"👤 tú apruebas, inicias sesión y envías"}}
-    style C fill:#8957e5,color:#fff
-    style H fill:#bf8700,color:#fff
-```
+![Recorrido de izquierda a derecha: 1 tu perfil, 2 postulaciones, 3 segunda lectura, 4 tú apruebas y envías, 5 reportes; job-search-coordinator coordina los pasos](docs/assets/job-search-flow.svg)
 
 ```text
 tu-carpeta-privada/
@@ -1036,7 +1028,7 @@ Referencia completa con flags, endpoints y códigos de retorno en **[docs/CLI.md
 
 ### 🧬 Una sola fuente de verdad
 
-`catalog/agents.yaml` manda. De él se generan cuatro vistas por agente, **la landing page, la matriz de compatibilidad y el mapa de decisión**; editarlas a mano hace fallar la build:
+`catalog/agents.yaml` manda. De él se generan cuatro vistas por agente, **la landing page, la matriz de compatibilidad y dos diagramas SVG**; editarlas a mano hace fallar la build:
 
 ```mermaid
 flowchart LR
@@ -1046,7 +1038,7 @@ flowchart LR
     C --> R["README.md"]
     C --> S["site/index.html"]
     C --> X["docs/COMPATIBILITY_MATRIX.md"]
-    C --> D["docs/assets/decision-map.svg"]
+    C --> D["docs/assets/*.svg"]
     M & I & A & R & S & X & D --> V{{"sync --check<br/>en CI"}}
     V -->|drift| F["❌ build falla"]
     V -->|coherente| P["✅"]

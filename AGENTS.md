@@ -19,6 +19,7 @@
 | `site/index.html` | `render_landing` (landing publicada en Pages) |
 | `docs/COMPATIBILITY_MATRIX.md` | `render_compatibility_matrix` (catálogo **y** adaptadores) |
 | `docs/assets/decision-map.svg` | `render_decision_map` (catálogo y situaciones de `decision_map.py`) |
+| `docs/assets/job-search-flow.svg` | `render_job_flow` (catálogo y pasos de `job_flow.py`) |
 
 Para cambiarlos: modifica el catálogo, o el renderer en `src/operational_agents/render.py`, y ejecuta `operational-agents sync`.
 

@@ -8,6 +8,7 @@ from typing import Any
 from .catalog import load_catalog
 from .compatibility import render_compatibility_matrix
 from .decision_map import render_decision_map
+from .job_flow import render_job_flow
 from .render import render_agent_readme, render_claude, render_instructions
 from .site import render_landing, site_stats
 
@@ -43,6 +44,7 @@ def generated_doc_files(root: Path, catalog: dict[str, Any]) -> dict[Path, str]:
     return {
         root / "docs" / "COMPATIBILITY_MATRIX.md": render_compatibility_matrix(catalog),
         root / "docs" / "assets" / "decision-map.svg": render_decision_map(catalog),
+        root / "docs" / "assets" / "job-search-flow.svg": render_job_flow(catalog),
     }
 
 

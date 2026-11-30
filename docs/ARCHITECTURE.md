@@ -59,7 +59,7 @@ El dominio de control financiero añade una composición concreta —fuentes, he
 
 El catálogo es JSON compatible con YAML 1.2, para poder analizarlo con la biblioteca estándar de Python y sin dependencias.
 
-De él se generan **cuatro archivos por agente**, la landing page, la matriz de compatibilidad y el mapa de decisión:
+De él se generan **cuatro archivos por agente**, la landing page, la matriz de compatibilidad y dos diagramas SVG:
 
 ```mermaid
 flowchart LR
@@ -69,7 +69,7 @@ flowchart LR
     C --> R["README.md"]
     C --> S["site/index.html"]
     C --> X["docs/COMPATIBILITY_MATRIX.md"]
-    C --> D["docs/assets/decision-map.svg"]
+    C --> D["docs/assets/*.svg"]
     M & I & A & R & S & X & D --> Check{{"sync --check<br/>en CI"}}
     Check -->|drift| Fail["❌ build falla"]
     Check -->|coherente| Pass["✅"]

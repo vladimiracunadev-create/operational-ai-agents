@@ -1,0 +1,85 @@
+<!-- Generado por `operational-agents sync`. Edita job_flow.py o el catálogo, no este archivo. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="394" viewBox="0 0 900 394" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">Cómo funciona la búsqueda de trabajo</title>
+<desc id="descripcion">Cinco pasos de izquierda a derecha: perfil, postulaciones, segunda lectura, decisión de la persona y reportes, coordinados por job-search-coordinator.</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}.title{font-size:18px;font-weight:700}.step{font-size:14px;font-weight:700;text-anchor:middle}.body{font-size:12.5px;text-anchor:middle}.id{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;font-size:10.5px;fill:#57606a}.center{text-anchor:middle}.out{font-size:11px;font-weight:600;text-anchor:middle;fill:#0969da}.number{font-size:13px;font-weight:700;text-anchor:middle;fill:#ffffff}.icon{font-size:24px;text-anchor:middle}.band{font-size:13.5px;font-weight:600}.new{font-size:9.5px;font-weight:700;letter-spacing:.3px;text-anchor:middle;fill:#ffffff}.foot{font-size:12.5px;text-anchor:middle;fill:#57606a}</style>
+<rect width="900" height="394" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="16" y="29" class="title">Cómo funciona, de izquierda a derecha</text>
+<rect x="12" y="46" width="876" height="52" rx="8" fill="#ffffff" stroke="#8250df"/>
+<text x="42" y="81" class="icon">🧳</text>
+<text x="70" y="69" class="band">Coordina el recorrido y reúne tus decisiones en una sola cola</text>
+<text x="70" y="87" class="id">job-search-coordinator</text>
+<rect x="751" y="65" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="812" y="75" class="new">NUEVO · 2026-11-30</text>
+<path d="M91 98V116" stroke="#8250df" stroke-dasharray="3 3"/>
+<rect x="12" y="116" width="159" height="238" rx="10" fill="#ffffff" stroke="#8250df" stroke-width="1"/>
+<circle cx="32" cy="136" r="11" fill="#8250df"/>
+<text x="32" y="141" class="number">1</text>
+<text x="91" y="164" class="icon">🎯</text>
+<text x="91" y="192" class="step">Tu perfil</text>
+<text x="91" y="216" class="body">Pide tus datos una vez</text>
+<text x="91" y="233" class="body">y explora las fuentes</text>
+<text x="91" y="250" class="body">que autorices</text>
+<text x="91" y="280" class="id center">candidate-profile-agent</text>
+<text x="91" y="320" class="out">→ perfil.md</text>
+<rect x="30" y="330" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="91" y="340" class="new">NUEVO · 2026-11-30</text>
+<path d="M173 235H183" stroke="#57606a" stroke-width="2"/>
+<path d="M181 229L189 235L181 241Z" fill="#57606a"/>
+<path d="M270 98V116" stroke="#8250df" stroke-dasharray="3 3"/>
+<rect x="191" y="116" width="159" height="238" rx="10" fill="#ffffff" stroke="#8250df" stroke-width="1"/>
+<circle cx="211" cy="136" r="11" fill="#8250df"/>
+<text x="211" y="141" class="number">2</text>
+<text x="270" y="164" class="icon">📮</text>
+<text x="270" y="192" class="step">Postulaciones</text>
+<text x="270" y="216" class="body">Lee cada oferta,</text>
+<text x="270" y="233" class="body">la evalúa y redacta</text>
+<text x="270" y="250" class="body">el borrador</text>
+<text x="270" y="280" class="id center">job-application-agent</text>
+<text x="270" y="320" class="out">→ borradores</text>
+<rect x="209" y="330" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="270" y="340" class="new">NUEVO · 2026-11-30</text>
+<path d="M352 235H362" stroke="#57606a" stroke-width="2"/>
+<path d="M360 229L368 235L360 241Z" fill="#57606a"/>
+<path d="M449 98V116" stroke="#8250df" stroke-dasharray="3 3"/>
+<rect x="370" y="116" width="159" height="238" rx="10" fill="#ffffff" stroke="#8250df" stroke-width="1"/>
+<circle cx="390" cy="136" r="11" fill="#8250df"/>
+<text x="390" y="141" class="number">3</text>
+<text x="449" y="164" class="icon">🧐</text>
+<text x="449" y="192" class="step">Segunda lectura</text>
+<text x="449" y="216" class="body">Contrasta el borrador</text>
+<text x="449" y="233" class="body">con tu perfil en un</text>
+<text x="449" y="250" class="body">contexto aparte</text>
+<text x="449" y="280" class="id center">independent-</text>
+<text x="449" y="293" class="id center">verification-agent</text>
+<text x="449" y="320" class="out">→ observaciones</text>
+<rect x="388" y="330" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="449" y="340" class="new">NUEVO · 2026-11-30</text>
+<path d="M531 235H541" stroke="#57606a" stroke-width="2"/>
+<path d="M539 229L547 235L539 241Z" fill="#57606a"/>
+<rect x="549" y="116" width="159" height="238" rx="10" fill="#fff8c5" stroke="#9a6700" stroke-width="2"/>
+<circle cx="569" cy="136" r="11" fill="#9a6700"/>
+<text x="569" y="141" class="number">4</text>
+<text x="628" y="164" class="icon">👤</text>
+<text x="628" y="192" class="step">Tú decides</text>
+<text x="628" y="216" class="body">Apruebas, inicias</text>
+<text x="628" y="233" class="body">sesión, resuelves</text>
+<text x="628" y="250" class="body">el CAPTCHA y envías</text>
+<text x="628" y="320" class="out">→ tu confirmación</text>
+<path d="M710 235H720" stroke="#57606a" stroke-width="2"/>
+<path d="M718 229L726 235L718 241Z" fill="#57606a"/>
+<path d="M807 98V116" stroke="#8250df" stroke-dasharray="3 3"/>
+<rect x="728" y="116" width="159" height="238" rx="10" fill="#ffffff" stroke="#8250df" stroke-width="1"/>
+<circle cx="748" cy="136" r="11" fill="#8250df"/>
+<text x="748" y="141" class="number">5</text>
+<text x="807" y="164" class="icon">📮</text>
+<text x="807" y="192" class="step">Reportes</text>
+<text x="807" y="216" class="body">Registra lo que</text>
+<text x="807" y="233" class="body">confirmas y arma</text>
+<text x="807" y="250" class="body">los tres reportes</text>
+<text x="807" y="280" class="id center">job-application-agent</text>
+<text x="807" y="320" class="out">→ postulación·portal·fecha</text>
+<rect x="746" y="330" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="807" y="340" class="new">NUEVO · 2026-11-30</text>
+<text x="450" y="378" class="foot">Tus claves nunca pasan por un agente · todo se guarda en tu carpeta privada</text>
+</svg>

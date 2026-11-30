@@ -11,7 +11,7 @@
 | Competencia | Dónde se ve |
 |---|---|
 | Distinguir agente, skill, workflow y caso de negocio | [`docs/AGENT_CONTRACT.md`](docs/AGENT_CONTRACT.md) y la tabla comparativa del README |
-| Diseño por contrato con una sola fuente de verdad | `catalog/agents.yaml` y las siete vistas que se generan de él |
+| Diseño por contrato con una sola fuente de verdad | `catalog/agents.yaml` y las ocho vistas que se generan de él |
 | Modelado de permisos y autorización | tool allowlists, `permission_mode`, `isolation` y gates humanos |
 | Human-in-the-loop real | `approval_points` en los 31 agentes, con pruebas que verifican que existen |
 | Portabilidad sin acoplar el contrato | capa de runtime y de capacidades: el mismo agente con Claude Code o con ejecución humana, sin tocar su contrato |
@@ -22,7 +22,7 @@
 
 ## La decisión de diseño que lo resume
 
-Cuatro archivos por agente, la landing page, la matriz de compatibilidad y el mapa de decisión **se generan** desde el catálogo y del código. Editarlos a mano hace fallar la build.
+Cuatro archivos por agente, la landing page, la matriz de compatibilidad y dos diagramas SVG **se generan** desde el catálogo y del código. Editarlos a mano hace fallar la build.
 
 Eso convierte una promesa habitual —«la documentación está actualizada»— en una propiedad que el sistema garantiza. La documentación no puede contradecir al contrato porque no es una copia: es una proyección.
 

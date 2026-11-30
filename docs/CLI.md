@@ -78,6 +78,7 @@ Regenera las vistas derivadas del catálogo. Estos archivos se consideran genera
 | `site/index.html` | landing page publicada en GitHub Pages |
 | `docs/COMPATIBILITY_MATRIX.md` | resolución de cada agente contra cada runtime registrado |
 | `docs/assets/decision-map.svg` | mapa «¿Cuál necesito?» del README |
+| `docs/assets/job-search-flow.svg` | recorrido de la búsqueda de trabajo en el README |
 
 ```bash
 operational-agents sync           # escribe los archivos derivados
