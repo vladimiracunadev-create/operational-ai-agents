@@ -8,7 +8,7 @@
 
 ## Qué es un agente aquí
 
-Un agente **no** es un prompt largo ni un archivo de instrucciones. Es un **contrato declarado** en `catalog/agents.yaml` del que se derivan todas las demás vistas. El contrato responde cinco preguntas antes de que el agente haga nada:
+Un agente **no** es un prompt largo ni un archivo de instrucciones. Es un **contrato declarado** en `catalog/agents.yaml` del que se derivan todas las demás vistas. El contrato responde siete preguntas antes de que el agente haga nada:
 
 1. ¿De qué resultado responde? → `mission`
 2. ¿Cuándo se le delega a él y no a otro? → `delegate_when`
@@ -29,6 +29,7 @@ Un agente **no** es un prompt largo ni un archivo de instrucciones. Es un **cont
 | `icon` | emoji de la ficha |
 | `version` | versión del contrato del agente, independiente de la del repositorio |
 | `category` | dominio de trabajo |
+| `risk` | riesgo declarado de la misión; se muestra en las fichas y en la landing |
 | `color` | color en el runtime |
 
 ### Delegación

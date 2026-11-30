@@ -334,10 +334,11 @@ class RepositoryTests(unittest.TestCase):
         palabras = {"diez": 10, "once": 11, "doce": 12, "trece": 13, "catorce": 14, "veintitrés": 23}
         total = len(self.catalog["agents"])
         actual = self.catalog["repository_version"]
-        patron = re.compile(r"\b(\d{1,3}|" + "|".join(palabras) + r")\s+agentes\b", re.IGNORECASE)
+        patron = re.compile(r"\b(\d{1,3}|" + "|".join(palabras) + r")\s+(?:agentes|contratos)\b", re.IGNORECASE)
         otra_version = re.compile(r"\bv?\d+\.\d+\.\d+\b")
         wrong = []
-        for path in markdown_files():
+        plantillas = sorted((ROOT / ".github" / "ISSUE_TEMPLATE").glob("*.yml"))
+        for path in [*markdown_files(), *plantillas]:
             if path.name == "CHANGELOG.md":
                 continue  # un changelog es histórico por definición
             for number, line in outside_code_fences(path.read_text(encoding="utf-8")):
@@ -348,7 +349,7 @@ class RepositoryTests(unittest.TestCase):
                     value = palabras.get(match.lower())
                     value = int(match) if value is None and match.isdigit() else value
                     if value is not None and value != total:
-                        wrong.append(f"{path.relative_to(ROOT)}:{number} dice '{match} agentes'")
+                        wrong.append(f"{path.relative_to(ROOT)}:{number} dice '{match}' y el catálogo tiene {total}")
         self.assertEqual([], wrong)
 
     def test_agents_carry_no_personal_data(self):

@@ -80,7 +80,7 @@ flowchart LR
 
 ## 📚 Catálogo
 
-**23 agentes operacionales**, agrupados por el tipo de trabajo del que responden. La fuente canónica es **[`catalog/agents.yaml`](catalog/agents.yaml)**: los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas y la landing page se generan desde ahí, y CI rechaza cualquier divergencia.
+**23 agentes operacionales**, agrupados por el tipo de trabajo del que responden: 13 sobre repositorios, formación, publicación, incidentes y seguridad, más 10 de [control financiero de solo lectura](#control-auditoría-y-reconciliación-financiera). La fuente canónica es **[`catalog/agents.yaml`](catalog/agents.yaml)**: los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas y la landing page se generan desde ahí, y CI rechaza cualquier divergencia.
 
 ### ¿Cuál necesito?
 
@@ -919,7 +919,7 @@ Criterios de aceptación completos en **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 | 🗂️ [docs/README.md](docs/README.md) | Índice de la documentación · por dónde empezar según lo que busques |
 | 📦 [INSTALL.md](INSTALL.md) | Instalación por usuario y por proyecto · actualización · problemas frecuentes |
 | 🛠 [docs/CLI.md](docs/CLI.md) | Los dieciséis comandos · flags, endpoints y códigos de retorno |
-| 📜 [docs/AGENT_CONTRACT.md](docs/AGENT_CONTRACT.md) | Qué declara un agente campo a campo · las diez invariantes |
+| 📜 [docs/AGENT_CONTRACT.md](docs/AGENT_CONTRACT.md) | Qué declara un agente campo a campo · las doce invariantes |
 | 🏛 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Límites del sistema · fuente de verdad · flujo de mutación |
 | 🔐 [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md) | Amenazas, controles y gates · qué garantía cubre cada prueba |
 | ✅ [docs/EVALUATION.md](docs/EVALUATION.md) | Las seis capas · qué demuestra y qué **no** demuestra cada una |
@@ -930,6 +930,7 @@ Criterios de aceptación completos en **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 | 🧭 [docs/COMPATIBILITY_MATRIX.md](docs/COMPATIBILITY_MATRIX.md) | Qué agente opera bajo qué runtime **(generado)** |
 | 🤖 [docs/CLAUDE_CODE.md](docs/CLAUDE_CODE.md) | Frontmatter generado · instalación sin pisar tus propios agentes |
 | 🧩 [docs/SKILLS_INTEGRATION.md](docs/SKILLS_INTEGRATION.md) | Integración opcional con el toolkit · skill vs agente |
+| 💰 [docs/FINANCIAL_CONTROL_AGENTS.md](docs/FINANCIAL_CONTROL_AGENTS.md) | Control financiero · frontera de autoridad, especialistas y mensajes |
 | 📋 [CHANGELOG.md](CHANGELOG.md) | Historial de versiones (Keep a Changelog + SemVer) |
 | 🗺 [ROADMAP.md](ROADMAP.md) | Próximos hitos y no-objetivos explícitos |
 | 🤝 [CONTRIBUTING.md](CONTRIBUTING.md) | Cómo proponer un agente nuevo · criterios de aceptación |
@@ -966,6 +967,8 @@ Resumen — versión completa con no-objetivos en [ROADMAP.md](ROADMAP.md).
 - [x] 🧮 Modelo de capacidades y efectos, con `SUPPORTED` · `DEGRADED` · `UNSUPPORTED` · `BLOCKED`
 - [x] 🧭 [Matriz de compatibilidad](docs/COMPATIBILITY_MATRIX.md) generada desde el código, sin drift posible
 - [x] 📦 Sobre de evidencia portable, comparable entre runtimes
+
+**Sin publicar · ya en `main`** — 💰 diez especialistas de [control financiero](docs/FINANCIAL_CONTROL_AGENTS.md) de solo lectura; el catálogo pasa de 13 a 23.
 
 **v0.4.0 · uso real y evidencia:**
 

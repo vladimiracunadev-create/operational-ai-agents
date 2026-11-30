@@ -1,6 +1,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -91,8 +92,8 @@ def serve(root: Path, host: str, port: int) -> None:
     server = build_server(root, host, port)
     print(f"Control center: http://{host}:{server.server_port}", flush=True)
     try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
+        # Ctrl+C es la forma normal de detener el panel, no un error.
+        with contextlib.suppress(KeyboardInterrupt):
+            server.serve_forever()
     finally:
         server.server_close()

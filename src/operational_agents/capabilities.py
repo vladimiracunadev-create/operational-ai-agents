@@ -130,7 +130,7 @@ def unmapped_tools(tools: Sequence[str]) -> tuple[str, ...]:
 def declared_capabilities(agent: Mapping[str, Any]) -> dict[str, list[str]] | None:
     """Bloque `capabilities` del catálogo, si el agente lo declara.
 
-    El campo es opcional a propósito: los trece agentes del catálogo derivan sus
+    El campo es opcional a propósito: los agentes del catálogo derivan sus
     capacidades de las tools, y añadir el bloque no cambia su comportamiento.
     """
     block = agent.get("capabilities")

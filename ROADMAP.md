@@ -15,6 +15,11 @@
 - [x] Políticas de seguridad verificadas por pruebas y modelo de madurez honesto.
 - [x] CI multiplataforma, CodeQL y landing page publicada.
 
+## v0.2 — publicación y formación ✅
+
+- [x] `curriculum-evolution-agent` y `portfolio-publication-agent`: el catálogo suma dos especialistas.
+- [x] Cada fase explicada en `phase_details` y revisión completa de la documentación.
+
 ## v0.3 — portabilidad ✅
 
 El contrato deja de estar atado a un único ejecutor, sin que ninguna modalidad anterior deje de funcionar.
@@ -29,6 +34,17 @@ El contrato deja de estar atado a un único ejecutor, sin que ninguna modalidad 
 > [!NOTE]
 > La matriz demuestra que **el contrato encaja**, no que la ejecución cumpla la misión. Eso pertenece al hito siguiente y exige evidencia.
 
+## Control financiero — contratos implementados ✅ · sin publicar
+
+- [x] Diez especialistas de conciliación, IAM, wallets, blockchain, trading, evidencia, timeline, causa raíz, cumplimiento y reporte ejecutivo.
+- [x] Tools de solo lectura y denegación verificable de claves privadas, acciones financieras y mutación productiva.
+- [x] Mensajes estructurados para hallazgos, evidencia y decisión humana.
+- [x] Eventos de observabilidad con duración, confianza, evidencia y decisión.
+- [x] Escenarios deterministas de operación normal, error, ausencia, operación no autorizada, duplicado y falso positivo.
+
+> [!NOTE]
+> `IMPLEMENTED` acredita integridad del contrato y sus evaluaciones, no operación financiera real ni cumplimiento regulatorio observado.
+
 ## v0.4 — uso real y evidencia
 
 El salto que de verdad importa: hoy ningún agente ha demostrado resolver una misión real.
@@ -40,17 +56,6 @@ El salto que de verdad importa: hoy ningún agente ha demostrado resolver una mi
 
 > [!NOTE]
 > Este hito no se cierra escribiendo documentación. Se cierra con casos revisados en `evidence/case-studies/`, uno por agente promovido.
-
-## Control financiero — contratos implementados ✅
-
-- [x] Diez especialistas de conciliación, IAM, wallets, blockchain, trading, evidencia, timeline, causa raíz, cumplimiento y reporte ejecutivo.
-- [x] Tools de solo lectura y denegación verificable de claves privadas, acciones financieras y mutación productiva.
-- [x] Mensajes estructurados para hallazgos, evidencia y decisión humana.
-- [x] Eventos de observabilidad con duración, confianza, evidencia y decisión.
-- [x] Escenarios deterministas de operación normal, error, ausencia, operación no autorizada, duplicado y falso positivo.
-
-> [!NOTE]
-> `IMPLEMENTED` acredita integridad del contrato y sus evaluaciones, no operación financiera real ni cumplimiento regulatorio observado.
 
 ## v0.5 — integraciones
 

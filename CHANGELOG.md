@@ -11,6 +11,19 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - Observabilidad ampliada con herramienta, referencias de entrada, salida, duración, confianza, evidencia y decisión humana.
 - Escenarios deterministas para operación normal, errores, transacciones faltantes, operaciones no autorizadas, duplicados y falsos positivos.
 
+### Cambiado
+
+- Acciones de CI actualizadas y fijadas por SHA: `setup-python` 7.1.0, `upload-artifact` 7.0.2, `deploy-pages` 5.0.1 y `codeql-action` 4.39.1.
+- Dependabot agrupa `codeql-action`: `init` y `analyze` deben subir en el mismo cambio.
+
+### Corregido
+
+- Afirmaciones desactualizadas tras ampliar el catálogo: la plantilla de propuesta hablaba de diez agentes, la arquitectura de trece contratos y el índice del README de diez invariantes.
+- El roadmap incorpora el hito `v0.2` y ordena el bloque financiero; el README lo declara sin publicar e indexa su documento.
+- El modelo de seguridad ya no afirma que `scope_expansion` cubra a todos los agentes que pueden ampliar alcance.
+- La prueba de conteos revisa también «contratos» y las plantillas de issues.
+- Dos notas de CodeQL en el panel local y en las pruebas.
+
 ### Seguridad
 
 - Todos los agentes financieros son de solo lectura: deniegan `Write`, `Edit`, `Bash`, claves privadas, acciones financieras y mutación productiva.

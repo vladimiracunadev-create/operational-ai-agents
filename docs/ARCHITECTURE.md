@@ -105,7 +105,7 @@ stateDiagram-v2
 | Núcleo con solo la biblioteca estándar | instalación simple y superficie de supply chain mínima | sin comodidades de librerías externas |
 | Sin API obligatoria | contratos y evaluaciones deben funcionar offline y sin costo | las capas de modelo quedan fuera de CI |
 | Claude Code como primer adaptador | es el runtime que soporta contexto separado, permisos, gates y aislamiento | portabilidad demostrada en un solo runtime autónomo |
-| Capacidades derivadas de las tools | añadir la capa no obliga a reescribir trece contratos | la declaración explícita queda como opción, no como norma |
+| Capacidades derivadas de las tools | añadir la capa no obligó a reescribir los contratos existentes | la declaración explícita queda como opción, no como norma |
 | Resolución ciega al entorno | la matriz de compatibilidad da lo mismo en cualquier máquina | no refleja lo que hay instalado; para eso está `doctor` |
 | Sin fallback automático entre runtimes | cambiar en silencio de local a nube enviaría datos fuera sin autorización | quien ejecuta debe elegir el runtime a mano |
 | Skills opcionales | el agente no puede depender de un toolkit externo | menos capacidad si no está instalado |

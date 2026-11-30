@@ -56,7 +56,7 @@
 
 ---
 
-## Tres ideas que atraviesan todo el proyecto
+## Cuatro ideas que atraviesan todo el proyecto
 
 **Acceso no es autorización.** Que un agente pueda leer un repositorio no le permite publicar, desplegar, borrar ni rotar credenciales. Cada una de esas acciones tiene un gate humano explícito y una aprobación acotada no habilita las fases siguientes.
 

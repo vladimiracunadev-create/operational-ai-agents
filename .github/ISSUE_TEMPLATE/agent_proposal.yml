@@ -34,7 +34,7 @@ body:
     id: overlap
     attributes:
       label: Solapamiento con el catálogo actual
-      description: Explica por qué ninguno de los diez agentes existentes cubre esta misión.
+      description: Explica por qué ninguno de los agentes del catálogo cubre esta misión.
     validations:
       required: true
   - type: textarea

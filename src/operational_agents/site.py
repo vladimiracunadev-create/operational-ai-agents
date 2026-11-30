@@ -115,7 +115,7 @@ def render_landing(catalog: dict[str, Any], stats: dict[str, int]) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Operational AI Agents · agentes operativos con evidencia verificable</title>
-<meta name="description" content="Colección de {stats['agentes']} agentes operativos reutilizables: reciben una misión completa, respetan gates humanos y entregan evidencia verificable. Contratos versionados y adaptador para Claude Code.">
+<meta name="description" content="Colección de {stats['agentes']} agentes operativos reutilizables: reciben una misión completa, respetan gates humanos y entregan evidencia verificable. Contratos versionados, adaptador para Claude Code y ejecución humana asistida.">
 <link rel="canonical" href="https://vladimiracunadev-create.github.io/operational-ai-agents/">
 <link rel="icon" href="{FAVICON}">
 <meta property="og:type" content="website">

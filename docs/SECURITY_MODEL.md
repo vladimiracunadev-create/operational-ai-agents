@@ -18,7 +18,7 @@ Que un agente pueda leer un repositorio, listar credenciales o alcanzar un endpo
 |---|---|
 | El agente interpreta acceso técnico como permiso | `approval_points` obligatorios y fases de inspección antes de mutar |
 | Un agente aprueba en nombre del usuario | ningún gate puede satisfacerse con la salida de otro agente |
-| Escalada silenciosa de alcance | `scope_expansion` es un gate en todos los agentes que pueden ampliarlo |
+| Escalada silenciosa de alcance | gate `scope_expansion` en los contratos que lo declaran; el resto reserva gates propios de su dominio y acota con `non_goals` |
 | Mutación sin comprensión previa | el contrato exige inspección y plan antes de la fase de implementación |
 | Cambios que contaminan la copia de trabajo | `isolation: worktree` en todo agente que escribe |
 | Secretos filtrados en trazas | evidencia opt-in y redacción antes de persistir |
@@ -71,6 +71,7 @@ Aparecen en `approval_points` y el agente debe detenerse **antes** de la acción
 Declarados explícitamente, porque un modelo de seguridad que solo enumera sus fortalezas es propaganda:
 
 - **El panel local no implementa autenticación.** Está pensado para loopback y no debe exponerse a Internet.
+- **No todos los contratos declaran `scope_expansion`.** Qué decisiones se reservan en cada agente se lee en sus `approval_points`.
 - **La redacción de secretos es heurística.** Reduce el riesgo de filtración accidental; no sustituye la revisión humana antes de publicar evidencia.
 - **Las garantías cubren esta CLI y estos contratos**, no el comportamiento del modelo dentro del runtime, que depende de los permisos que el propio runtime aplique.
 - **`isolation: worktree` aísla archivos, no efectos externos.** Un comando que llama a un servicio remoto sale del aislamiento.

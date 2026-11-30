@@ -15,8 +15,8 @@ import subprocess
 import sys
 import threading
 import unittest
+import unittest.mock as mock
 from pathlib import Path
-from unittest import mock
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
