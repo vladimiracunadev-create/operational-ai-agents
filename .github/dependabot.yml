@@ -8,3 +8,8 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+    groups:
+      # init y analyze deben subir juntas: por separado CodeQL falla.
+      codeql:
+        patterns:
+          - "github/codeql-action*"
