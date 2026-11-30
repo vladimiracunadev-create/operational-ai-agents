@@ -147,6 +147,15 @@ class RepositoryTests(unittest.TestCase):
                 self.assertNotIn(tool, agent["tools"], aid)
                 self.assertIn(tool, agent["disallowed_tools"], aid)
 
+    def test_decision_map_places_every_agent_once(self):
+        """Un agente sin situación en el mapa es un agente que nadie sabe elegir."""
+        from operational_agents.decision_map import mapped_agents
+
+        self.assertEqual(sorted(self.agents), sorted(mapped_agents()))
+        svg = (ROOT / "docs" / "assets" / "decision-map.svg").read_text(encoding="utf-8")
+        for aid in self.agents:
+            self.assertIn(f">{aid}</text>", svg, aid)
+
     def test_ids_unique_and_valid(self):
         ids = list(self.agents)
         self.assertEqual(len(ids), len(set(ids)))

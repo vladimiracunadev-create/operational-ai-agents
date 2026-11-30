@@ -77,6 +77,7 @@ Regenera las vistas derivadas del catálogo. Estos archivos se consideran genera
 | `agents/<id>/README.md` | ficha humana del contrato |
 | `site/index.html` | landing page publicada en GitHub Pages |
 | `docs/COMPATIBILITY_MATRIX.md` | resolución de cada agente contra cada runtime registrado |
+| `docs/assets/decision-map.svg` | mapa «¿Cuál necesito?» del README |
 
 ```bash
 operational-agents sync           # escribe los archivos derivados

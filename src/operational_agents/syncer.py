@@ -7,6 +7,7 @@ from typing import Any
 
 from .catalog import load_catalog
 from .compatibility import render_compatibility_matrix
+from .decision_map import render_decision_map
 from .render import render_agent_readme, render_claude, render_instructions
 from .site import render_landing, site_stats
 
@@ -39,7 +40,10 @@ def generated_doc_files(root: Path, catalog: dict[str, Any]) -> dict[Path, str]:
     y sin consultar el entorno: así el documento no puede afirmar una
     compatibilidad que el código no sostenga, ni cambiar según la máquina.
     """
-    return {root / "docs" / "COMPATIBILITY_MATRIX.md": render_compatibility_matrix(catalog)}
+    return {
+        root / "docs" / "COMPATIBILITY_MATRIX.md": render_compatibility_matrix(catalog),
+        root / "docs" / "assets" / "decision-map.svg": render_decision_map(catalog),
+    }
 
 
 def sync(root: Path, check: bool = False) -> list[str]:

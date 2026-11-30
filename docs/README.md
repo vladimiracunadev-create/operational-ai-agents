@@ -62,7 +62,7 @@
 
 **Evidencia sobre apariencia.** Una afirmación sin comando, archivo o fuente que la respalde es una hipótesis, y se etiqueta como tal. Por eso ningún agente se declara productivo por tener un Markdown válido.
 
-**Una sola fuente de verdad.** `catalog/agents.yaml` manda. Los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas de cada agente, la landing page y la matriz de compatibilidad se generan desde ahí, y CI rechaza cualquier divergencia.
+**Una sola fuente de verdad.** `catalog/agents.yaml` manda. Los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas de cada agente, la landing page, la matriz de compatibilidad y el mapa de decisión se generan desde ahí, y CI rechaza cualquier divergencia.
 
 **Agente ≠ runtime.** El contrato describe una misión; ejecutarla es problema de un adaptador. Por eso el mismo agente funciona con Claude Code o preparado para que lo ejecute una persona, sin cambiar una línea de su contrato.
 

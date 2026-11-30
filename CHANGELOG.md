@@ -8,6 +8,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 - Cinco agentes: `repository-documentation-agent`, `content-audit-agent`, `content-correction-agent`, `independent-verification-agent` y `data-rights-audit-agent`, con 15 evaluaciones.
 - Prueba que mantiene sin herramientas de edición a quienes auditan o verifican.
+- Mapa «¿Cuál necesito?» como SVG compacto generado desde el catálogo, en lugar del diagrama Mermaid del README.
 - Familia de diez agentes de control financiero para conciliación, IAM, wallets, blockchain, trading, evidencia, cronología, causa raíz, cumplimiento y reporte ejecutivo.
 - Contratos estructurados compartidos para hallazgos y referencias inmutables de evidencia.
 - Observabilidad ampliada con herramienta, referencias de entrada, salida, duración, confianza, evidencia y decisión humana.

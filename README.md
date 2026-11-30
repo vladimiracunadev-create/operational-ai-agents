@@ -15,7 +15,7 @@ Trabajadores digitales que reciben una **misión completa** — ingeniería, pro
 [![Platforms](https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-555?logo=linux&logoColor=white)](#-instalación)
 [![CI](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/codeql.yml)
-[![Tests](https://img.shields.io/badge/tests-83-brightgreen?logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/tests-84-brightgreen?logo=pytest&logoColor=white)](tests/)
 [![Evals](https://img.shields.io/badge/evals_deterministas-84-2da44e)](docs/EVALUATION.md)
 [![Maturity](https://img.shields.io/badge/madurez-IMPLEMENTED-1f6feb)](docs/MATURITY_MODEL.md)
 [![Supply chain](https://img.shields.io/badge/supply%20chain-0%20deps%20%C2%B7%20SHA%20pinned-2da44e?logo=shieldsdotio&logoColor=white)](SECURITY.md)
@@ -80,58 +80,13 @@ flowchart LR
 
 ## 📚 Catálogo
 
-**28 agentes operacionales**, agrupados por el tipo de trabajo del que responden: 18 sobre repositorios, formación, publicación, incidentes, seguridad, [contenidos y datos](#contenidos-y-datos), más 10 de [control financiero de solo lectura](#control-auditoría-y-reconciliación-financiera). La fuente canónica es **[`catalog/agents.yaml`](catalog/agents.yaml)**: los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas y la landing page se generan desde ahí, y CI rechaza cualquier divergencia.
+**28 agentes operacionales**, agrupados por el tipo de trabajo del que responden: 18 sobre repositorios, formación, publicación, incidentes, seguridad, [contenidos y datos](#contenidos-y-datos), más 10 de [control financiero de solo lectura](#control-auditoría-y-reconciliación-financiera). La fuente canónica es **[`catalog/agents.yaml`](catalog/agents.yaml)**: los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas, el mapa de decisión y la landing page se generan desde ahí, y CI rechaza cualquier divergencia.
 
 ### ¿Cuál necesito?
 
 Empieza por lo que tienes delante, no por lo que el agente sabe hacer. Cada ficha abre con **tres casos trabajados**: el contexto concreto, el mensaje literal que le escribes, lo que hace paso a paso y la forma exacta de lo que te devuelve.
 
-```mermaid
-flowchart LR
-    S(["¿Qué tienes delante?"]) --> C["💻 código que ya existe"]
-    S --> D["📤 algo que se publica"]
-    S --> F["🎓 formación"]
-    S --> Q["🧾 contenidos y datos"]
-    S --> I["🚨 algo que falló"]
-    S --> M["🎛️ una misión que cruza todo"]
-    S --> R["💰 supervisión financiera"]
-
-    C --> C1["no sé si dice la verdad<br/>repository-evolution-agent"]
-    C --> C2["corre sobre tecnología muerta<br/>legacy-modernization-agent"]
-    C --> C3["es un producto a medias<br/>product-evolution-agent"]
-    C --> C4["la doc no cuadra con el código<br/>documentation-coherence-agent"]
-    C --> C5["nadie lo ha documentado<br/>repository-documentation-agent"]
-
-    D --> D1["una versión por publicar<br/>release-governance-agent"]
-    D --> D2["muchos repos sin orden<br/>portfolio-curator-agent"]
-    D --> D3["un sitio desactualizado<br/>portfolio-publication-agent"]
-    D --> D4["un perfil profesional<br/>professional-profile-agent"]
-
-    F --> F1["todavía no existe<br/>learning-program-architect"]
-    F --> F2["existe y envejeció<br/>curriculum-evolution-agent"]
-
-    Q --> Q1["hay que encontrar errores<br/>content-audit-agent"]
-    Q --> Q2["hay errores por corregir<br/>content-correction-agent"]
-    Q --> Q3["falta una segunda lectura<br/>independent-verification-agent"]
-    Q --> Q4["datos antes de publicar<br/>data-rights-audit-agent"]
-
-    I --> I1["un incidente sin causa clara<br/>incident-root-cause-agent"]
-    I --> I2["hallazgos de seguridad<br/>security-remediation-agent"]
-
-    M --> M1["varios especialistas a la vez<br/>repository-maintenance-coordinator"]
-
-    R --> R1["conciliación · IAM · wallets · chain"]
-    R --> R2["trading · evidencia · timeline · RCA"]
-    R --> R3["cumplimiento · reporte ejecutivo"]
-
-    style S fill:#1f6feb,color:#fff
-    style C fill:#21262d,color:#fff
-    style D fill:#21262d,color:#fff
-    style F fill:#21262d,color:#fff
-    style Q fill:#21262d,color:#fff
-    style I fill:#21262d,color:#fff
-    style M fill:#21262d,color:#fff
-```
+![Mapa para elegir agente según tu situación: código que ya existe, algo que se publica, contenidos y datos, formación, algo que falló, supervisión financiera y coordinación](docs/assets/decision-map.svg)
 
 > [!TIP]
 > Si dudas entre dos, elige el que describa tu **situación**, no el que suene más potente. Un agente que no encaja te devuelve `NO_CHANGE` con el motivo, que también es información.
@@ -955,7 +910,7 @@ Referencia completa con flags, endpoints y códigos de retorno en **[docs/CLI.md
 
 ### 🧬 Una sola fuente de verdad
 
-`catalog/agents.yaml` manda. De él se generan cuatro vistas por agente, **la landing page y la matriz de compatibilidad**; editarlas a mano hace fallar la build:
+`catalog/agents.yaml` manda. De él se generan cuatro vistas por agente, **la landing page, la matriz de compatibilidad y el mapa de decisión**; editarlas a mano hace fallar la build:
 
 ```mermaid
 flowchart LR
@@ -965,7 +920,8 @@ flowchart LR
     C --> R["README.md"]
     C --> S["site/index.html"]
     C --> X["docs/COMPATIBILITY_MATRIX.md"]
-    M & I & A & R & S & X --> V{{"sync --check<br/>en CI"}}
+    C --> D["docs/assets/decision-map.svg"]
+    M & I & A & R & S & X & D --> V{{"sync --check<br/>en CI"}}
     V -->|drift| F["❌ build falla"]
     V -->|coherente| P["✅"]
     style C fill:#1f6feb,color:#fff
