@@ -15,6 +15,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Cambiado
 
+- `repository-maintenance-coordinator` 0.2.0 puede delegar también en los cinco agentes de documentación, contenidos y datos, y exige que la verificación ocurra en un contexto distinto del autor.
 - Acciones de CI actualizadas y fijadas por SHA: `setup-python` 7.1.0, `upload-artifact` 7.0.2, `deploy-pages` 5.0.1 y `codeql-action` 4.39.5.
 - Dependabot agrupa `codeql-action`: `init` y `analyze` deben subir en el mismo cambio.
 

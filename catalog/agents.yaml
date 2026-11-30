@@ -1281,12 +1281,12 @@
       "id": "repository-maintenance-coordinator",
       "name": "Repository Maintenance Coordinator",
       "icon": "🎛️",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "IMPLEMENTED",
       "category": "multi-agent-coordination",
       "risk": "medium",
       "description": "Coordina especialistas para una misión de mantenimiento amplia, conserva decisiones humanas y consolida una entrega verificable.",
-      "delegate_when": "Úsalo cuando una tarea cruza coherencia documental, seguridad, evolución, modernización o release y necesita varios especialistas.",
+      "delegate_when": "Úsalo cuando una tarea cruza documentación, seguridad, evolución, modernización, release, calidad de contenidos o derechos de datos y necesita varios especialistas.",
       "mission": "Descomponer una misión transversal, delegar solo lo necesario, resolver dependencias y entregar una visión unificada sin diluir responsabilidades.",
       "tools": [
         "Read",
@@ -1294,7 +1294,7 @@
         "Grep",
         "Bash",
         "Skill",
-        "Agent(repository-evolution-agent, documentation-coherence-agent, security-remediation-agent, release-governance-agent, legacy-modernization-agent)"
+        "Agent(repository-evolution-agent, documentation-coherence-agent, security-remediation-agent, release-governance-agent, legacy-modernization-agent, repository-documentation-agent, content-audit-agent, content-correction-agent, independent-verification-agent, data-rights-audit-agent)"
       ],
       "disallowed_tools": [
         "Edit",
@@ -1354,6 +1354,7 @@
         "Determinar si un solo agente puede resolver la misión antes de delegar.",
         "Asignar a cada especialista un objetivo, límites, entradas y formato de salida.",
         "Evitar que dos agentes editen la misma superficie simultáneamente.",
+        "Encargar la verificación a un contexto distinto del que escribió lo verificado.",
         "Reconciliar conclusiones contradictorias usando evidencia, no votación.",
         "Consolidar aprobaciones humanas en una cola explícita.",
         "Entregar un único informe con trazabilidad hacia cada resultado especialista."

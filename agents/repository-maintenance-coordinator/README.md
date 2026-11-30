@@ -4,7 +4,7 @@
 
 > Coordina especialistas para una misión de mantenimiento amplia, conserva decisiones humanas y consolida una entrega verificable.
 
-[![estado](https://img.shields.io/badge/estado-IMPLEMENTED-1f6feb)](../../docs/MATURITY_MODEL.md) [![riesgo](https://img.shields.io/badge/riesgo-medium-d29922)](../../docs/SECURITY_MODEL.md) [![version](https://img.shields.io/badge/version-0.1.0-8957e5)](../../CHANGELOG.md) [![permisos](https://img.shields.io/badge/permisos-plan-0969da)](../../docs/SECURITY_MODEL.md)
+[![estado](https://img.shields.io/badge/estado-IMPLEMENTED-1f6feb)](../../docs/MATURITY_MODEL.md) [![riesgo](https://img.shields.io/badge/riesgo-medium-d29922)](../../docs/SECURITY_MODEL.md) [![version](https://img.shields.io/badge/version-0.2.0-8957e5)](../../CHANGELOG.md) [![permisos](https://img.shields.io/badge/permisos-plan-0969da)](../../docs/SECURITY_MODEL.md)
 
 [Ejemplos](#ejemplos-de-uso) · [Mapa](#mapa-de-la-misión) · [Flujo](#flujo-operativo) · [Ficha](#ficha-técnica) · [Contrato](#contrato-de-entrega) · [Permisos](#permisos-y-aprobaciones) · [Instalación](#instalación)
 
@@ -19,7 +19,7 @@ Descomponer una misión transversal, delegar solo lo necesario, resolver depende
 
 ## Cuándo delegarle trabajo
 
-Úsalo cuando una tarea cruza coherencia documental, seguridad, evolución, modernización o release y necesita varios especialistas.
+Úsalo cuando una tarea cruza documentación, seguridad, evolución, modernización, release, calidad de contenidos o derechos de datos y necesita varios especialistas.
 
 ## Ejemplos de uso
 
@@ -170,7 +170,7 @@ Cada fase deja evidencia antes de habilitar la siguiente. Ninguna fase posterior
 |---|---|
 | Identificador | `repository-maintenance-coordinator` |
 | Categoría | `multi-agent-coordination` |
-| Versión | `0.1.0` |
+| Versión | `0.2.0` |
 | Estado honesto | `IMPLEMENTED` |
 | Riesgo | `medium` |
 | Modo de permisos | `plan` |
@@ -201,6 +201,7 @@ Cada fase deja evidencia antes de habilitar la siguiente. Ninguna fase posterior
 - Determinar si un solo agente puede resolver la misión antes de delegar.
 - Asignar a cada especialista un objetivo, límites, entradas y formato de salida.
 - Evitar que dos agentes editen la misma superficie simultáneamente.
+- Encargar la verificación a un contexto distinto del que escribió lo verificado.
 - Reconciliar conclusiones contradictorias usando evidencia, no votación.
 - Consolidar aprobaciones humanas en una cola explícita.
 - Entregar un único informe con trazabilidad hacia cada resultado especialista.
@@ -233,7 +234,7 @@ Cada fase deja evidencia antes de habilitar la siguiente. Ninguna fase posterior
 
 | Superficie | Valor |
 |---|---|
-| Tools permitidas | `Read` `Glob` `Grep` `Bash` `Skill` `Agent(repository-evolution-agent, documentation-coherence-agent, security-remediation-agent, release-governance-agent, legacy-modernization-agent)` |
+| Tools permitidas | `Read` `Glob` `Grep` `Bash` `Skill` `Agent(repository-evolution-agent, documentation-coherence-agent, security-remediation-agent, release-governance-agent, legacy-modernization-agent, repository-documentation-agent, content-audit-agent, content-correction-agent, independent-verification-agent, data-rights-audit-agent)` |
 | Tools denegadas | `Edit` `Write` |
 
 El agente se detiene y pide una decisión humana explícita antes de:
