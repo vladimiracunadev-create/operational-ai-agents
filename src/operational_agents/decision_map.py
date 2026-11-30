@@ -71,6 +71,17 @@ HEADER_HEIGHT = 34
 ROW_HEIGHT = 42
 BANNER_HEIGHT = 56
 
+STYLE = (
+    "<style>"
+    "text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}"
+    ".title{font-size:18px;font-weight:700}"
+    ".header{font-size:14px;font-weight:700;fill:#ffffff}"
+    ".need{font-size:13.5px;font-weight:600}"
+    ".id{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;font-size:11px;fill:#57606a}"
+    ".icon{font-size:16px}"
+    "</style>"
+)
+
 
 def mapped_agents() -> list[str]:
     """Identificadores presentes en el mapa, en orden de lectura."""
@@ -109,14 +120,7 @@ def render_decision_map(catalog: dict[str, Any]) -> str:
         'role="img" aria-labelledby="titulo descripcion">',
         '<title id="titulo">¿Cuál necesito?</title>',
         f'<desc id="descripcion">Los {len(agents)} agentes del catálogo agrupados por la situación que atienden.</desc>',
-        "<style>"
-        "text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}"
-        ".title{font-size:18px;font-weight:700}"
-        ".header{font-size:14px;font-weight:700;fill:#ffffff}"
-        ".need{font-size:13.5px;font-weight:600}"
-        ".id{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;font-size:11px;fill:#57606a}"
-        ".icon{font-size:16px}"
-        "</style>",
+        STYLE,
         f'<rect width="{WIDTH}" height="{height}" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>',
         _text(MARGIN + 4, 29, "¿Qué tienes delante?", "title"),
     ]
