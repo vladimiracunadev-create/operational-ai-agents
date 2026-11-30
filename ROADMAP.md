@@ -45,6 +45,13 @@ El contrato deja de estar atado a un único ejecutor, sin que ninguna modalidad 
 > [!NOTE]
 > `IMPLEMENTED` acredita integridad del contrato y sus evaluaciones, no operación financiera real ni cumplimiento regulatorio observado.
 
+## Documentación, contenidos y datos — contratos implementados ✅ · posterior a v0.3
+
+- [x] Documentación de un repositorio desde cero, con evidencia y límites declarados.
+- [x] Auditoría y corrección de contenidos, con aprobación humana antes de escribir.
+- [x] Verificación en un contexto distinto del que escribió.
+- [x] Auditoría de licencias, texto de terceros y datos personales, sin asesoría legal.
+
 ## v0.4 — uso real y evidencia
 
 El salto que de verdad importa: hoy ningún agente ha demostrado resolver una misión real.

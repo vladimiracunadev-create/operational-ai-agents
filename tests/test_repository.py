@@ -38,6 +38,8 @@ FINANCIAL_AGENT_IDS = {
     "executive-reporting-agent",
 }
 
+REVIEW_AGENT_IDS = {"content-audit-agent", "independent-verification-agent", "data-rights-audit-agent"}
+
 
 def markdown_files() -> list[Path]:
     return sorted(p for p in ROOT.rglob("*.md") if ".git" not in p.parts and "egg-info" not in str(p))
@@ -105,7 +107,7 @@ class RepositoryTests(unittest.TestCase):
         cls.agents = agents_by_id(cls.catalog)
 
     def test_catalog_size_is_declared(self):
-        self.assertEqual(23, len(self.catalog["agents"]))
+        self.assertEqual(28, len(self.catalog["agents"]))
 
     def test_financial_agent_family_is_complete(self):
         self.assertTrue(FINANCIAL_AGENT_IDS.issubset(self.agents))
@@ -135,6 +137,15 @@ class RepositoryTests(unittest.TestCase):
         event = json.loads((ROOT / "shared" / "observability" / "event.schema.json").read_text(encoding="utf-8"))
         required = {"agent_id", "tool", "input_refs", "output", "duration_ms", "confidence", "evidence_refs", "human_decision"}
         self.assertTrue(required.issubset(event["required"]))
+
+    def test_review_agents_are_denied_write_tools(self):
+        """Quien juzga un trabajo no recibe herramientas para editarlo."""
+        for aid in REVIEW_AGENT_IDS:
+            agent = self.agents[aid]
+            self.assertEqual("plan", agent["permission_mode"], aid)
+            for tool in ("Write", "Edit"):
+                self.assertNotIn(tool, agent["tools"], aid)
+                self.assertIn(tool, agent["disallowed_tools"], aid)
 
     def test_ids_unique_and_valid(self):
         ids = list(self.agents)
@@ -199,13 +210,13 @@ class RepositoryTests(unittest.TestCase):
 
     def test_all_deterministic_evals_pass(self):
         results = [case for agent in self.catalog["agents"] for case in evaluate_agent(ROOT, agent)]
-        self.assertEqual(69, len(results))
+        self.assertEqual(84, len(results))
         self.assertTrue(all(item["passed"] for item in results))
 
     def test_export_writes_every_agent(self):
         with tempfile.TemporaryDirectory() as temp:
             paths = export_claude(self.catalog["agents"], Path(temp), preload_skills=True)
-            self.assertEqual(23, len(paths))
+            self.assertEqual(28, len(paths))
             self.assertTrue(all(path.is_file() for path in paths))
             self.assertIn("skills:", paths[0].read_text(encoding="utf-8"))
 
@@ -331,7 +342,7 @@ class RepositoryTests(unittest.TestCase):
         era verdad cuando se escribió. Solo se sincroniza el marcador de estado
         actual. Confundir ambos reescribe el pasado para cuadrar el presente.
         """
-        palabras = {"diez": 10, "once": 11, "doce": 12, "trece": 13, "catorce": 14, "veintitrés": 23}
+        palabras = {"diez": 10, "once": 11, "doce": 12, "trece": 13, "catorce": 14, "veintitrés": 23, "veintiocho": 28}
         total = len(self.catalog["agents"])
         actual = self.catalog["repository_version"]
         patron = re.compile(r"\b(\d{1,3}|" + "|".join(palabras) + r")\s+(?:agentes|contratos)\b", re.IGNORECASE)
@@ -374,7 +385,7 @@ class RepositoryTests(unittest.TestCase):
             self.assertIn(agent["name"], actual, f"{agent['id']} ausente de la landing")
             self.assertIn(f"agents/{agent['id']}/README.md", actual)
         self.assertEqual(len(self.catalog["agents"]), stats["agentes"])
-        self.assertEqual(69, stats["evaluaciones"])
+        self.assertEqual(84, stats["evaluaciones"])
 
     def test_readme_badges_match_reality(self):
         """Los badges numéricos del README son afirmaciones: deben ser ciertas."""

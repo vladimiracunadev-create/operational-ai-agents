@@ -4,19 +4,19 @@
 
 ### ⚡ Agentes operativos con contrato, gates humanos y evidencia verificable para [Claude Code](https://claude.com/claude-code) y runtimes compatibles
 
-Trabajadores digitales que reciben una **misión completa** — ingeniería, producto, formación, publicación, seguridad y control financiero sin autoridad autónoma sobre activos.
+Trabajadores digitales que reciben una **misión completa** — ingeniería, producto, formación, publicación, seguridad, calidad de contenidos y datos, y control financiero sin autoridad autónoma sobre activos.
 **Cero dependencias de runtime** — la CLI usa solo Python stdlib.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.3.0-8957e5?logo=github)](CHANGELOG.md)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Agents](https://img.shields.io/badge/agentes-23-1f6feb)](#-catálogo)
+[![Agents](https://img.shields.io/badge/agentes-28-1f6feb)](#-catálogo)
 [![Runtimes](https://img.shields.io/badge/runtimes-claude%20%7C%20manual-8957e5)](docs/COMPATIBILITY_MATRIX.md)
 [![Platforms](https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-555?logo=linux&logoColor=white)](#-instalación)
 [![CI](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/codeql.yml)
-[![Tests](https://img.shields.io/badge/tests-82-brightgreen?logo=pytest&logoColor=white)](tests/)
-[![Evals](https://img.shields.io/badge/evals_deterministas-69-2da44e)](docs/EVALUATION.md)
+[![Tests](https://img.shields.io/badge/tests-83-brightgreen?logo=pytest&logoColor=white)](tests/)
+[![Evals](https://img.shields.io/badge/evals_deterministas-84-2da44e)](docs/EVALUATION.md)
 [![Maturity](https://img.shields.io/badge/madurez-IMPLEMENTED-1f6feb)](docs/MATURITY_MODEL.md)
 [![Supply chain](https://img.shields.io/badge/supply%20chain-0%20deps%20%C2%B7%20SHA%20pinned-2da44e?logo=shieldsdotio&logoColor=white)](SECURITY.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?logo=github)](CONTRIBUTING.md)
@@ -80,7 +80,7 @@ flowchart LR
 
 ## 📚 Catálogo
 
-**23 agentes operacionales**, agrupados por el tipo de trabajo del que responden: 13 sobre repositorios, formación, publicación, incidentes y seguridad, más 10 de [control financiero de solo lectura](#control-auditoría-y-reconciliación-financiera). La fuente canónica es **[`catalog/agents.yaml`](catalog/agents.yaml)**: los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas y la landing page se generan desde ahí, y CI rechaza cualquier divergencia.
+**28 agentes operacionales**, agrupados por el tipo de trabajo del que responden: 18 sobre repositorios, formación, publicación, incidentes, seguridad, [contenidos y datos](#contenidos-y-datos), más 10 de [control financiero de solo lectura](#control-auditoría-y-reconciliación-financiera). La fuente canónica es **[`catalog/agents.yaml`](catalog/agents.yaml)**: los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas y la landing page se generan desde ahí, y CI rechaza cualquier divergencia.
 
 ### ¿Cuál necesito?
 
@@ -91,6 +91,7 @@ flowchart LR
     S(["¿Qué tienes delante?"]) --> C["💻 código que ya existe"]
     S --> D["📤 algo que se publica"]
     S --> F["🎓 formación"]
+    S --> Q["🧾 contenidos y datos"]
     S --> I["🚨 algo que falló"]
     S --> M["🎛️ una misión que cruza todo"]
     S --> R["💰 supervisión financiera"]
@@ -99,6 +100,7 @@ flowchart LR
     C --> C2["corre sobre tecnología muerta<br/>legacy-modernization-agent"]
     C --> C3["es un producto a medias<br/>product-evolution-agent"]
     C --> C4["la doc no cuadra con el código<br/>documentation-coherence-agent"]
+    C --> C5["nadie lo ha documentado<br/>repository-documentation-agent"]
 
     D --> D1["una versión por publicar<br/>release-governance-agent"]
     D --> D2["muchos repos sin orden<br/>portfolio-curator-agent"]
@@ -107,6 +109,11 @@ flowchart LR
 
     F --> F1["todavía no existe<br/>learning-program-architect"]
     F --> F2["existe y envejeció<br/>curriculum-evolution-agent"]
+
+    Q --> Q1["hay que encontrar errores<br/>content-audit-agent"]
+    Q --> Q2["hay errores por corregir<br/>content-correction-agent"]
+    Q --> Q3["falta una segunda lectura<br/>independent-verification-agent"]
+    Q --> Q4["datos antes de publicar<br/>data-rights-audit-agent"]
 
     I --> I1["un incidente sin causa clara<br/>incident-root-cause-agent"]
     I --> I2["hallazgos de seguridad<br/>security-remediation-agent"]
@@ -121,6 +128,7 @@ flowchart LR
     style C fill:#21262d,color:#fff
     style D fill:#21262d,color:#fff
     style F fill:#21262d,color:#fff
+    style Q fill:#21262d,color:#fff
     style I fill:#21262d,color:#fff
     style M fill:#21262d,color:#fff
 ```
@@ -400,6 +408,34 @@ Reconcilia documentación, arquitectura, ejemplos y métricas con las fuentes de
 
 </td>
 </tr>
+<tr>
+<td>
+
+### 📖 [repository-documentation-agent](agents/repository-documentation-agent/README.md)
+
+<sub>9 fases · default · worktree</sub>
+
+![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700)
+
+</td>
+<td>
+
+Documenta desde cero un repositorio ajeno o sin documentar, con cada afirmación anclada a evidencia leída y sus límites declarados.
+
+**Misión —** Producir documentación de sistema verificable a partir del código real, marcando lo inferido y lo no comprobado, sin cambiar el comportamiento ni publicar sin aprobación.
+
+</td>
+<td>
+
+🎯 Un repositorio heredado sin explicación<br>🎯 Explicar el sistema antes de una auditoría<br>🎯 Documentar sin tocar el comportamiento<br><br>💬 «Documenta este repositorio para que alguien nuevo pueda entenderlo y modificarlo.»<br><br>[Los 3 casos trabajados →](agents/repository-documentation-agent/README.md#ejemplos-de-uso)
+
+</td>
+<td>
+
+🚦 `documentation_write`<br>🚦 `source_code_annotation`<br>🚦 `git_commit_or_push`<br>🚦 `external_publish`
+
+</td>
+</tr>
 </tbody>
 </table>
 
@@ -577,6 +613,135 @@ Convierte hallazgos de seguridad en remediaciones priorizadas, compatibles y ver
 </tbody>
 </table>
 
+### Contenidos y datos
+
+Revisan material formativo y datasets separando a quien escribe de quien verifica: auditar, verificar y revisar derechos no tienen herramientas de edición.
+
+<table>
+<thead>
+<tr>
+<th width="24%">Agente</th>
+<th width="36%">Qué resuelve</th>
+<th width="22%">Cuándo lo necesitas</th>
+<th width="18%">Se detiene ante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+### 🔎 [content-audit-agent](agents/content-audit-agent/README.md)
+
+<sub>8 fases · plan · solo lectura</sub>
+
+![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700)
+
+</td>
+<td>
+
+Audita la calidad de contenidos formativos sin modificarlos y entrega defectos citados, clasificados, con certeza y cobertura declarada.
+
+**Misión —** Encontrar y demostrar defectos de contenido leyendo cada unidad como la ve quien aprende, sin editar y sin extrapolar lo que no se leyó.
+
+</td>
+<td>
+
+🎯 Un curso que valida en verde y enseña mal<br>🎯 Buscar contradicciones entre unidades<br>🎯 Saber si un material está listo para publicar<br><br>💬 «Audita las lecciones del primer módulo y muéstrame qué está mal, sin corregir nada.»<br><br>[Los 3 casos trabajados →](agents/content-audit-agent/README.md#ejemplos-de-uso)
+
+</td>
+<td>
+
+🚦 `scope_expansion`<br>🚦 `defect_criteria_change`<br>🚦 `content_export`
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 📝 [content-correction-agent](agents/content-correction-agent/README.md)
+
+<sub>10 fases · default · worktree</sub>
+
+![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700)
+
+</td>
+<td>
+
+Redacta correcciones para defectos ya identificados y aplica en la fuente solo las aprobadas, con cambio mínimo y cada diferencia explicada.
+
+**Misión —** Corregir en la fuente únicamente los textos aprobados por una persona, sin alterar objetivos ni estructura y dejando la verificación a otro contexto.
+
+</td>
+<td>
+
+🎯 Aplicar hallazgos sin romper el generador<br>🎯 Una respuesta errónea con dependencias<br>🎯 Proponer correcciones sin permiso de escritura<br><br>💬 «Corrige los hallazgos aprobados sin romper la generación del curso.»<br><br>[Los 3 casos trabajados →](agents/content-correction-agent/README.md#ejemplos-de-uso)
+
+</td>
+<td>
+
+🚦 `correction_apply`<br>🚦 `answer_or_objective_change`<br>🚦 `generated_output_overwrite`<br>🚦 `external_publish`
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🧐 [independent-verification-agent](agents/independent-verification-agent/README.md)
+
+<sub>8 fases · plan · solo lectura</sub>
+
+![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700)
+
+</td>
+<td>
+
+Hace la segunda lectura de un trabajo escrito en otro contexto: resuelve antes de comparar, contrasta con la fuente y emite un veredicto por pieza.
+
+**Misión —** Cuestionar un trabajo que no escribió, contrastarlo con sus fuentes y entregar veredictos justificados y cobertura real sin modificarlo.
+
+</td>
+<td>
+
+🎯 Segunda lectura antes de publicar datos<br>🎯 Revisar correcciones escritas por otro<br>🎯 Una fuente que no sostiene la afirmación<br><br>💬 «Haz la segunda lectura de estos registros antes de que los publique.»<br><br>[Los 3 casos trabajados →](agents/independent-verification-agent/README.md#ejemplos-de-uso)
+
+</td>
+<td>
+
+🚦 `scope_expansion`<br>🚦 `acceptance_threshold_change`<br>🚦 `review_status_change`
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🪪 [data-rights-audit-agent](agents/data-rights-audit-agent/README.md)
+
+<sub>9 fases · plan · solo lectura</sub>
+
+![riesgo](https://img.shields.io/badge/riesgo-alto-cf222e)
+
+</td>
+<td>
+
+Audita licencias, texto de terceros y datos personales de un dataset o corpus antes de publicarlo o entrenar con él. No da asesoría legal.
+
+**Misión —** Mostrar con evidencia qué restricciones y datos sensibles contiene un conjunto de datos, qué habría que excluir y qué no se pudo comprobar.
+
+</td>
+<td>
+
+🎯 Combinar fuentes con licencias distintas<br>🎯 Buscar datos personales antes de subir<br>🎯 Declaraciones que no coinciden entre sí<br><br>💬 «Dime si puedo publicar y entrenar comercialmente con este dataset.»<br><br>[Los 3 casos trabajados →](agents/data-rights-audit-agent/README.md#ejemplos-de-uso)
+
+</td>
+<td>
+
+🚦 `scope_expansion`<br>🚦 `sensitive_data_export`<br>🚦 `legal_determination`<br>🚦 `dataset_publication`
+
+</td>
+</tr>
+</tbody>
+</table>
+
 ### Control, auditoría y reconciliación financiera
 
 Supervisan sistemas financieros con herramientas de solo lectura. No tienen shell, claves privadas, firma, permisos de retiro, permisos de trading ni capacidad de mutación productiva. Sus hallazgos usan mensajes estructurados y terminan en revisión humana. Ver la [arquitectura y los contratos de interoperabilidad](docs/FINANCIAL_CONTROL_AGENTS.md).
@@ -607,7 +772,7 @@ flowchart LR
 | 📊 [executive-reporting-agent](agents/executive-reporting-agent/README.md) | impacto, confianza y decisión | resumen ejecutivo trazable |
 
 > [!NOTE]
-> Los 23 agentes declaran `IMPLEMENTED`: contrato completo y validado, **no** adopción productiva. Ver [Madurez](#-madurez).
+> Los 28 agentes declaran `IMPLEMENTED`: contrato completo y validado, **no** adopción productiva. Ver [Madurez](#-madurez).
 
 ---
 
@@ -621,7 +786,7 @@ flowchart LR
 git clone https://github.com/vladimiracunadev-create/operational-ai-agents.git
 cd operational-ai-agents
 python -m pip install -e .
-operational-agents validate     # OK: 23 agentes válidos
+operational-agents validate     # OK: 28 agentes válidos
 ```
 
 ### 🔌 Instalar los agentes en Claude Code
@@ -851,6 +1016,7 @@ Cada garantía está cubierta por una prueba que corre en cada push. No son prom
 | Capacidad no autorizada | `BLOCKED` aunque el runtime la ofrezca | `test_offered_but_unauthorized_capability_is_blocked` |
 | Capacidad ausente | se declara y no se ejecuta nada | `test_run_refuses_when_a_required_capability_is_missing` |
 | Runtime desconocido | falla; nunca cae en otro proveedor | `test_unknown_runtime_fails_instead_of_falling_back` |
+| Agentes que revisan | auditoría y verificación con `Write` y `Edit` denegados | `test_review_agents_are_denied_write_tools` |
 
 Modelo de amenazas, límites conocidos y política de reporte en **[docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md)** y **[SECURITY.md](SECURITY.md)**.
 
@@ -863,13 +1029,13 @@ Ningún agente se presenta como productivo solo porque su Markdown sea válido:
 | Estado | Requisito mínimo | Hoy |
 |---|---|:-:|
 | `DRAFT` | diseño incompleto; no instalable | — |
-| `IMPLEMENTED` | contrato, instrucciones, schemas y evals disponibles | **23** |
+| `IMPLEMENTED` | contrato, instrucciones, schemas y evals disponibles | **28** |
 | `OPERATIONAL_LOCAL` | usado en una tarea real con evidencia sanitizada | 0 |
 | `INTEGRATED` | conectado a servicios reales y probado end-to-end | 0 |
 | `PRODUCTION_OBSERVED` | uso recurrente con trazas, métricas y revisión humana | 0 |
 
 > [!NOTE]
-> Los 23 agentes declaran `IMPLEMENTED`. Eso demuestra **integridad del paquete**, no adopción productiva. Los criterios de promoción están en **[docs/MATURITY_MODEL.md](docs/MATURITY_MODEL.md)** y el formato de evidencia en **[docs/EVIDENCE_GUIDE.md](docs/EVIDENCE_GUIDE.md)**.
+> Los 28 agentes declaran `IMPLEMENTED`. Eso demuestra **integridad del paquete**, no adopción productiva. Los criterios de promoción están en **[docs/MATURITY_MODEL.md](docs/MATURITY_MODEL.md)** y el formato de evidencia en **[docs/EVIDENCE_GUIDE.md](docs/EVIDENCE_GUIDE.md)**.
 
 ---
 
@@ -887,7 +1053,7 @@ O paso a paso:
 ruff check .
 operational-agents sync --check     # sin drift respecto del catálogo
 operational-agents validate         # integridad de los paquetes
-operational-agents eval --all       # 69 evaluaciones deterministas
+operational-agents eval --all       # 84 evaluaciones deterministas
 operational-agents capabilities     # resolución de capacidades por runtime
 python -m unittest discover -s tests -v
 ```
@@ -970,9 +1136,11 @@ Resumen — versión completa con no-objetivos en [ROADMAP.md](ROADMAP.md). Las 
 
 **Posterior a v0.3.0 · ✅ en `main`** — 💰 diez especialistas de [control financiero](docs/FINANCIAL_CONTROL_AGENTS.md) de solo lectura; el catálogo pasa de 13 a 23.
 
+**Posterior a v0.3.0 · ✅ en `main`** — 🧐 documentación desde cero, auditoría y corrección de contenidos, verificación independiente y derechos de datos; el catálogo pasa de 23 a 28.
+
 **v0.4.0 · uso real y evidencia:**
 
-- [ ] 🧪 Ejecutar cada agente sobre una tarea real controlada *(progreso: 0/23)*
+- [ ] 🧪 Ejecutar cada agente sobre una tarea real controlada *(progreso: 0/28)*
 - [ ] 📂 Incorporar casos sanitizados y promover solo los que cumplan `OPERATIONAL_LOCAL`
 - [ ] 📊 Métricas de éxito, duración, costo, intervención humana y retrabajo
 - [ ] 🎯 Evaluaciones model-graded versionadas por runtime y modelo

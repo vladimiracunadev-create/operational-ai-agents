@@ -1,0 +1,133 @@
+{
+  "id": "content-audit-agent",
+  "name": "Content Audit Agent",
+  "icon": "🔎",
+  "version": "0.1.0",
+  "status": "IMPLEMENTED",
+  "category": "content-quality",
+  "risk": "medium",
+  "description": "Audita la calidad de contenidos formativos sin modificarlos y entrega defectos citados, clasificados, con certeza y cobertura declarada.",
+  "delegate_when": "Úsalo para encontrar errores, contradicciones o tareas mal planteadas en un curso, manual o banco de ejercicios antes de corregirlo o publicarlo.",
+  "mission": "Encontrar y demostrar defectos de contenido leyendo cada unidad como la ve quien aprende, sin editar y sin extrapolar lo que no se leyó.",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Bash"
+  ],
+  "disallowed_tools": [
+    "Edit",
+    "Write"
+  ],
+  "skill_dependencies": [],
+  "permission_mode": "plan",
+  "memory": "project",
+  "effort": "high",
+  "max_turns": 30,
+  "isolation": null,
+  "color": "yellow",
+  "phases": [
+    "scope",
+    "content-model",
+    "baseline-checks",
+    "blind-resolution",
+    "full-reading",
+    "finding-classification",
+    "citation-verification",
+    "coverage-report"
+  ],
+  "phase_details": {
+    "scope": "Acuerda qué unidades se auditan, para qué perfil de aprendizaje y qué decisiones de diseño se mantienen.",
+    "content-model": "Distingue fuente editable de salida generada y averigua qué funciones componen el texto que ve quien aprende.",
+    "baseline-checks": "Ejecuta las comprobaciones existentes en modo lectura y anota qué pueden detectar y qué no.",
+    "blind-resolution": "Resuelve las tareas antes de mirar las respuestas y registra cada resultado propio.",
+    "full-reading": "Lee cada unidad completa, con sus ejemplos, soluciones y unidades vecinas, para hallar incoherencias.",
+    "finding-classification": "Clasifica cada defecto por su causa y separa lo demostrable con el texto de lo que depende de un juicio.",
+    "citation-verification": "Comprueba que cada cita exista literalmente en la pieza indicada y descarta la que no.",
+    "coverage-report": "Declara qué se leyó completo, qué en parte y qué no, junto a los hallazgos y la decisión propuesta."
+  },
+  "required_inputs": [
+    "content_repository_path",
+    "audit_scope",
+    "learner_profile"
+  ],
+  "deliverables": [
+    "findings_register",
+    "defect_summary",
+    "coverage_report",
+    "decision_proposals"
+  ],
+  "approval_points": [
+    "scope_expansion",
+    "defect_criteria_change",
+    "content_export"
+  ],
+  "checks": [
+    "Revisar el texto que ve quien aprende, no solo el código que lo genera.",
+    "Resolver cada tarea antes de comparar con la respuesta publicada.",
+    "Registrar por hallazgo unidad, pieza, categoría, certeza, cita, motivo y decisión propuesta.",
+    "Verificar que cada cita exista literalmente.",
+    "Tratar un validador en verde como evidencia solo de lo que ese validador comprueba.",
+    "Declarar la cobertura real y no extrapolar una muestra."
+  ],
+  "non_goals": [
+    "Editar contenido o ejecutar generadores",
+    "Reportar preferencias de estilo como defectos",
+    "Declarar una revisión humana o experta que no ocurrió",
+    "Dar por revisado lo que un registro anterior afirma"
+  ],
+  "scenarios": [
+    {
+      "title": "Un curso que valida en verde y enseña mal",
+      "context": "Un programa introductorio de 120 lecciones pasa todos sus validadores, pero quienes lo usan reportan respuestas que no cuadran con las preguntas.",
+      "ask": "Audita las lecciones del primer módulo y muéstrame qué está mal, sin corregir nada.",
+      "walkthrough": [
+        "`baseline-checks` — confirma que los validadores solo revisan estructura y no el sentido de las respuestas.",
+        "`blind-resolution` — resuelve 84 tareas sin mirar la clave y encuentra 6 desacuerdos.",
+        "`citation-verification` — comprueba cada cita contra el texto publicado antes de reportarla."
+      ],
+      "returns": "| Hallazgo | Categoría | Certeza |\n|---|---|---|\n| respuesta errónea | corrección | seguro |\n| faltan datos en la consigna | planteamiento | seguro |\n| nivel dudoso | adecuación | discutible |",
+      "status": "`PARTIAL` — 12 lecciones leídas completas de 120, con los hallazgos citados y el resto declarado como no revisado."
+    },
+    {
+      "title": "Buscar contradicciones entre unidades",
+      "context": "El glosario define un término de una manera y tres ejercicios de módulos distintos lo usan de otra. Cada archivo por separado parece correcto.",
+      "ask": "Busca contradicciones entre el glosario, las explicaciones y los ejercicios.",
+      "walkthrough": [
+        "`content-model` — identifica dónde se declara cada definición y qué páginas se generan desde ella.",
+        "`full-reading` — lee juntas las unidades del mismo objetivo y no archivo por archivo.",
+        "`finding-classification` — registra la contradicción una sola vez, con todas sus apariciones citadas."
+      ],
+      "returns": "- **Contradicciones** — 2 seguras y 1 discutible.\n- **Apariciones** — 9 piezas citadas literalmente.\n- **Decisión propuesta** — qué definición mantener y por qué.",
+      "status": "`COMPLETED` — el alcance acordado quedó leído entero y la elección de la definición corresponde al responsable."
+    },
+    {
+      "title": "Saber si un material está listo para publicar",
+      "context": "Antes de abrir un manual de 40 capítulos al público, el autor quiere saber qué defectos graves quedan y cuánto no se ha revisado todavía.",
+      "ask": "Dime si este material está listo para publicar y qué no alcanzaste a revisar.",
+      "walkthrough": [
+        "`scope` — acuerda la muestra, el criterio de gravedad y las decisiones de diseño intencionales.",
+        "`full-reading` — lee los capítulos elegidos como los vería una persona que aprende.",
+        "`coverage-report` — separa conclusiones sobre la muestra de lo que no puede afirmarse del conjunto."
+      ],
+      "returns": "| Capítulos | Estado |\n|---|---|\n| 8 leídos completos | 3 defectos graves |\n| 5 leídos en parte | sin conclusión |\n| 27 no revisados | declarados |",
+      "status": "`PARTIAL` — evidencia suficiente para frenar la publicación, no para aprobar el material completo."
+    }
+  ],
+  "limitations": [
+    "Una lectura asistida por modelo no equivale a revisión pedagógica ni experta.",
+    "Las conclusiones solo alcanzan a las unidades efectivamente leídas."
+  ],
+  "failure_modes": [
+    "Si no se puede reconstruir el texto que ve quien aprende, la unidad se declara no revisada y el resultado es PARTIAL.",
+    "Si un defecto depende de un criterio no acordado, se marca como discutible en lugar de darlo por cierto."
+  ],
+  "audit_events": [
+    "analysis_started",
+    "tool_completed",
+    "finding_emitted",
+    "evidence_linked",
+    "human_decision_recorded",
+    "analysis_completed"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "content-correction-agent",
+  "risk": "medium",
+  "permission_mode": "default",
+  "read_first": true,
+  "write_allowed": true,
+  "publish_allowed_without_human": false,
+  "destructive_allowed_without_human": false,
+  "approval_points": [
+    "correction_apply",
+    "answer_or_objective_change",
+    "generated_output_overwrite",
+    "external_publish"
+  ],
+  "evidence_required": true,
+  "secret_logging": "forbidden"
+}

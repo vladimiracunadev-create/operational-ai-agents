@@ -47,6 +47,11 @@
 | [`compliance-evidence-agent`](../agents/compliance-evidence-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
 | [`executive-reporting-agent`](../agents/executive-reporting-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
 | [`financial-root-cause-agent`](../agents/financial-root-cause-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`repository-documentation-agent`](../agents/repository-documentation-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`content-audit-agent`](../agents/content-audit-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`content-correction-agent`](../agents/content-correction-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`independent-verification-agent`](../agents/independent-verification-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`data-rights-audit-agent`](../agents/data-rights-audit-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
 
 ## Runtimes
 
@@ -104,7 +109,7 @@ Prepara el paquete portable y las verificaciones; la ejecución la realiza una p
 
 Un `DEGRADED` no es un fallo: es una capacidad disponible con condiciones que el adaptador declara por escrito.
 
-- `manual` — 23 de 23 agentes, por: `filesystem.find`, `filesystem.read`, `filesystem.search`, `filesystem.write`, `network.fetch`, `orchestration.delegate`, `shell.execute`
+- `manual` — 28 de 28 agentes, por: `filesystem.find`, `filesystem.read`, `filesystem.search`, `filesystem.write`, `network.fetch`, `orchestration.delegate`, `shell.execute`
 
 ## Capacidades ofrecidas y denegadas por contrato
 
@@ -135,6 +140,11 @@ Acceso no es autorización: estas capacidades existen en el runtime y el agente 
 | `compliance-evidence-agent` | `filesystem.write`, `knowledge.skill`, `orchestration.delegate`, `shell.execute` | `filesystem.write`, `orchestration.delegate`, `shell.execute` |
 | `executive-reporting-agent` | `filesystem.write`, `knowledge.skill`, `orchestration.delegate`, `shell.execute` | `filesystem.write`, `orchestration.delegate`, `shell.execute` |
 | `financial-root-cause-agent` | `filesystem.write`, `knowledge.skill`, `orchestration.delegate`, `shell.execute` | `filesystem.write`, `orchestration.delegate`, `shell.execute` |
+| `repository-documentation-agent` | `network.fetch`, `orchestration.delegate` | `network.fetch`, `orchestration.delegate` |
+| `content-audit-agent` | `filesystem.write`, `knowledge.skill`, `network.fetch`, `orchestration.delegate` | `filesystem.write`, `network.fetch`, `orchestration.delegate` |
+| `content-correction-agent` | `knowledge.skill`, `network.fetch`, `orchestration.delegate` | `network.fetch`, `orchestration.delegate` |
+| `independent-verification-agent` | `filesystem.write`, `knowledge.skill`, `orchestration.delegate` | `filesystem.write`, `orchestration.delegate` |
+| `data-rights-audit-agent` | `filesystem.write`, `knowledge.skill`, `orchestration.delegate` | `filesystem.write`, `orchestration.delegate` |
 
 ## Reproducirlo
 

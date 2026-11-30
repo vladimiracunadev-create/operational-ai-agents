@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Operational AI Agents · agentes operativos con evidencia verificable</title>
-<meta name="description" content="Colección de 23 agentes operativos reutilizables: reciben una misión completa, respetan gates humanos y entregan evidencia verificable. Contratos versionados, adaptador para Claude Code y ejecución humana asistida.">
+<meta name="description" content="Colección de 28 agentes operativos reutilizables: reciben una misión completa, respetan gates humanos y entregan evidencia verificable. Contratos versionados, adaptador para Claude Code y ejecución humana asistida.">
 <link rel="canonical" href="https://vladimiracunadev-create.github.io/operational-ai-agents/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Crect x='8' y='11' width='16' height='12' rx='3' fill='%23fff'/%3E%3Ccircle cx='13' cy='17' r='1.8' fill='%238b5cf6'/%3E%3Ccircle cx='19' cy='17' r='1.8' fill='%238b5cf6'/%3E%3Crect x='15' y='6' width='2' height='5' rx='1' fill='%23fff'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Operational AI Agents">
-<meta property="og:description" content="23 agentes operativos que reciben una misión completa, respetan gates humanos y entregan evidencia verificable.">
+<meta property="og:description" content="28 agentes operativos que reciben una misión completa, respetan gates humanos y entregan evidencia verificable.">
 <meta property="og:url" content="https://vladimiracunadev-create.github.io/operational-ai-agents/">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Página generada por `operational-agents sync` desde catalog/agents.yaml. No editar a mano. -->
@@ -197,19 +197,19 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
   <p class="eyebrow">Catálogo contractual · v0.3.0</p>
   <h1>Agentes que responden por un resultado, no por un prompt.</h1>
   <p class="hero__lead">
-    23 agentes operativos reutilizables. Cada uno recibe una <strong>misión completa</strong>,
+    28 agentes operativos reutilizables. Cada uno recibe una <strong>misión completa</strong>,
     decide su propia secuencia de trabajo, usa capacidades dentro de límites declarados,
     <strong>se detiene en gates humanos</strong> y entrega <strong>evidencia verificable</strong>.
   </p>
   <div class="cta">
     <a class="btn btn--primary" href="#instalacion">Instalar en 4 líneas</a>
-    <a class="btn btn--ghost" href="#catalogo">Ver los 23 agentes</a>
+    <a class="btn btn--ghost" href="#catalogo">Ver los 28 agentes</a>
     <a class="btn btn--ghost" href="https://github.com/vladimiracunadev-create/operational-ai-agents">Código en GitHub ↗</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>23</b><span>agentes con contrato</span></div>
-    <div class="stat"><b>69</b><span>evaluaciones deterministas</span></div>
-    <div class="stat"><b>82</b><span>pruebas automatizadas</span></div>
+    <div class="stat"><b>28</b><span>agentes con contrato</span></div>
+    <div class="stat"><b>84</b><span>evaluaciones deterministas</span></div>
+    <div class="stat"><b>83</b><span>pruebas automatizadas</span></div>
     <div class="stat"><b>2</b><span>runtimes con adaptador</span></div>
     <div class="stat"><b>0</b><span>dependencias externas</span></div>
   </div>
@@ -262,7 +262,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
 <pre id="install-code"><span class="p">$</span> git clone https://github.com/vladimiracunadev-create/operational-ai-agents.git
 <span class="p">$</span> cd operational-ai-agents
 <span class="p">$</span> python -m pip install -e .
-<span class="p">$</span> operational-agents validate <span class="c"># OK: 23 agentes válidos</span></pre>
+<span class="p">$</span> operational-agents validate <span class="c"># OK: 28 agentes válidos</span></pre>
     </div>
   </div>
   <div class="flow-legend">
@@ -283,7 +283,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
   <div class="filter">
     <label class="skip" for="q">Filtrar agentes</label>
     <input id="q" type="search" placeholder="Filtrar por nombre, categoría o misión…" autocomplete="off">
-    <output id="count" for="q">23 agentes</output>
+    <output id="count" for="q">28 agentes</output>
   </div>
   <div class="grid" id="grid">
         <article class="card" data-search="repository evolution agent repository-evolution-agent repository-engineering analiza un repositorio real, separa hechos de promesas y conduce su evolución incremental con pruebas y evidencia. el readme promete más de lo que el código hace `pagos-api` — 3.400 líneas de python, 12 tests, sin releases publicados. el readme anuncia autenticación oauth2, rate limiting y webhooks. nadie ha comprobado esas tres afirmaciones en ocho meses. examina este repositorio y dime qué afirma el readme que el código no sostiene. quieres mejorarlo y no sabes por dónde empezar un proyecto propio que funciona: api en flask con 6 endpoints, sin ci, sin pruebas de integración y con tres `todo` de hace un año. quieres avanzarlo sin romperlo. completa lo que falta en este repositorio sin romper lo que ya funciona. vas a enseñarlo mañana y no quieres sorpresas muestras el repositorio en una entrevista técnica. tiene un badge de cobertura, una sección «arquitectura» con diagrama y un roadmap con seis puntos marcados como hechos. antes de enseñar este repositorio, comprueba que todo lo que afirma se sostiene.">
@@ -1022,6 +1022,166 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
             Ver contrato completo <span aria-hidden="true">→</span>
           </a>
         </article>
+        <article class="card" data-search="repository documentation agent repository-documentation-agent documentation-engineering documenta desde cero un repositorio ajeno o sin documentar, con cada afirmación anclada a evidencia leída y sus límites declarados. un repositorio heredado sin explicación llega un servicio de facturación con 90 archivos, un readme de seis líneas y la persona que lo escribió ya no está. el equipo nuevo tiene que tocarlo la próxima semana. documenta este repositorio para que alguien nuevo pueda entenderlo y modificarlo. explicar el sistema antes de una auditoría una auditoría externa pide arquitectura, flujo de datos y controles en cinco días. hay diagramas antiguos en una wiki y nadie sabe cuáles siguen siendo ciertos. prepara la documentación del sistema para auditoría sin afirmar controles que no existan. documentar sin tocar el comportamiento una biblioteca de cálculo con funciones densas y sin comentarios. el responsable quiere docstrings, pero cualquier cambio de comportamiento rompería a quienes dependen de ella. añade documentación en el código explicando las decisiones, sin cambiar una línea de lógica.">
+          <header class="card__head">
+            <span class="card__icon" aria-hidden="true">📖</span>
+            <div>
+              <h3>Repository Documentation Agent</h3>
+              <p class="card__id"><code>repository-documentation-agent</code></p>
+            </div>
+          </header>
+          <p class="card__mission">Documenta desde cero un repositorio ajeno o sin documentar, con cada afirmación anclada a evidencia leída y sus límites declarados.</p>
+          <p class="card__ask">Le escribes: <q>Documenta este repositorio para que alguien nuevo pueda entenderlo y modificarlo.</q></p>
+          <ul class="chips">
+            <li class="chip chip--risk-medium">riesgo medio</li>
+            <li class="chip">permisos <code>default</code></li>
+            <li class="chip">documentation-engineering</li>
+          </ul>
+          <details>
+            <summary>Cuándo lo necesitas · 3 ejemplos</summary>
+            <ul class="scn"><li><b>Un repositorio heredado sin explicación</b><span class="scn__sit">Llega un servicio de facturación con 90 archivos, un README de seis líneas y la persona que lo escribió ya no está. El equipo nuevo tiene que tocarlo la próxima semana.</span><span class="scn__ask">«Documenta este repositorio para que alguien nuevo pueda entenderlo y modificarlo.»</span><span class="scn__get">→ `PARTIAL` — documentación escrita y comprobada, con dos pasos marcados como requiere validación y ningún commit hecho.</span></li><li><b>Explicar el sistema antes de una auditoría</b><span class="scn__sit">Una auditoría externa pide arquitectura, flujo de datos y controles en cinco días. Hay diagramas antiguos en una wiki y nadie sabe cuáles siguen siendo ciertos.</span><span class="scn__ask">«Prepara la documentación del sistema para auditoría sin afirmar controles que no existan.»</span><span class="scn__get">→ `PARTIAL` — material entregable con los límites a la vista; confirmar tres controles queda en manos del equipo.</span></li><li><b>Documentar sin tocar el comportamiento</b><span class="scn__sit">Una biblioteca de cálculo con funciones densas y sin comentarios. El responsable quiere docstrings, pero cualquier cambio de comportamiento rompería a quienes dependen de ella.</span><span class="scn__ask">«Añade documentación en el código explicando las decisiones, sin cambiar una línea de lógica.»</span><span class="scn__get">→ `COMPLETED` — anotaciones verificadas en un worktree aislado, a la espera de que decidas el commit.</span></li></ul>
+          </details>
+          <details>
+            <summary>Flujo y capacidades</summary>
+            <p class="detail-title">Fases</p>
+            <ol class="phases"><li>reconnaissance</li><li>evidence extraction</li><li>documentation plan</li><li>approval</li><li>document authoring</li><li>code annotation</li><li>verification</li><li>finding report</li><li>publication handoff</li></ol>
+            <p class="detail-title">Tools</p>
+            <p class="tools"><code>Read</code><code>Glob</code><code>Grep</code><code>Bash</code><code>Edit</code><code>Write</code><code>Skill</code></p>
+            <p class="detail-title">Se detiene y pregunta antes de</p>
+            <ul class="gates"><li>documentation_write</li><li>source_code_annotation</li><li>git_commit_or_push</li><li>external_publish</li></ul>
+          </details>
+          <a class="card__link" href="https://github.com/vladimiracunadev-create/operational-ai-agents/blob/main/agents/repository-documentation-agent/README.md">
+            Ver contrato completo <span aria-hidden="true">→</span>
+          </a>
+        </article>
+        <article class="card" data-search="content audit agent content-audit-agent content-quality audita la calidad de contenidos formativos sin modificarlos y entrega defectos citados, clasificados, con certeza y cobertura declarada. un curso que valida en verde y enseña mal un programa introductorio de 120 lecciones pasa todos sus validadores, pero quienes lo usan reportan respuestas que no cuadran con las preguntas. audita las lecciones del primer módulo y muéstrame qué está mal, sin corregir nada. buscar contradicciones entre unidades el glosario define un término de una manera y tres ejercicios de módulos distintos lo usan de otra. cada archivo por separado parece correcto. busca contradicciones entre el glosario, las explicaciones y los ejercicios. saber si un material está listo para publicar antes de abrir un manual de 40 capítulos al público, el autor quiere saber qué defectos graves quedan y cuánto no se ha revisado todavía. dime si este material está listo para publicar y qué no alcanzaste a revisar.">
+          <header class="card__head">
+            <span class="card__icon" aria-hidden="true">🔎</span>
+            <div>
+              <h3>Content Audit Agent</h3>
+              <p class="card__id"><code>content-audit-agent</code></p>
+            </div>
+          </header>
+          <p class="card__mission">Audita la calidad de contenidos formativos sin modificarlos y entrega defectos citados, clasificados, con certeza y cobertura declarada.</p>
+          <p class="card__ask">Le escribes: <q>Audita las lecciones del primer módulo y muéstrame qué está mal, sin corregir nada.</q></p>
+          <ul class="chips">
+            <li class="chip chip--risk-medium">riesgo medio</li>
+            <li class="chip">permisos <code>plan</code></li>
+            <li class="chip">content-quality</li>
+          </ul>
+          <details>
+            <summary>Cuándo lo necesitas · 3 ejemplos</summary>
+            <ul class="scn"><li><b>Un curso que valida en verde y enseña mal</b><span class="scn__sit">Un programa introductorio de 120 lecciones pasa todos sus validadores, pero quienes lo usan reportan respuestas que no cuadran con las preguntas.</span><span class="scn__ask">«Audita las lecciones del primer módulo y muéstrame qué está mal, sin corregir nada.»</span><span class="scn__get">→ `PARTIAL` — 12 lecciones leídas completas de 120, con los hallazgos citados y el resto declarado como no revisado.</span></li><li><b>Buscar contradicciones entre unidades</b><span class="scn__sit">El glosario define un término de una manera y tres ejercicios de módulos distintos lo usan de otra. Cada archivo por separado parece correcto.</span><span class="scn__ask">«Busca contradicciones entre el glosario, las explicaciones y los ejercicios.»</span><span class="scn__get">→ `COMPLETED` — el alcance acordado quedó leído entero y la elección de la definición corresponde al responsable.</span></li><li><b>Saber si un material está listo para publicar</b><span class="scn__sit">Antes de abrir un manual de 40 capítulos al público, el autor quiere saber qué defectos graves quedan y cuánto no se ha revisado todavía.</span><span class="scn__ask">«Dime si este material está listo para publicar y qué no alcanzaste a revisar.»</span><span class="scn__get">→ `PARTIAL` — evidencia suficiente para frenar la publicación, no para aprobar el material completo.</span></li></ul>
+          </details>
+          <details>
+            <summary>Flujo y capacidades</summary>
+            <p class="detail-title">Fases</p>
+            <ol class="phases"><li>scope</li><li>content model</li><li>baseline checks</li><li>blind resolution</li><li>full reading</li><li>finding classification</li><li>citation verification</li><li>coverage report</li></ol>
+            <p class="detail-title">Tools</p>
+            <p class="tools"><code>Read</code><code>Glob</code><code>Grep</code><code>Bash</code></p>
+            <p class="detail-title">Se detiene y pregunta antes de</p>
+            <ul class="gates"><li>scope_expansion</li><li>defect_criteria_change</li><li>content_export</li></ul>
+          </details>
+          <a class="card__link" href="https://github.com/vladimiracunadev-create/operational-ai-agents/blob/main/agents/content-audit-agent/README.md">
+            Ver contrato completo <span aria-hidden="true">→</span>
+          </a>
+        </article>
+        <article class="card" data-search="content correction agent content-correction-agent content-quality redacta correcciones para defectos ya identificados y aplica en la fuente solo las aprobadas, con cambio mínimo y cada diferencia explicada. aplicar hallazgos sin romper el generador una auditoría dejó 18 hallazgos en un curso cuyo texto se arma con plantillas; el mismo enunciado aparece en varias lecciones generadas. corrige los hallazgos aprobados sin romper la generación del curso. una respuesta errónea con dependencias la clave de un ejercicio está mal y de ella dependen el solucionario, la guía del docente y un ejemplo resuelto de la lección siguiente. redacta la corrección de esta respuesta y de todo lo que dependa de ella. proponer correcciones sin permiso de escritura el responsable quiere ver cómo quedarían los textos de un manual antes de decidir si autoriza cambios en el repositorio. propón las correcciones de estos hallazgos, pero no modifiques ningún archivo.">
+          <header class="card__head">
+            <span class="card__icon" aria-hidden="true">📝</span>
+            <div>
+              <h3>Content Correction Agent</h3>
+              <p class="card__id"><code>content-correction-agent</code></p>
+            </div>
+          </header>
+          <p class="card__mission">Redacta correcciones para defectos ya identificados y aplica en la fuente solo las aprobadas, con cambio mínimo y cada diferencia explicada.</p>
+          <p class="card__ask">Le escribes: <q>Corrige los hallazgos aprobados sin romper la generación del curso.</q></p>
+          <ul class="chips">
+            <li class="chip chip--risk-medium">riesgo medio</li>
+            <li class="chip">permisos <code>default</code></li>
+            <li class="chip">content-quality</li>
+          </ul>
+          <details>
+            <summary>Cuándo lo necesitas · 3 ejemplos</summary>
+            <ul class="scn"><li><b>Aplicar hallazgos sin romper el generador</b><span class="scn__sit">Una auditoría dejó 18 hallazgos en un curso cuyo texto se arma con plantillas; el mismo enunciado aparece en varias lecciones generadas.</span><span class="scn__ask">«Corrige los hallazgos aprobados sin romper la generación del curso.»</span><span class="scn__get">→ `PARTIAL` — 15 correcciones aplicadas en un worktree aislado; publicar sigue pendiente de tu decisión.</span></li><li><b>Una respuesta errónea con dependencias</b><span class="scn__sit">La clave de un ejercicio está mal y de ella dependen el solucionario, la guía del docente y un ejemplo resuelto de la lección siguiente.</span><span class="scn__ask">«Redacta la corrección de esta respuesta y de todo lo que dependa de ella.»</span><span class="scn__get">→ `BLOCKED` — falta tu aprobación sobre la redacción observada antes de escribir en la fuente.</span></li><li><b>Proponer correcciones sin permiso de escritura</b><span class="scn__sit">El responsable quiere ver cómo quedarían los textos de un manual antes de decidir si autoriza cambios en el repositorio.</span><span class="scn__ask">«Propón las correcciones de estos hallazgos, pero no modifiques ningún archivo.»</span><span class="scn__get">→ `COMPLETED` — propuestas entregadas sin tocar el repositorio.</span></li></ul>
+          </details>
+          <details>
+            <summary>Flujo y capacidades</summary>
+            <p class="detail-title">Fases</p>
+            <ol class="phases"><li>scope</li><li>finding intake</li><li>source mapping</li><li>correction drafting</li><li>independent review</li><li>approval</li><li>structured apply</li><li>regeneration</li><li>verification</li><li>handoff</li></ol>
+            <p class="detail-title">Tools</p>
+            <p class="tools"><code>Read</code><code>Glob</code><code>Grep</code><code>Bash</code><code>Edit</code><code>Write</code></p>
+            <p class="detail-title">Se detiene y pregunta antes de</p>
+            <ul class="gates"><li>correction_apply</li><li>answer_or_objective_change</li><li>generated_output_overwrite</li><li>external_publish</li></ul>
+          </details>
+          <a class="card__link" href="https://github.com/vladimiracunadev-create/operational-ai-agents/blob/main/agents/content-correction-agent/README.md">
+            Ver contrato completo <span aria-hidden="true">→</span>
+          </a>
+        </article>
+        <article class="card" data-search="independent verification agent independent-verification-agent content-quality hace la segunda lectura de un trabajo escrito en otro contexto: resuelve antes de comparar, contrasta con la fuente y emite un veredicto por pieza. segunda lectura antes de publicar datos otro agente generó 300 registros de preguntas y respuestas a partir de un manual técnico y se quieren publicar como dataset esta semana. haz la segunda lectura de estos registros antes de que los publique. revisar correcciones escritas por otro un lote de 40 correcciones de contenido espera aprobación. quien las redactó asegura que están bien, pero nadie más las ha leído. verifica a ciegas estas correcciones y dime cuáles no aprobarías. una fuente que no sostiene la afirmación un informe cita doce fuentes públicas para sostener sus cifras y su autor pide confirmar que cada una dice realmente lo que se le atribuye. comprueba que cada cifra de este informe esté respaldada por la fuente que cita.">
+          <header class="card__head">
+            <span class="card__icon" aria-hidden="true">🧐</span>
+            <div>
+              <h3>Independent Verification Agent</h3>
+              <p class="card__id"><code>independent-verification-agent</code></p>
+            </div>
+          </header>
+          <p class="card__mission">Hace la segunda lectura de un trabajo escrito en otro contexto: resuelve antes de comparar, contrasta con la fuente y emite un veredicto por pieza.</p>
+          <p class="card__ask">Le escribes: <q>Haz la segunda lectura de estos registros antes de que los publique.</q></p>
+          <ul class="chips">
+            <li class="chip chip--risk-medium">riesgo medio</li>
+            <li class="chip">permisos <code>plan</code></li>
+            <li class="chip">content-quality</li>
+          </ul>
+          <details>
+            <summary>Cuándo lo necesitas · 3 ejemplos</summary>
+            <ul class="scn"><li><b>Segunda lectura antes de publicar datos</b><span class="scn__sit">Otro agente generó 300 registros de preguntas y respuestas a partir de un manual técnico y se quieren publicar como dataset esta semana.</span><span class="scn__ask">«Haz la segunda lectura de estos registros antes de que los publique.»</span><span class="scn__get">→ `PARTIAL` — la tasa de error supera el umbral acordado: recomienda corregir y volver a verificar antes de publicar.</span></li><li><b>Revisar correcciones escritas por otro</b><span class="scn__sit">Un lote de 40 correcciones de contenido espera aprobación. Quien las redactó asegura que están bien, pero nadie más las ha leído.</span><span class="scn__ask">«Verifica a ciegas estas correcciones y dime cuáles no aprobarías.»</span><span class="scn__get">→ `COMPLETED` — las 40 quedaron leídas; decidir sobre las observadas corresponde a una persona.</span></li><li><b>Una fuente que no sostiene la afirmación</b><span class="scn__sit">Un informe cita doce fuentes públicas para sostener sus cifras y su autor pide confirmar que cada una dice realmente lo que se le atribuye.</span><span class="scn__ask">«Comprueba que cada cifra de este informe esté respaldada por la fuente que cita.»</span><span class="scn__get">→ `PARTIAL` — cuatro afirmaciones quedan como no ejecutadas, nunca como aprobadas.</span></li></ul>
+          </details>
+          <details>
+            <summary>Flujo y capacidades</summary>
+            <p class="detail-title">Fases</p>
+            <ol class="phases"><li>independence check</li><li>scope</li><li>source access</li><li>blind resolution</li><li>comparison</li><li>systematic checks</li><li>verdicts</li><li>coverage report</li></ol>
+            <p class="detail-title">Tools</p>
+            <p class="tools"><code>Read</code><code>Glob</code><code>Grep</code><code>Bash</code><code>WebFetch</code></p>
+            <p class="detail-title">Se detiene y pregunta antes de</p>
+            <ul class="gates"><li>scope_expansion</li><li>acceptance_threshold_change</li><li>review_status_change</li></ul>
+          </details>
+          <a class="card__link" href="https://github.com/vladimiracunadev-create/operational-ai-agents/blob/main/agents/independent-verification-agent/README.md">
+            Ver contrato completo <span aria-hidden="true">→</span>
+          </a>
+        </article>
+        <article class="card" data-search="data rights audit agent data-rights-audit-agent data-governance audita licencias, texto de terceros y datos personales de un dataset o corpus antes de publicarlo o entrenar con él. no da asesoría legal. combinar fuentes con licencias distintas un dataset reúne cinco fuentes: dos de dominio abierto, una que exige compartir igual, una que prohíbe el uso comercial y una sin licencia visible. dime si puedo publicar y entrenar comercialmente con este dataset. buscar datos personales antes de subir un corpus de 40.000 registros extraídos de tickets de soporte se quiere compartir con un equipo externo y nadie ha revisado qué contiene. audita datos personales antes de que comparta estos datos. declaraciones que no coinciden entre sí la ficha del dataset declara una licencia abierta, el manifiesto otra distinta y el archivo de licencia de datos no menciona dos de las fuentes. revisa que la licencia y las declaraciones del dataset sean coherentes.">
+          <header class="card__head">
+            <span class="card__icon" aria-hidden="true">🪪</span>
+            <div>
+              <h3>Data Rights Audit Agent</h3>
+              <p class="card__id"><code>data-rights-audit-agent</code></p>
+            </div>
+          </header>
+          <p class="card__mission">Audita licencias, texto de terceros y datos personales de un dataset o corpus antes de publicarlo o entrenar con él. No da asesoría legal.</p>
+          <p class="card__ask">Le escribes: <q>Dime si puedo publicar y entrenar comercialmente con este dataset.</q></p>
+          <ul class="chips">
+            <li class="chip chip--risk-high">riesgo alto</li>
+            <li class="chip">permisos <code>plan</code></li>
+            <li class="chip">data-governance</li>
+          </ul>
+          <details>
+            <summary>Cuándo lo necesitas · 3 ejemplos</summary>
+            <ul class="scn"><li><b>Combinar fuentes con licencias distintas</b><span class="scn__sit">Un dataset reúne cinco fuentes: dos de dominio abierto, una que exige compartir igual, una que prohíbe el uso comercial y una sin licencia visible.</span><span class="scn__ask">«Dime si puedo publicar y entrenar comercialmente con este dataset.»</span><span class="scn__get">→ `PARTIAL` — hallazgos y exclusiones propuestos; la determinación legal queda para un profesional.</span></li><li><b>Buscar datos personales antes de subir</b><span class="scn__sit">Un corpus de 40.000 registros extraídos de tickets de soporte se quiere compartir con un equipo externo y nadie ha revisado qué contiene.</span><span class="scn__ask">«Audita datos personales antes de que comparta estos datos.»</span><span class="scn__get">→ `PARTIAL` — no se recomienda compartir: la muestra demuestra que la búsqueda por patrón no basta.</span></li><li><b>Declaraciones que no coinciden entre sí</b><span class="scn__sit">La ficha del dataset declara una licencia abierta, el manifiesto otra distinta y el archivo de licencia de datos no menciona dos de las fuentes.</span><span class="scn__ask">«Revisa que la licencia y las declaraciones del dataset sean coherentes.»</span><span class="scn__get">→ `COMPLETED` — las tres discrepancias quedan documentadas; elegir la licencia es decisión del propietario.</span></li></ul>
+          </details>
+          <details>
+            <summary>Flujo y capacidades</summary>
+            <p class="detail-title">Fases</p>
+            <ol class="phases"><li>scope</li><li>source inventory</li><li>license resolution</li><li>compatibility analysis</li><li>third party text scan</li><li>personal data scan</li><li>expert review triage</li><li>declaration consistency</li><li>report</li></ol>
+            <p class="detail-title">Tools</p>
+            <p class="tools"><code>Read</code><code>Glob</code><code>Grep</code><code>Bash</code><code>WebSearch</code><code>WebFetch</code></p>
+            <p class="detail-title">Se detiene y pregunta antes de</p>
+            <ul class="gates"><li>scope_expansion</li><li>sensitive_data_export</li><li>legal_determination</li><li>dataset_publication</li></ul>
+          </details>
+          <a class="card__link" href="https://github.com/vladimiracunadev-create/operational-ai-agents/blob/main/agents/data-rights-audit-agent/README.md">
+            Ver contrato completo <span aria-hidden="true">→</span>
+          </a>
+        </article>
   </div>
 </section>
 
@@ -1130,7 +1290,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
       <thead><tr><th>Estado</th><th>Requisito mínimo</th><th>Hoy</th></tr></thead>
       <tbody>
           <tr><td><code>DRAFT</code></td><td>Definición incompleta; no debe instalarse.</td><td class="num">0</td></tr>
-          <tr><td><code>IMPLEMENTED</code></td><td>Contrato, instrucciones, schemas y evaluaciones deterministas disponibles.</td><td class="num">23</td></tr>
+          <tr><td><code>IMPLEMENTED</code></td><td>Contrato, instrucciones, schemas y evaluaciones deterministas disponibles.</td><td class="num">28</td></tr>
           <tr><td><code>OPERATIONAL_LOCAL</code></td><td>El propietario lo usó en una tarea real local con evidencia sanitizada.</td><td class="num">0</td></tr>
           <tr><td><code>INTEGRATED</code></td><td>Conectado a herramientas o servicios reales y probado de extremo a extremo.</td><td class="num">0</td></tr>
           <tr><td><code>PRODUCTION_OBSERVED</code></td><td>Uso recurrente con métricas, trazas y revisión humana.</td><td class="num">0</td></tr>
@@ -1138,7 +1298,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
     </table>
   </div>
   <p class="note">
-    <b>Qué significa esto.</b> Los 23 agentes declaran <code>IMPLEMENTED</code>: contrato,
+    <b>Qué significa esto.</b> Los 28 agentes declaran <code>IMPLEMENTED</code>: contrato,
     instrucciones, schemas y evaluaciones validados localmente. Eso demuestra integridad del paquete,
     <b>no</b> adopción productiva. La promoción de estado exige evidencia real y revisada.
   </p>

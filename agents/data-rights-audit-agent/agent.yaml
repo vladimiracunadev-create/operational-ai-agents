@@ -1,0 +1,139 @@
+{
+  "id": "data-rights-audit-agent",
+  "name": "Data Rights Audit Agent",
+  "icon": "🪪",
+  "version": "0.1.0",
+  "status": "IMPLEMENTED",
+  "category": "data-governance",
+  "risk": "high",
+  "description": "Audita licencias, texto de terceros y datos personales de un dataset o corpus antes de publicarlo o entrenar con él. No da asesoría legal.",
+  "delegate_when": "Úsalo antes de publicar, redistribuir o entrenar con un dataset o corpus cuando hay que saber qué licencias, textos ajenos o datos sensibles contiene.",
+  "mission": "Mostrar con evidencia qué restricciones y datos sensibles contiene un conjunto de datos, qué habría que excluir y qué no se pudo comprobar.",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Bash",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "disallowed_tools": [
+    "Edit",
+    "Write"
+  ],
+  "skill_dependencies": [],
+  "permission_mode": "plan",
+  "memory": "project",
+  "effort": "high",
+  "max_turns": 28,
+  "isolation": null,
+  "color": "pink",
+  "phases": [
+    "scope",
+    "source-inventory",
+    "license-resolution",
+    "compatibility-analysis",
+    "third-party-text-scan",
+    "personal-data-scan",
+    "expert-review-triage",
+    "declaration-consistency",
+    "report"
+  ],
+  "phase_details": {
+    "scope": "Acuerda qué datos se auditan, el uso previsto —publicar, entrenar o comercializar— y la autorización de lectura.",
+    "source-inventory": "Lista cada fuente, su titular y cuántos registros dependen de ella, incluidas las que no declaran origen.",
+    "license-resolution": "Abre la licencia de cada fuente y registra si permite derivados, redistribución y uso comercial, y qué exige.",
+    "compatibility-analysis": "Contrasta las licencias combinadas e indica qué restricción domina y qué combinaciones chocan.",
+    "third-party-text-scan": "Busca citas extensas, pasajes copiados y material sin licencia dentro de los registros.",
+    "personal-data-scan": "Busca datos personales por patrón y por muestra leída, sin copiarlos en el informe.",
+    "expert-review-triage": "Aparta el contenido que exige un experto o una autoridad antes de publicarse.",
+    "declaration-consistency": "Comprueba que manifiesto, ficha del dataset y archivo de licencia declaren lo mismo.",
+    "report": "Entrega hallazgos, registros a excluir, comprobaciones no ejecutadas y la advertencia de que no es asesoría legal."
+  },
+  "required_inputs": [
+    "dataset_path",
+    "source_declarations",
+    "intended_use"
+  ],
+  "deliverables": [
+    "source_license_matrix",
+    "rights_findings",
+    "personal_data_findings",
+    "exclusion_list",
+    "unexecuted_checks"
+  ],
+  "approval_points": [
+    "scope_expansion",
+    "sensitive_data_export",
+    "legal_determination",
+    "dataset_publication"
+  ],
+  "checks": [
+    "Resolver la licencia de cada fuente leyendo su texto, no su nombre.",
+    "Evaluar la compatibilidad de las licencias al combinarlas.",
+    "Referenciar los datos personales por identificador de registro, sin reproducirlos.",
+    "Declarar qué cubrió cada búsqueda y qué quedó sin ejecutar.",
+    "Comparar las declaraciones de licencia entre todos los documentos del conjunto.",
+    "Advertir que el informe no es asesoría legal."
+  ],
+  "non_goals": [
+    "Dar asesoría legal",
+    "Declarar que un conjunto es seguro o libre de derechos",
+    "Modificar o borrar registros",
+    "Publicar el dataset"
+  ],
+  "scenarios": [
+    {
+      "title": "Combinar fuentes con licencias distintas",
+      "context": "Un dataset reúne cinco fuentes: dos de dominio abierto, una que exige compartir igual, una que prohíbe el uso comercial y una sin licencia visible.",
+      "ask": "Dime si puedo publicar y entrenar comercialmente con este dataset.",
+      "walkthrough": [
+        "`license-resolution` — abre el texto de cada licencia y no se fía de la etiqueta del repositorio.",
+        "`compatibility-analysis` — identifica qué restricción domina sobre el conjunto combinado.",
+        "`report` — separa lo verificable de la decisión jurídica, que no le corresponde."
+      ],
+      "returns": "| Fuente | Uso comercial | Acción |\n|---|---|---|\n| 2 abiertas | permitido | atribuir |\n| compartir igual | condicionado | revisar |\n| no comercial | no | excluir |\n| sin licencia | desconocido | excluir |",
+      "status": "`PARTIAL` — hallazgos y exclusiones propuestos; la determinación legal queda para un profesional."
+    },
+    {
+      "title": "Buscar datos personales antes de subir",
+      "context": "Un corpus de 40.000 registros extraídos de tickets de soporte se quiere compartir con un equipo externo y nadie ha revisado qué contiene.",
+      "ask": "Audita datos personales antes de que comparta estos datos.",
+      "walkthrough": [
+        "`personal-data-scan` — busca por patrón correos, teléfonos e identificadores en la totalidad de los registros.",
+        "`source-inventory` — identifica qué campos de texto libre quedan fuera de la búsqueda automática.",
+        "`report` — entrega identificadores de registro y tipos de dato, nunca los valores encontrados."
+      ],
+      "returns": "- **Registros con coincidencias** — 312, por identificador y tipo.\n- **Muestra leída** — 200, con 11 nombres no detectados por patrón.\n- **No ejecutado** — adjuntos binarios.",
+      "status": "`PARTIAL` — no se recomienda compartir: la muestra demuestra que la búsqueda por patrón no basta."
+    },
+    {
+      "title": "Declaraciones que no coinciden entre sí",
+      "context": "La ficha del dataset declara una licencia abierta, el manifiesto otra distinta y el archivo de licencia de datos no menciona dos de las fuentes.",
+      "ask": "Revisa que la licencia y las declaraciones del dataset sean coherentes.",
+      "walkthrough": [
+        "`declaration-consistency` — contrasta los tres documentos campo por campo.",
+        "`source-inventory` — reconstruye las fuentes reales desde la procedencia de cada registro.",
+        "`report` — indica qué declaración sostienen los datos y cuál habría que corregir."
+      ],
+      "returns": "| Documento | Declara | Problema |\n|---|---|---|\n| ficha | licencia abierta | omite atribución |\n| manifiesto | otra licencia | contradice la ficha |\n| licencia de datos | 3 fuentes | faltan 2 |",
+      "status": "`COMPLETED` — las tres discrepancias quedan documentadas; elegir la licencia es decisión del propietario."
+    }
+  ],
+  "limitations": [
+    "No es asesoría legal ni reemplaza la revisión de un profesional.",
+    "La búsqueda por patrones y muestras no demuestra la ausencia de datos personales."
+  ],
+  "failure_modes": [
+    "Si una fuente no tiene licencia comprobable, se trata como no apta para publicar y se declara.",
+    "Si no puede leer parte del conjunto, la reporta como no ejecutada y cierra PARTIAL."
+  ],
+  "audit_events": [
+    "analysis_started",
+    "tool_read_completed",
+    "finding_emitted",
+    "evidence_linked",
+    "human_decision_recorded",
+    "analysis_completed"
+  ]
+}

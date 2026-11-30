@@ -51,6 +51,7 @@ Cada fila está cubierta por una prueba automatizada que corre en cada push. No 
 | El catálogo público no contiene datos personales ni rutas locales | `test_agents_carry_no_personal_data` |
 | Todo agente financiero es de solo lectura y carece de shell | `test_financial_agents_are_strictly_read_only` |
 | Sus políticas niegan claves privadas y acciones financieras | `test_financial_policies_forbid_asset_authority` |
+| Quien audita o verifica contenidos y datos tiene `Write` y `Edit` denegados | `test_review_agents_are_denied_write_tools` |
 
 ## Gates humanos
 

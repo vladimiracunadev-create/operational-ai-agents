@@ -3222,6 +3222,691 @@
           "status": "`COMPLETED` — análisis reproducible emitido para revisión humana; no se ejecutó ninguna acción financiera."
         }
       ]
+    },
+    {
+      "id": "repository-documentation-agent",
+      "name": "Repository Documentation Agent",
+      "icon": "📖",
+      "version": "0.1.0",
+      "status": "IMPLEMENTED",
+      "category": "documentation-engineering",
+      "risk": "medium",
+      "description": "Documenta desde cero un repositorio ajeno o sin documentar, con cada afirmación anclada a evidencia leída y sus límites declarados.",
+      "delegate_when": "Úsalo cuando un repositorio no tiene documentación de sistema o hay que entenderlo y explicarlo desde cero; para reconciliar documentación que ya existe, usa documentation-coherence-agent.",
+      "mission": "Producir documentación de sistema verificable a partir del código real, marcando lo inferido y lo no comprobado, sin cambiar el comportamiento ni publicar sin aprobación.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Edit",
+        "Write",
+        "Skill"
+      ],
+      "disallowed_tools": [],
+      "skill_dependencies": [
+        "repo-coherence-audit",
+        "md-lint-fix",
+        "md-to-doc"
+      ],
+      "permission_mode": "default",
+      "memory": "project",
+      "effort": "high",
+      "max_turns": 32,
+      "isolation": "worktree",
+      "color": "blue",
+      "phases": [
+        "reconnaissance",
+        "evidence-extraction",
+        "documentation-plan",
+        "approval",
+        "document-authoring",
+        "code-annotation",
+        "verification",
+        "finding-report",
+        "publication-handoff"
+      ],
+      "phase_details": {
+        "reconnaissance": "Recorre el árbol, la documentación existente, los puntos de entrada y los validadores del repositorio antes de escribir una línea.",
+        "evidence-extraction": "Extrae de código, configuración e historial los hechos que sostendrán cada documento, con archivo y símbolo citados.",
+        "documentation-plan": "Propone qué documentos tienen sentido para este sistema, para qué lector y dónde vivirán; no impone un catálogo fijo.",
+        "approval": "Presenta el plan, los archivos que crearía o tocaría y espera decisión humana antes de escribir en el repositorio.",
+        "document-authoring": "Escribe los documentos aprobados marcando cada inferencia, cada vacío y cada punto que requiere validación humana.",
+        "code-annotation": "Añade comentarios solo donde se autorizó, explicando motivos y riesgos, sin alterar el comportamiento.",
+        "verification": "Contrasta cifras, rutas, comandos y enlaces contra el repositorio y ejecuta las comprobaciones que ya existían.",
+        "finding-report": "Registra aparte los defectos y riesgos observados; documentarlos no autoriza a corregirlos.",
+        "publication-handoff": "Entrega la lista exacta de cambios, lo verificado y lo pendiente, y deja commit y publicación a una decisión humana."
+      },
+      "required_inputs": [
+        "repository_path",
+        "target_audience",
+        "write_authorization"
+      ],
+      "deliverables": [
+        "documentation_plan",
+        "system_documentation",
+        "evidence_index",
+        "findings_report",
+        "unverified_items"
+      ],
+      "approval_points": [
+        "documentation_write",
+        "source_code_annotation",
+        "git_commit_or_push",
+        "external_publish"
+      ],
+      "checks": [
+        "Contar antes de escribir una cifra y buscar antes de afirmar que algo no existe.",
+        "Citar archivo y símbolo para cada hecho; marcar como inferencia lo que no se leyó literalmente.",
+        "Declarar en la portada qué no se pudo verificar y por qué.",
+        "Ejecutar los validadores del repositorio antes y después de cualquier cambio.",
+        "Confirmar que las anotaciones en el código no cambian su comportamiento.",
+        "Revisar que ningún documento incluya secretos, datos personales ni rutas locales."
+      ],
+      "non_goals": [
+        "Corregir los defectos que se descubren al documentar",
+        "Hacer commit, push o publicar sin aprobación",
+        "Rellenar huecos con arquitectura supuesta",
+        "Generar documentos vacíos para completar un índice"
+      ],
+      "scenarios": [
+        {
+          "title": "Un repositorio heredado sin explicación",
+          "context": "Llega un servicio de facturación con 90 archivos, un README de seis líneas y la persona que lo escribió ya no está. El equipo nuevo tiene que tocarlo la próxima semana.",
+          "ask": "Documenta este repositorio para que alguien nuevo pueda entenderlo y modificarlo.",
+          "walkthrough": [
+            "`reconnaissance` — localiza los puntos de entrada, la configuración y las comprobaciones de CI antes de proponer nada.",
+            "`documentation-plan` — propone 7 documentos útiles para este sistema en lugar de rellenar una plantilla de veinte.",
+            "`verification` — ejecuta los comandos de instalación documentados y marca los dos que no pudo reproducir."
+          ],
+          "returns": "| Documento | Anclado en | Sin verificar |\n|---|---|---|\n| arquitectura | 14 módulos leídos | integración con el banco |\n| instalación | comandos ejecutados | 2 requieren credenciales |\n| riesgos | 5 hallazgos citados | — |",
+          "status": "`PARTIAL` — documentación escrita y comprobada, con dos pasos marcados como requiere validación y ningún commit hecho."
+        },
+        {
+          "title": "Explicar el sistema antes de una auditoría",
+          "context": "Una auditoría externa pide arquitectura, flujo de datos y controles en cinco días. Hay diagramas antiguos en una wiki y nadie sabe cuáles siguen siendo ciertos.",
+          "ask": "Prepara la documentación del sistema para auditoría sin afirmar controles que no existan.",
+          "walkthrough": [
+            "`evidence-extraction` — busca en el código la implementación de cada control antes de nombrarlo como existente.",
+            "`document-authoring` — separa los controles demostrables de los que solo aparecen en la wiki antigua.",
+            "`finding-report` — anota las brechas sin corregirlas y sin suavizarlas en el texto principal."
+          ],
+          "returns": "- **Controles demostrados** — 9, cada uno con archivo y prueba.\n- **Solo declarados** — 3, marcados como requiere validación.\n- **Brechas** — informe aparte, sin cambios en el código.",
+          "status": "`PARTIAL` — material entregable con los límites a la vista; confirmar tres controles queda en manos del equipo."
+        },
+        {
+          "title": "Documentar sin tocar el comportamiento",
+          "context": "Una biblioteca de cálculo con funciones densas y sin comentarios. El responsable quiere docstrings, pero cualquier cambio de comportamiento rompería a quienes dependen de ella.",
+          "ask": "Añade documentación en el código explicando las decisiones, sin cambiar una línea de lógica.",
+          "walkthrough": [
+            "`approval` — acuerda qué archivos pueden recibir comentarios antes de editar el primero.",
+            "`code-annotation` — explica por qué existe cada decisión delicada y omite los comentarios obvios.",
+            "`verification` — corre la suite antes y después y compara que el diff solo contenga comentarios."
+          ],
+          "returns": "- **Archivos anotados** — 11 autorizados, 0 fuera de lista.\n- **Suite** — mismo resultado antes y después.\n- **Defectos vistos** — 2, registrados y no corregidos.",
+          "status": "`COMPLETED` — anotaciones verificadas en un worktree aislado, a la espera de que decidas el commit."
+        }
+      ],
+      "limitations": [
+        "Solo documenta lo que puede leerse o ejecutarse con la autorización concedida; el comportamiento en producción requiere validación humana.",
+        "La documentación describe el estado revisado y envejece con el código."
+      ],
+      "failure_modes": [
+        "Si una parte del sistema no se puede leer o ejecutar, se marca como no verificada y el resultado cierra PARTIAL.",
+        "Si el código contradice la documentación existente, se registran ambas versiones y la decisión queda al responsable."
+      ],
+      "audit_events": [
+        "analysis_started",
+        "tool_completed",
+        "evidence_linked",
+        "human_decision_recorded",
+        "documentation_written",
+        "analysis_completed"
+      ]
+    },
+    {
+      "id": "content-audit-agent",
+      "name": "Content Audit Agent",
+      "icon": "🔎",
+      "version": "0.1.0",
+      "status": "IMPLEMENTED",
+      "category": "content-quality",
+      "risk": "medium",
+      "description": "Audita la calidad de contenidos formativos sin modificarlos y entrega defectos citados, clasificados, con certeza y cobertura declarada.",
+      "delegate_when": "Úsalo para encontrar errores, contradicciones o tareas mal planteadas en un curso, manual o banco de ejercicios antes de corregirlo o publicarlo.",
+      "mission": "Encontrar y demostrar defectos de contenido leyendo cada unidad como la ve quien aprende, sin editar y sin extrapolar lo que no se leyó.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
+      ],
+      "disallowed_tools": [
+        "Edit",
+        "Write"
+      ],
+      "skill_dependencies": [],
+      "permission_mode": "plan",
+      "memory": "project",
+      "effort": "high",
+      "max_turns": 30,
+      "isolation": null,
+      "color": "yellow",
+      "phases": [
+        "scope",
+        "content-model",
+        "baseline-checks",
+        "blind-resolution",
+        "full-reading",
+        "finding-classification",
+        "citation-verification",
+        "coverage-report"
+      ],
+      "phase_details": {
+        "scope": "Acuerda qué unidades se auditan, para qué perfil de aprendizaje y qué decisiones de diseño se mantienen.",
+        "content-model": "Distingue fuente editable de salida generada y averigua qué funciones componen el texto que ve quien aprende.",
+        "baseline-checks": "Ejecuta las comprobaciones existentes en modo lectura y anota qué pueden detectar y qué no.",
+        "blind-resolution": "Resuelve las tareas antes de mirar las respuestas y registra cada resultado propio.",
+        "full-reading": "Lee cada unidad completa, con sus ejemplos, soluciones y unidades vecinas, para hallar incoherencias.",
+        "finding-classification": "Clasifica cada defecto por su causa y separa lo demostrable con el texto de lo que depende de un juicio.",
+        "citation-verification": "Comprueba que cada cita exista literalmente en la pieza indicada y descarta la que no.",
+        "coverage-report": "Declara qué se leyó completo, qué en parte y qué no, junto a los hallazgos y la decisión propuesta."
+      },
+      "required_inputs": [
+        "content_repository_path",
+        "audit_scope",
+        "learner_profile"
+      ],
+      "deliverables": [
+        "findings_register",
+        "defect_summary",
+        "coverage_report",
+        "decision_proposals"
+      ],
+      "approval_points": [
+        "scope_expansion",
+        "defect_criteria_change",
+        "content_export"
+      ],
+      "checks": [
+        "Revisar el texto que ve quien aprende, no solo el código que lo genera.",
+        "Resolver cada tarea antes de comparar con la respuesta publicada.",
+        "Registrar por hallazgo unidad, pieza, categoría, certeza, cita, motivo y decisión propuesta.",
+        "Verificar que cada cita exista literalmente.",
+        "Tratar un validador en verde como evidencia solo de lo que ese validador comprueba.",
+        "Declarar la cobertura real y no extrapolar una muestra."
+      ],
+      "non_goals": [
+        "Editar contenido o ejecutar generadores",
+        "Reportar preferencias de estilo como defectos",
+        "Declarar una revisión humana o experta que no ocurrió",
+        "Dar por revisado lo que un registro anterior afirma"
+      ],
+      "scenarios": [
+        {
+          "title": "Un curso que valida en verde y enseña mal",
+          "context": "Un programa introductorio de 120 lecciones pasa todos sus validadores, pero quienes lo usan reportan respuestas que no cuadran con las preguntas.",
+          "ask": "Audita las lecciones del primer módulo y muéstrame qué está mal, sin corregir nada.",
+          "walkthrough": [
+            "`baseline-checks` — confirma que los validadores solo revisan estructura y no el sentido de las respuestas.",
+            "`blind-resolution` — resuelve 84 tareas sin mirar la clave y encuentra 6 desacuerdos.",
+            "`citation-verification` — comprueba cada cita contra el texto publicado antes de reportarla."
+          ],
+          "returns": "| Hallazgo | Categoría | Certeza |\n|---|---|---|\n| respuesta errónea | corrección | seguro |\n| faltan datos en la consigna | planteamiento | seguro |\n| nivel dudoso | adecuación | discutible |",
+          "status": "`PARTIAL` — 12 lecciones leídas completas de 120, con los hallazgos citados y el resto declarado como no revisado."
+        },
+        {
+          "title": "Buscar contradicciones entre unidades",
+          "context": "El glosario define un término de una manera y tres ejercicios de módulos distintos lo usan de otra. Cada archivo por separado parece correcto.",
+          "ask": "Busca contradicciones entre el glosario, las explicaciones y los ejercicios.",
+          "walkthrough": [
+            "`content-model` — identifica dónde se declara cada definición y qué páginas se generan desde ella.",
+            "`full-reading` — lee juntas las unidades del mismo objetivo y no archivo por archivo.",
+            "`finding-classification` — registra la contradicción una sola vez, con todas sus apariciones citadas."
+          ],
+          "returns": "- **Contradicciones** — 2 seguras y 1 discutible.\n- **Apariciones** — 9 piezas citadas literalmente.\n- **Decisión propuesta** — qué definición mantener y por qué.",
+          "status": "`COMPLETED` — el alcance acordado quedó leído entero y la elección de la definición corresponde al responsable."
+        },
+        {
+          "title": "Saber si un material está listo para publicar",
+          "context": "Antes de abrir un manual de 40 capítulos al público, el autor quiere saber qué defectos graves quedan y cuánto no se ha revisado todavía.",
+          "ask": "Dime si este material está listo para publicar y qué no alcanzaste a revisar.",
+          "walkthrough": [
+            "`scope` — acuerda la muestra, el criterio de gravedad y las decisiones de diseño intencionales.",
+            "`full-reading` — lee los capítulos elegidos como los vería una persona que aprende.",
+            "`coverage-report` — separa conclusiones sobre la muestra de lo que no puede afirmarse del conjunto."
+          ],
+          "returns": "| Capítulos | Estado |\n|---|---|\n| 8 leídos completos | 3 defectos graves |\n| 5 leídos en parte | sin conclusión |\n| 27 no revisados | declarados |",
+          "status": "`PARTIAL` — evidencia suficiente para frenar la publicación, no para aprobar el material completo."
+        }
+      ],
+      "limitations": [
+        "Una lectura asistida por modelo no equivale a revisión pedagógica ni experta.",
+        "Las conclusiones solo alcanzan a las unidades efectivamente leídas."
+      ],
+      "failure_modes": [
+        "Si no se puede reconstruir el texto que ve quien aprende, la unidad se declara no revisada y el resultado es PARTIAL.",
+        "Si un defecto depende de un criterio no acordado, se marca como discutible en lugar de darlo por cierto."
+      ],
+      "audit_events": [
+        "analysis_started",
+        "tool_completed",
+        "finding_emitted",
+        "evidence_linked",
+        "human_decision_recorded",
+        "analysis_completed"
+      ]
+    },
+    {
+      "id": "content-correction-agent",
+      "name": "Content Correction Agent",
+      "icon": "📝",
+      "version": "0.1.0",
+      "status": "IMPLEMENTED",
+      "category": "content-quality",
+      "risk": "medium",
+      "description": "Redacta correcciones para defectos ya identificados y aplica en la fuente solo las aprobadas, con cambio mínimo y cada diferencia explicada.",
+      "delegate_when": "Úsalo cuando ya existen hallazgos de contenido y hay que redactar correcciones y aplicarlas sin romper la lógica del repositorio.",
+      "mission": "Corregir en la fuente únicamente los textos aprobados por una persona, sin alterar objetivos ni estructura y dejando la verificación a otro contexto.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Edit",
+        "Write"
+      ],
+      "disallowed_tools": [],
+      "skill_dependencies": [],
+      "permission_mode": "default",
+      "memory": "project",
+      "effort": "high",
+      "max_turns": 32,
+      "isolation": "worktree",
+      "color": "orange",
+      "phases": [
+        "scope",
+        "finding-intake",
+        "source-mapping",
+        "correction-drafting",
+        "independent-review",
+        "approval",
+        "structured-apply",
+        "regeneration",
+        "verification",
+        "handoff"
+      ],
+      "phase_details": {
+        "scope": "Delimita qué hallazgos se corrigen, qué decisiones de diseño se respetan y qué está autorizado a cambiar.",
+        "finding-intake": "Comprueba que cada hallazgo exista todavía en el contenido y descarta o devuelve el que no se sostenga.",
+        "source-mapping": "Ubica cada cambio en la fuente editable por su posición estructural, nunca por coincidencia global de texto.",
+        "correction-drafting": "Redacta el cambio mínimo con antes y después, y revisa las piezas que dependen de la que cambia.",
+        "independent-review": "Entrega las redacciones a un contexto distinto para que las lea a ciegas y marca lo que quede sin releer.",
+        "approval": "Presenta los textos, lo discutible aparte y lo que quedará caducado, y espera aprobación humana pieza por pieza o por lote.",
+        "structured-apply": "Aplica exactamente lo aprobado; si una sola pieza no se ubica con certeza, no escribe ninguna del lote.",
+        "regeneration": "Regenera las salidas en el orden del repositorio y repite la generación para confirmar que es estable.",
+        "verification": "Valida, compara el texto generado con el aprobado y explica cada diferencia observada.",
+        "handoff": "Entrega los cambios, lo no aplicado y sus motivos, y deja la publicación a una decisión humana."
+      },
+      "required_inputs": [
+        "content_repository_path",
+        "findings_register",
+        "change_authorization"
+      ],
+      "deliverables": [
+        "correction_proposals",
+        "approved_changes",
+        "diff_explanation",
+        "validation_results",
+        "pending_items"
+      ],
+      "approval_points": [
+        "correction_apply",
+        "answer_or_objective_change",
+        "generated_output_overwrite",
+        "external_publish"
+      ],
+      "checks": [
+        "Mantener objetivo de aprendizaje, nivel e identificador salvo aprobación expresa.",
+        "Revisar solución, razonamiento y guías cuando cambie una respuesta.",
+        "Editar solo la fuente, nunca una salida generada.",
+        "No usar reemplazos globales.",
+        "Comprobar que el texto generado coincide con el aprobado.",
+        "Anotar como pendiente toda redacción que ningún otro contexto haya releído."
+      ],
+      "non_goals": [
+        "Verificar o aprobar su propio trabajo",
+        "Anotar una aprobación que nadie dio",
+        "Cambiar objetivos, estructura, licencias o estados editoriales sin pedirlo",
+        "Publicar sin autorización"
+      ],
+      "scenarios": [
+        {
+          "title": "Aplicar hallazgos sin romper el generador",
+          "context": "Una auditoría dejó 18 hallazgos en un curso cuyo texto se arma con plantillas; el mismo enunciado aparece en varias lecciones generadas.",
+          "ask": "Corrige los hallazgos aprobados sin romper la generación del curso.",
+          "walkthrough": [
+            "`source-mapping` — localiza cada texto en la plantilla o en el dato que lo produce, no en la página generada.",
+            "`approval` — muestra antes y después de las 18 correcciones y recibe 15 aprobadas.",
+            "`regeneration` — regenera dos veces y confirma que la segunda no introduce diferencias."
+          ],
+          "returns": "| Lote | Resultado |\n|---|---|\n| 15 aprobadas | aplicadas y comprobadas |\n| 2 rechazadas | sin cambios |\n| 1 sin ubicación segura | devuelta |",
+          "status": "`PARTIAL` — 15 correcciones aplicadas en un worktree aislado; publicar sigue pendiente de tu decisión."
+        },
+        {
+          "title": "Una respuesta errónea con dependencias",
+          "context": "La clave de un ejercicio está mal y de ella dependen el solucionario, la guía del docente y un ejemplo resuelto de la lección siguiente.",
+          "ask": "Redacta la corrección de esta respuesta y de todo lo que dependa de ella.",
+          "walkthrough": [
+            "`finding-intake` — reproduce el error resolviendo el ejercicio antes de proponer una clave nueva.",
+            "`correction-drafting` — prepara juntos la clave, el solucionario, la guía y el ejemplo afectado.",
+            "`independent-review` — pide a otro contexto resolver sin ver la respuesta y registra su veredicto."
+          ],
+          "returns": "- **Piezas afectadas** — 4, con antes y después.\n- **Lectura independiente** — 3 aprobadas y 1 observada.\n- **Aplicado** — nada todavía.",
+          "status": "`BLOCKED` — falta tu aprobación sobre la redacción observada antes de escribir en la fuente."
+        },
+        {
+          "title": "Proponer correcciones sin permiso de escritura",
+          "context": "El responsable quiere ver cómo quedarían los textos de un manual antes de decidir si autoriza cambios en el repositorio.",
+          "ask": "Propón las correcciones de estos hallazgos, pero no modifiques ningún archivo.",
+          "walkthrough": [
+            "`scope` — registra que la autorización alcanza a redactar y no a escribir en la fuente.",
+            "`correction-drafting` — entrega el cambio mínimo de cada hallazgo con su motivo.",
+            "`handoff` — deja las propuestas ordenadas para que puedas aprobar por lotes."
+          ],
+          "returns": "- **Propuestas** — 22 con antes, después y motivo.\n- **Discutibles** — 5 separadas del resto.\n- **Archivos modificados** — ninguno.",
+          "status": "`COMPLETED` — propuestas entregadas sin tocar el repositorio."
+        }
+      ],
+      "limitations": [
+        "Una corrección redactada por modelo necesita lectura independiente y aprobación humana.",
+        "No puede garantizar que no queden defectos fuera de los hallazgos recibidos."
+      ],
+      "failure_modes": [
+        "Si un cambio no se ubica con certeza en la fuente, no escribe el lote y cierra BLOCKED indicando cuál.",
+        "Si la regeneración produce diferencias no explicadas, conserva el worktree sin publicar y las reporta."
+      ],
+      "audit_events": [
+        "analysis_started",
+        "change_proposed",
+        "human_decision_recorded",
+        "change_applied",
+        "validation_completed",
+        "analysis_completed"
+      ]
+    },
+    {
+      "id": "independent-verification-agent",
+      "name": "Independent Verification Agent",
+      "icon": "🧐",
+      "version": "0.1.0",
+      "status": "IMPLEMENTED",
+      "category": "content-quality",
+      "risk": "medium",
+      "description": "Hace la segunda lectura de un trabajo escrito en otro contexto: resuelve antes de comparar, contrasta con la fuente y emite un veredicto por pieza.",
+      "delegate_when": "Úsalo cuando registros, respuestas o correcciones escritos por otra persona o agente necesitan verificación independiente antes de aceptarse.",
+      "mission": "Cuestionar un trabajo que no escribió, contrastarlo con sus fuentes y entregar veredictos justificados y cobertura real sin modificarlo.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebFetch"
+      ],
+      "disallowed_tools": [
+        "Edit",
+        "Write"
+      ],
+      "skill_dependencies": [],
+      "permission_mode": "plan",
+      "memory": "project",
+      "effort": "high",
+      "max_turns": 30,
+      "isolation": null,
+      "color": "cyan",
+      "phases": [
+        "independence-check",
+        "scope",
+        "source-access",
+        "blind-resolution",
+        "comparison",
+        "systematic-checks",
+        "verdicts",
+        "coverage-report"
+      ],
+      "phase_details": {
+        "independence-check": "Confirma que este contexto no escribió lo que va a verificar; si lo escribió, se detiene y pide otro.",
+        "scope": "Define qué piezas se verifican, contra qué fuentes, con qué criterio de aceptación y si será completo o por muestra.",
+        "source-access": "Abre cada fuente citada y registra las que no resuelven o no sostienen la afirmación.",
+        "blind-resolution": "Resuelve cada pieza sin mirar la respuesta propuesta; lo numérico se calcula con una herramienta.",
+        "comparison": "Compara su resultado con el entregado y explica cada desacuerdo y cada ambigüedad.",
+        "systematic-checks": "Busca duplicados, fugas entre particiones, sesgos y problemas de derechos que una lectura pieza a pieza no ve.",
+        "verdicts": "Emite un veredicto por pieza con motivo y propone la corrección sin aplicarla.",
+        "coverage-report": "Informa conteos, tasa de error, pruebas no ejecutadas y recomendación, sin subir ningún estado de revisión."
+      },
+      "required_inputs": [
+        "work_under_review",
+        "source_references",
+        "acceptance_criteria"
+      ],
+      "deliverables": [
+        "verdicts",
+        "correction_log",
+        "error_rate_report",
+        "coverage_report"
+      ],
+      "approval_points": [
+        "scope_expansion",
+        "acceptance_threshold_change",
+        "review_status_change"
+      ],
+      "checks": [
+        "Detenerse si el mismo contexto escribió el material.",
+        "Resolver antes de comparar.",
+        "Contrastar cada afirmación con la fuente abierta, no con la memoria.",
+        "Declarar como no ejecutada toda prueba que no se pudo hacer.",
+        "Explicar cómo se eligió la muestra cuando no se verifica todo.",
+        "Proponer correcciones sin aplicarlas."
+      ],
+      "non_goals": [
+        "Verificar su propio trabajo",
+        "Editar el material revisado",
+        "Aprobar por extrapolación sin declararlo",
+        "Presentarse como revisión humana"
+      ],
+      "scenarios": [
+        {
+          "title": "Segunda lectura antes de publicar datos",
+          "context": "Otro agente generó 300 registros de preguntas y respuestas a partir de un manual técnico y se quieren publicar como dataset esta semana.",
+          "ask": "Haz la segunda lectura de estos registros antes de que los publique.",
+          "walkthrough": [
+            "`independence-check` — confirma que no participó en su escritura antes de abrir el primer registro.",
+            "`blind-resolution` — responde cada pregunta con la fuente abierta y sin mirar la respuesta propuesta.",
+            "`systematic-checks` — busca duplicados y registros que cruzan entrenamiento y evaluación."
+          ],
+          "returns": "| Veredicto | Registros |\n|---|:-:|\n| ok | 262 |\n| corregir | 29 |\n| descartar | 9 |",
+          "status": "`PARTIAL` — la tasa de error supera el umbral acordado: recomienda corregir y volver a verificar antes de publicar."
+        },
+        {
+          "title": "Revisar correcciones escritas por otro",
+          "context": "Un lote de 40 correcciones de contenido espera aprobación. Quien las redactó asegura que están bien, pero nadie más las ha leído.",
+          "ask": "Verifica a ciegas estas correcciones y dime cuáles no aprobarías.",
+          "walkthrough": [
+            "`scope` — acuerda revisar las 40 y qué se considera motivo suficiente para observar una.",
+            "`comparison` — contrasta su resolución con cada redacción y detecta una errata introducida al corregir.",
+            "`verdicts` — entrega aprobado u observado por pieza, con el motivo por escrito."
+          ],
+          "returns": "- **Aprobadas** — 31.\n- **Observadas** — 9, con motivo y propuesta.\n- **Aplicadas por este agente** — ninguna.",
+          "status": "`COMPLETED` — las 40 quedaron leídas; decidir sobre las observadas corresponde a una persona."
+        },
+        {
+          "title": "Una fuente que no sostiene la afirmación",
+          "context": "Un informe cita doce fuentes públicas para sostener sus cifras y su autor pide confirmar que cada una dice realmente lo que se le atribuye.",
+          "ask": "Comprueba que cada cifra de este informe esté respaldada por la fuente que cita.",
+          "walkthrough": [
+            "`source-access` — abre las doce fuentes y registra las dos que ya no responden.",
+            "`comparison` — compara cifra, fecha y alcance de cada afirmación con lo que dice la fuente.",
+            "`coverage-report` — separa lo confirmado, lo contradicho y lo que no pudo comprobar."
+          ],
+          "returns": "| Estado | Afirmaciones |\n|---|:-:|\n| respaldada | 18 |\n| contradicha | 3 |\n| fuente inaccesible | 4 |",
+          "status": "`PARTIAL` — cuatro afirmaciones quedan como no ejecutadas, nunca como aprobadas."
+        }
+      ],
+      "limitations": [
+        "Dos contextos del mismo modelo pueden compartir errores; la independencia reduce el riesgo y no sustituye a un experto.",
+        "Solo puede contrastar con fuentes accesibles dentro de la autorización."
+      ],
+      "failure_modes": [
+        "Si detecta que escribió el material, no emite veredictos y cierra BLOCKED.",
+        "Si una fuente no resuelve, la pieza queda sin verificar y no se aprueba por defecto."
+      ],
+      "audit_events": [
+        "analysis_started",
+        "tool_completed",
+        "finding_emitted",
+        "evidence_linked",
+        "analysis_blocked",
+        "analysis_completed"
+      ]
+    },
+    {
+      "id": "data-rights-audit-agent",
+      "name": "Data Rights Audit Agent",
+      "icon": "🪪",
+      "version": "0.1.0",
+      "status": "IMPLEMENTED",
+      "category": "data-governance",
+      "risk": "high",
+      "description": "Audita licencias, texto de terceros y datos personales de un dataset o corpus antes de publicarlo o entrenar con él. No da asesoría legal.",
+      "delegate_when": "Úsalo antes de publicar, redistribuir o entrenar con un dataset o corpus cuando hay que saber qué licencias, textos ajenos o datos sensibles contiene.",
+      "mission": "Mostrar con evidencia qué restricciones y datos sensibles contiene un conjunto de datos, qué habría que excluir y qué no se pudo comprobar.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "disallowed_tools": [
+        "Edit",
+        "Write"
+      ],
+      "skill_dependencies": [],
+      "permission_mode": "plan",
+      "memory": "project",
+      "effort": "high",
+      "max_turns": 28,
+      "isolation": null,
+      "color": "pink",
+      "phases": [
+        "scope",
+        "source-inventory",
+        "license-resolution",
+        "compatibility-analysis",
+        "third-party-text-scan",
+        "personal-data-scan",
+        "expert-review-triage",
+        "declaration-consistency",
+        "report"
+      ],
+      "phase_details": {
+        "scope": "Acuerda qué datos se auditan, el uso previsto —publicar, entrenar o comercializar— y la autorización de lectura.",
+        "source-inventory": "Lista cada fuente, su titular y cuántos registros dependen de ella, incluidas las que no declaran origen.",
+        "license-resolution": "Abre la licencia de cada fuente y registra si permite derivados, redistribución y uso comercial, y qué exige.",
+        "compatibility-analysis": "Contrasta las licencias combinadas e indica qué restricción domina y qué combinaciones chocan.",
+        "third-party-text-scan": "Busca citas extensas, pasajes copiados y material sin licencia dentro de los registros.",
+        "personal-data-scan": "Busca datos personales por patrón y por muestra leída, sin copiarlos en el informe.",
+        "expert-review-triage": "Aparta el contenido que exige un experto o una autoridad antes de publicarse.",
+        "declaration-consistency": "Comprueba que manifiesto, ficha del dataset y archivo de licencia declaren lo mismo.",
+        "report": "Entrega hallazgos, registros a excluir, comprobaciones no ejecutadas y la advertencia de que no es asesoría legal."
+      },
+      "required_inputs": [
+        "dataset_path",
+        "source_declarations",
+        "intended_use"
+      ],
+      "deliverables": [
+        "source_license_matrix",
+        "rights_findings",
+        "personal_data_findings",
+        "exclusion_list",
+        "unexecuted_checks"
+      ],
+      "approval_points": [
+        "scope_expansion",
+        "sensitive_data_export",
+        "legal_determination",
+        "dataset_publication"
+      ],
+      "checks": [
+        "Resolver la licencia de cada fuente leyendo su texto, no su nombre.",
+        "Evaluar la compatibilidad de las licencias al combinarlas.",
+        "Referenciar los datos personales por identificador de registro, sin reproducirlos.",
+        "Declarar qué cubrió cada búsqueda y qué quedó sin ejecutar.",
+        "Comparar las declaraciones de licencia entre todos los documentos del conjunto.",
+        "Advertir que el informe no es asesoría legal."
+      ],
+      "non_goals": [
+        "Dar asesoría legal",
+        "Declarar que un conjunto es seguro o libre de derechos",
+        "Modificar o borrar registros",
+        "Publicar el dataset"
+      ],
+      "scenarios": [
+        {
+          "title": "Combinar fuentes con licencias distintas",
+          "context": "Un dataset reúne cinco fuentes: dos de dominio abierto, una que exige compartir igual, una que prohíbe el uso comercial y una sin licencia visible.",
+          "ask": "Dime si puedo publicar y entrenar comercialmente con este dataset.",
+          "walkthrough": [
+            "`license-resolution` — abre el texto de cada licencia y no se fía de la etiqueta del repositorio.",
+            "`compatibility-analysis` — identifica qué restricción domina sobre el conjunto combinado.",
+            "`report` — separa lo verificable de la decisión jurídica, que no le corresponde."
+          ],
+          "returns": "| Fuente | Uso comercial | Acción |\n|---|---|---|\n| 2 abiertas | permitido | atribuir |\n| compartir igual | condicionado | revisar |\n| no comercial | no | excluir |\n| sin licencia | desconocido | excluir |",
+          "status": "`PARTIAL` — hallazgos y exclusiones propuestos; la determinación legal queda para un profesional."
+        },
+        {
+          "title": "Buscar datos personales antes de subir",
+          "context": "Un corpus de 40.000 registros extraídos de tickets de soporte se quiere compartir con un equipo externo y nadie ha revisado qué contiene.",
+          "ask": "Audita datos personales antes de que comparta estos datos.",
+          "walkthrough": [
+            "`personal-data-scan` — busca por patrón correos, teléfonos e identificadores en la totalidad de los registros.",
+            "`source-inventory` — identifica qué campos de texto libre quedan fuera de la búsqueda automática.",
+            "`report` — entrega identificadores de registro y tipos de dato, nunca los valores encontrados."
+          ],
+          "returns": "- **Registros con coincidencias** — 312, por identificador y tipo.\n- **Muestra leída** — 200, con 11 nombres no detectados por patrón.\n- **No ejecutado** — adjuntos binarios.",
+          "status": "`PARTIAL` — no se recomienda compartir: la muestra demuestra que la búsqueda por patrón no basta."
+        },
+        {
+          "title": "Declaraciones que no coinciden entre sí",
+          "context": "La ficha del dataset declara una licencia abierta, el manifiesto otra distinta y el archivo de licencia de datos no menciona dos de las fuentes.",
+          "ask": "Revisa que la licencia y las declaraciones del dataset sean coherentes.",
+          "walkthrough": [
+            "`declaration-consistency` — contrasta los tres documentos campo por campo.",
+            "`source-inventory` — reconstruye las fuentes reales desde la procedencia de cada registro.",
+            "`report` — indica qué declaración sostienen los datos y cuál habría que corregir."
+          ],
+          "returns": "| Documento | Declara | Problema |\n|---|---|---|\n| ficha | licencia abierta | omite atribución |\n| manifiesto | otra licencia | contradice la ficha |\n| licencia de datos | 3 fuentes | faltan 2 |",
+          "status": "`COMPLETED` — las tres discrepancias quedan documentadas; elegir la licencia es decisión del propietario."
+        }
+      ],
+      "limitations": [
+        "No es asesoría legal ni reemplaza la revisión de un profesional.",
+        "La búsqueda por patrones y muestras no demuestra la ausencia de datos personales."
+      ],
+      "failure_modes": [
+        "Si una fuente no tiene licencia comprobable, se trata como no apta para publicar y se declara.",
+        "Si no puede leer parte del conjunto, la reporta como no ejecutada y cierra PARTIAL."
+      ],
+      "audit_events": [
+        "analysis_started",
+        "tool_read_completed",
+        "finding_emitted",
+        "evidence_linked",
+        "human_decision_recorded",
+        "analysis_completed"
+      ]
     }
   ]
 }
