@@ -31,6 +31,11 @@ CARD_Y = BAND_Y + BAND_HEIGHT + 18
 CARD_HEIGHT = 238
 HEIGHT = CARD_Y + CARD_HEIGHT + 40
 
+DESCRIPTION = (
+    '<desc id="descripcion">Cinco pasos de izquierda a derecha: perfil, postulaciones, segunda lectura, '
+    'decisión de la persona y reportes, coordinados por job-search-coordinator.</desc>'
+)
+
 STYLE = (
     "<style>"
     "text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}"
@@ -88,8 +93,7 @@ def render_job_flow(catalog: dict[str, Any]) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" '
         'role="img" aria-labelledby="titulo descripcion">',
         '<title id="titulo">Cómo funciona la búsqueda de trabajo</title>',
-        '<desc id="descripcion">Cinco pasos de izquierda a derecha: perfil, postulaciones, segunda lectura, '
-        'decisión de la persona y reportes, coordinados por job-search-coordinator.</desc>',
+        DESCRIPTION,
         STYLE,
         f'<rect width="{WIDTH}" height="{HEIGHT}" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>',
         _text(MARGIN + 4, 29, "Cómo funciona, de izquierda a derecha", "title"),
