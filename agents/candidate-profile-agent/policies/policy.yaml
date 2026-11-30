@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "candidate-profile-agent",
+  "risk": "high",
+  "permission_mode": "default",
+  "read_first": true,
+  "write_allowed": true,
+  "publish_allowed_without_human": false,
+  "destructive_allowed_without_human": false,
+  "credential_handling_allowed": false,
+  "captcha_solving_allowed": false,
+  "application_submit_allowed": false,
+  "personal_data_in_repository_allowed": false,
+  "approval_points": [
+    "public_source_exploration",
+    "personal_data_storage",
+    "profile_confirmation",
+    "scope_expansion"
+  ],
+  "evidence_required": true,
+  "secret_logging": "forbidden"
+}

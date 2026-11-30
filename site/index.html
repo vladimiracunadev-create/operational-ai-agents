@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>Operational AI Agents · agentes operativos con evidencia verificable</title>
-<meta name="description" content="Colección de 28 agentes operativos reutilizables: reciben una misión completa, respetan gates humanos y entregan evidencia verificable. Contratos versionados, adaptador para Claude Code y ejecución humana asistida.">
+<meta name="description" content="Colección de 31 agentes operativos reutilizables: reciben una misión completa, respetan gates humanos y entregan evidencia verificable. Contratos versionados, adaptador para Claude Code y ejecución humana asistida.">
 <link rel="canonical" href="https://vladimiracunadev-create.github.io/operational-ai-agents/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Crect x='8' y='11' width='16' height='12' rx='3' fill='%23fff'/%3E%3Ccircle cx='13' cy='17' r='1.8' fill='%238b5cf6'/%3E%3Ccircle cx='19' cy='17' r='1.8' fill='%238b5cf6'/%3E%3Crect x='15' y='6' width='2' height='5' rx='1' fill='%23fff'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Operational AI Agents">
-<meta property="og:description" content="28 agentes operativos que reciben una misión completa, respetan gates humanos y entregan evidencia verificable.">
+<meta property="og:description" content="31 agentes operativos que reciben una misión completa, respetan gates humanos y entregan evidencia verificable.">
 <meta property="og:url" content="https://vladimiracunadev-create.github.io/operational-ai-agents/">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Página generada por `operational-agents sync` desde catalog/agents.yaml. No editar a mano. -->
@@ -198,19 +198,19 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
   <p class="eyebrow">Catálogo contractual · v0.3.0</p>
   <h1>Agentes que responden por un resultado, no por un prompt.</h1>
   <p class="hero__lead">
-    28 agentes operativos reutilizables. Cada uno recibe una <strong>misión completa</strong>,
+    31 agentes operativos reutilizables. Cada uno recibe una <strong>misión completa</strong>,
     decide su propia secuencia de trabajo, usa capacidades dentro de límites declarados,
     <strong>se detiene en gates humanos</strong> y entrega <strong>evidencia verificable</strong>.
   </p>
   <div class="cta">
     <a class="btn btn--primary" href="#instalacion">Instalar en 4 líneas</a>
-    <a class="btn btn--ghost" href="#catalogo">Ver los 28 agentes</a>
+    <a class="btn btn--ghost" href="#catalogo">Ver los 31 agentes</a>
     <a class="btn btn--ghost" href="https://github.com/vladimiracunadev-create/operational-ai-agents">Código en GitHub ↗</a>
   </div>
   <div class="stats">
-    <div class="stat"><b>28</b><span>agentes con contrato</span></div>
-    <div class="stat"><b>84</b><span>evaluaciones deterministas</span></div>
-    <div class="stat"><b>85</b><span>pruebas automatizadas</span></div>
+    <div class="stat"><b>31</b><span>agentes con contrato</span></div>
+    <div class="stat"><b>93</b><span>evaluaciones deterministas</span></div>
+    <div class="stat"><b>87</b><span>pruebas automatizadas</span></div>
     <div class="stat"><b>2</b><span>runtimes con adaptador</span></div>
     <div class="stat"><b>0</b><span>dependencias externas</span></div>
   </div>
@@ -263,7 +263,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
 <pre id="install-code"><span class="p">$</span> git clone https://github.com/vladimiracunadev-create/operational-ai-agents.git
 <span class="p">$</span> cd operational-ai-agents
 <span class="p">$</span> python -m pip install -e .
-<span class="p">$</span> operational-agents validate <span class="c"># OK: 28 agentes válidos</span></pre>
+<span class="p">$</span> operational-agents validate <span class="c"># OK: 31 agentes válidos</span></pre>
     </div>
   </div>
   <div class="flow-legend">
@@ -284,7 +284,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
   <div class="filter">
     <label class="skip" for="q">Filtrar agentes</label>
     <input id="q" type="search" placeholder="Filtrar por nombre, categoría o misión…" autocomplete="off">
-    <output id="count" for="q">28 agentes</output>
+    <output id="count" for="q">31 agentes</output>
   </div>
   <div class="grid" id="grid">
         <article class="card" data-search="repository evolution agent repository-evolution-agent repository-engineering analiza un repositorio real, separa hechos de promesas y conduce su evolución incremental con pruebas y evidencia. el readme promete más de lo que el código hace `pagos-api` — 3.400 líneas de python, 12 tests, sin releases publicados. el readme anuncia autenticación oauth2, rate limiting y webhooks. nadie ha comprobado esas tres afirmaciones en ocho meses. examina este repositorio y dime qué afirma el readme que el código no sostiene. quieres mejorarlo y no sabes por dónde empezar un proyecto propio que funciona: api en flask con 6 endpoints, sin ci, sin pruebas de integración y con tres `todo` de hace un año. quieres avanzarlo sin romperlo. completa lo que falta en este repositorio sin romper lo que ya funciona. vas a enseñarlo mañana y no quieres sorpresas muestras el repositorio en una entrevista técnica. tiene un badge de cobertura, una sección «arquitectura» con diagrama y un roadmap con seis puntos marcados como hechos. antes de enseñar este repositorio, comprueba que todo lo que afirma se sostiene.">
@@ -1188,6 +1188,105 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
             Ver contrato completo <span aria-hidden="true">→</span>
           </a>
         </article>
+        <article class="card" data-search="job search coordinator job-search-coordinator career-development coordina la búsqueda de trabajo con subagentes: perfil, evaluación y redacción de postulaciones, segunda lectura y reportes, sin tocar credenciales ni enviar por la persona. la primera búsqueda desde cero una persona desarrolladora quiere cambiar de trabajo. tiene un sitio personal, un perfil profesional y repositorios públicos, pero nunca ordenó qué busca. quiero empezar a postular: arma mi perfil y dime en qué ofertas tengo opciones. una nueva tanda sin repetir datos ya existe el perfil confirmado y un registro con 22 postulaciones. la persona vuelve una semana después con dos portales nuevos para revisar. revisa las ofertas nuevas de estos dos portales sin volver a preguntarme mis datos. un portal que pide iniciar sesión para ver el formulario de una oferta aprobada, el portal exige iniciar sesión y resolver una verificación visual antes de continuar. ya aprobé esta postulación, déjala lista para enviarla.">
+          <header class="card__head">
+            <span class="card__icon" aria-hidden="true">🧳</span>
+            <div>
+              <h3>Job Search Coordinator</h3>
+              <p class="card__id"><code>job-search-coordinator</code></p>
+            </div>
+          </header>
+          <p class="card__mission">Coordina la búsqueda de trabajo con subagentes: perfil, evaluación y redacción de postulaciones, segunda lectura y reportes, sin tocar credenciales ni enviar por la persona.</p>
+          <p class="card__ask">Le escribes: <q>Quiero empezar a postular: arma mi perfil y dime en qué ofertas tengo opciones.</q></p>
+          <ul class="chips">
+            <li class="chip chip--new">Nuevo · 2026-11-30</li>
+            <li class="chip chip--risk-high">riesgo alto</li>
+            <li class="chip">permisos <code>default</code></li>
+            <li class="chip">career-development</li>
+          </ul>
+          <details>
+            <summary>Cuándo lo necesitas · 3 ejemplos</summary>
+            <ul class="scn"><li><b>La primera búsqueda desde cero</b><span class="scn__sit">Una persona desarrolladora quiere cambiar de trabajo. Tiene un sitio personal, un perfil profesional y repositorios públicos, pero nunca ordenó qué busca.</span><span class="scn__ask">«Quiero empezar a postular: arma mi perfil y dime en qué ofertas tengo opciones.»</span><span class="scn__get">→ `PARTIAL` — borradores listos y una observación pendiente; nada se envía sin tu decisión.</span></li><li><b>Una nueva tanda sin repetir datos</b><span class="scn__sit">Ya existe el perfil confirmado y un registro con 22 postulaciones. La persona vuelve una semana después con dos portales nuevos para revisar.</span><span class="scn__ask">«Revisa las ofertas nuevas de estos dos portales sin volver a preguntarme mis datos.»</span><span class="scn__get">→ `COMPLETED` — la tanda quedó evaluada y los reportes por portal y fecha actualizados.</span></li><li><b>Un portal que pide iniciar sesión</b><span class="scn__sit">Para ver el formulario de una oferta aprobada, el portal exige iniciar sesión y resolver una verificación visual antes de continuar.</span><span class="scn__ask">«Ya aprobé esta postulación, déjala lista para enviarla.»</span><span class="scn__get">→ `BLOCKED` — espera tu confirmación; el coordinador nunca pide la contraseña para desbloquearse.</span></li></ul>
+          </details>
+          <details>
+            <summary>Flujo y capacidades</summary>
+            <p class="detail-title">Fases</p>
+            <ol class="phases"><li>mission</li><li>saved state</li><li>profile delegation</li><li>search plan</li><li>application delegation</li><li>independent check</li><li>approval</li><li>submission handoff</li><li>consolidation</li><li>final handoff</li></ol>
+            <p class="detail-title">Tools</p>
+            <p class="tools"><code>Read</code><code>Glob</code><code>Grep</code><code>Agent(candidate-profile-agent, job-application-agent, independent-verification-agent)</code></p>
+            <p class="detail-title">Se detiene y pregunta antes de</p>
+            <ul class="gates"><li>scope_expansion</li><li>profile_confirmation</li><li>personal_data_disclosure</li><li>application_submission</li></ul>
+          </details>
+          <a class="card__link" href="https://github.com/vladimiracunadev-create/operational-ai-agents/blob/main/agents/job-search-coordinator/README.md">
+            Ver contrato completo <span aria-hidden="true">→</span>
+          </a>
+        </article>
+        <article class="card" data-search="candidate profile agent candidate-profile-agent career-development pide una sola vez los datos de postulación, explora las fuentes públicas autorizadas y construye un perfil de búsqueda confirmado y reutilizable. construir el perfil la primera vez una persona entrega su sitio personal, la dirección de su perfil profesional y su cuenta de repositorios. no hay nada guardado todavía. arma mi perfil de búsqueda a partir de mis datos y de lo que tengo publicado. actualizar sin empezar de nuevo el perfil se guardó hace dos meses. desde entonces la persona terminó una certificación y publicó tres proyectos nuevos. actualiza mi perfil con lo nuevo sin volver a preguntarme todo. dos fuentes que dicen cosas distintas el sitio personal declara ocho años en una tecnología, el perfil exportado muestra cinco y la persona no recuerda cuál actualizó último. revisa mis fuentes y dime qué no cuadra antes de usarlo en postulaciones.">
+          <header class="card__head">
+            <span class="card__icon" aria-hidden="true">🎯</span>
+            <div>
+              <h3>Candidate Profile Agent</h3>
+              <p class="card__id"><code>candidate-profile-agent</code></p>
+            </div>
+          </header>
+          <p class="card__mission">Pide una sola vez los datos de postulación, explora las fuentes públicas autorizadas y construye un perfil de búsqueda confirmado y reutilizable.</p>
+          <p class="card__ask">Le escribes: <q>Arma mi perfil de búsqueda a partir de mis datos y de lo que tengo publicado.</q></p>
+          <ul class="chips">
+            <li class="chip chip--new">Nuevo · 2026-11-30</li>
+            <li class="chip chip--risk-high">riesgo alto</li>
+            <li class="chip">permisos <code>default</code></li>
+            <li class="chip">career-development</li>
+          </ul>
+          <details>
+            <summary>Cuándo lo necesitas · 3 ejemplos</summary>
+            <ul class="scn"><li><b>Construir el perfil la primera vez</b><span class="scn__sit">Una persona entrega su sitio personal, la dirección de su perfil profesional y su cuenta de repositorios. No hay nada guardado todavía.</span><span class="scn__ask">«Arma mi perfil de búsqueda a partir de mis datos y de lo que tengo publicado.»</span><span class="scn__get">→ `PARTIAL` — perfil guardado con un dato pendiente, que ninguna postulación podrá afirmar.</span></li><li><b>Actualizar sin empezar de nuevo</b><span class="scn__sit">El perfil se guardó hace dos meses. Desde entonces la persona terminó una certificación y publicó tres proyectos nuevos.</span><span class="scn__ask">«Actualiza mi perfil con lo nuevo sin volver a preguntarme todo.»</span><span class="scn__get">→ `COMPLETED` — perfil actualizado con fecha nueva y el historial conservado.</span></li><li><b>Dos fuentes que dicen cosas distintas</b><span class="scn__sit">El sitio personal declara ocho años en una tecnología, el perfil exportado muestra cinco y la persona no recuerda cuál actualizó último.</span><span class="scn__ask">«Revisa mis fuentes y dime qué no cuadra antes de usarlo en postulaciones.»</span><span class="scn__get">→ `BLOCKED` — el dato no entra en ninguna postulación hasta que lo confirmes.</span></li></ul>
+          </details>
+          <details>
+            <summary>Flujo y capacidades</summary>
+            <p class="detail-title">Fases</p>
+            <ol class="phases"><li>intake</li><li>source authorization</li><li>public exploration</li><li>profile synthesis</li><li>contradiction review</li><li>approval</li><li>profile save</li><li>handoff</li></ol>
+            <p class="detail-title">Tools</p>
+            <p class="tools"><code>Read</code><code>Glob</code><code>Grep</code><code>Write</code><code>Edit</code><code>WebSearch</code><code>WebFetch</code></p>
+            <p class="detail-title">Se detiene y pregunta antes de</p>
+            <ul class="gates"><li>public_source_exploration</li><li>personal_data_storage</li><li>profile_confirmation</li><li>scope_expansion</li></ul>
+          </details>
+          <a class="card__link" href="https://github.com/vladimiracunadev-create/operational-ai-agents/blob/main/agents/candidate-profile-agent/README.md">
+            Ver contrato completo <span aria-hidden="true">→</span>
+          </a>
+        </article>
+        <article class="card" data-search="job application agent job-application-agent career-development evalúa ofertas contra un perfil confirmado, prepara cada postulación sin inventar experiencia y deja reportes por postulación, por portal y por fecha. filtrar antes de redactar nada llegan doce ofertas de un portal. la persona definió como bloqueos el inglés fluido, el liderazgo de equipos y no tener el lenguaje principal. evalúa estas ofertas y prepara solo las que tengan sentido según mi perfil. registrar lo que realmente salió de cinco paquetes aprobados, la persona envió tres, uno ya estaba cerrado y otro quedó a medias porque el portal falló. registra qué postulé hoy y dame los reportes. una pregunta que el perfil no responde un formulario pide años de experiencia con una herramienta que no aparece en el perfil confirmado y la oferta la marca como deseable. prepara las respuestas de este formulario.">
+          <header class="card__head">
+            <span class="card__icon" aria-hidden="true">📮</span>
+            <div>
+              <h3>Job Application Agent</h3>
+              <p class="card__id"><code>job-application-agent</code></p>
+            </div>
+          </header>
+          <p class="card__mission">Evalúa ofertas contra un perfil confirmado, prepara cada postulación sin inventar experiencia y deja reportes por postulación, por portal y por fecha.</p>
+          <p class="card__ask">Le escribes: <q>Evalúa estas ofertas y prepara solo las que tengan sentido según mi perfil.</q></p>
+          <ul class="chips">
+            <li class="chip chip--new">Nuevo · 2026-11-30</li>
+            <li class="chip chip--risk-high">riesgo alto</li>
+            <li class="chip">permisos <code>default</code></li>
+            <li class="chip">career-development</li>
+          </ul>
+          <details>
+            <summary>Cuándo lo necesitas · 3 ejemplos</summary>
+            <ul class="scn"><li><b>Filtrar antes de redactar nada</b><span class="scn__sit">Llegan doce ofertas de un portal. La persona definió como bloqueos el inglés fluido, el liderazgo de equipos y no tener el lenguaje principal.</span><span class="scn__ask">«Evalúa estas ofertas y prepara solo las que tengan sentido según mi perfil.»</span><span class="scn__get">→ `PARTIAL` — cinco paquetes en espera de aprobación y ninguno enviado.</span></li><li><b>Registrar lo que realmente salió</b><span class="scn__sit">De cinco paquetes aprobados, la persona envió tres, uno ya estaba cerrado y otro quedó a medias porque el portal falló.</span><span class="scn__ask">«Registra qué postulé hoy y dame los reportes.»</span><span class="scn__get">→ `COMPLETED` — registro y reportes coinciden en la carpeta privada.</span></li><li><b>Una pregunta que el perfil no responde</b><span class="scn__sit">Un formulario pide años de experiencia con una herramienta que no aparece en el perfil confirmado y la oferta la marca como deseable.</span><span class="scn__ask">«Prepara las respuestas de este formulario.»</span><span class="scn__get">→ `BLOCKED` — el paquete queda incompleto hasta que aportes el dato.</span></li></ul>
+          </details>
+          <details>
+            <summary>Flujo y capacidades</summary>
+            <p class="detail-title">Fases</p>
+            <ol class="phases"><li>profile load</li><li>offer reading</li><li>fit evaluation</li><li>application drafting</li><li>approval</li><li>submission handoff</li><li>application record</li><li>reporting</li></ol>
+            <p class="detail-title">Tools</p>
+            <p class="tools"><code>Read</code><code>Glob</code><code>Grep</code><code>Write</code><code>Edit</code><code>WebSearch</code><code>WebFetch</code></p>
+            <p class="detail-title">Se detiene y pregunta antes de</p>
+            <ul class="gates"><li>personal_data_disclosure</li><li>salary_expectation</li><li>application_submission</li><li>scope_expansion</li></ul>
+          </details>
+          <a class="card__link" href="https://github.com/vladimiracunadev-create/operational-ai-agents/blob/main/agents/job-application-agent/README.md">
+            Ver contrato completo <span aria-hidden="true">→</span>
+          </a>
+        </article>
   </div>
 </section>
 
@@ -1296,7 +1395,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
       <thead><tr><th>Estado</th><th>Requisito mínimo</th><th>Hoy</th></tr></thead>
       <tbody>
           <tr><td><code>DRAFT</code></td><td>Definición incompleta; no debe instalarse.</td><td class="num">0</td></tr>
-          <tr><td><code>IMPLEMENTED</code></td><td>Contrato, instrucciones, schemas y evaluaciones deterministas disponibles.</td><td class="num">28</td></tr>
+          <tr><td><code>IMPLEMENTED</code></td><td>Contrato, instrucciones, schemas y evaluaciones deterministas disponibles.</td><td class="num">31</td></tr>
           <tr><td><code>OPERATIONAL_LOCAL</code></td><td>El propietario lo usó en una tarea real local con evidencia sanitizada.</td><td class="num">0</td></tr>
           <tr><td><code>INTEGRATED</code></td><td>Conectado a herramientas o servicios reales y probado de extremo a extremo.</td><td class="num">0</td></tr>
           <tr><td><code>PRODUCTION_OBSERVED</code></td><td>Uso recurrente con métricas, trazas y revisión humana.</td><td class="num">0</td></tr>
@@ -1304,7 +1403,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
     </table>
   </div>
   <p class="note">
-    <b>Qué significa esto.</b> Los 28 agentes declaran <code>IMPLEMENTED</code>: contrato,
+    <b>Qué significa esto.</b> Los 31 agentes declaran <code>IMPLEMENTED</code>: contrato,
     instrucciones, schemas y evaluaciones validados localmente. Eso demuestra integridad del paquete,
     <b>no</b> adopción productiva. La promoción de estado exige evidencia real y revisada.
   </p>

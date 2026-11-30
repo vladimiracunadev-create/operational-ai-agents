@@ -52,6 +52,8 @@ Cada fila está cubierta por una prueba automatizada que corre en cada push. No 
 | Todo agente financiero es de solo lectura y carece de shell | `test_financial_agents_are_strictly_read_only` |
 | Sus políticas niegan claves privadas y acciones financieras | `test_financial_policies_forbid_asset_authority` |
 | Quien audita o verifica contenidos y datos tiene `Write` y `Edit` denegados | `test_review_agents_are_denied_write_tools` |
+| Los agentes de búsqueda de trabajo no tienen shell y sus políticas niegan credenciales, CAPTCHA y envío | `test_job_search_agents_never_handle_secrets` |
+| Un coordinador solo declara delegados que existen en el catálogo | `test_delegated_agents_exist` |
 
 ## Gates humanos
 

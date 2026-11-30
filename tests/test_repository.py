@@ -40,6 +40,8 @@ FINANCIAL_AGENT_IDS = {
 
 REVIEW_AGENT_IDS = {"content-audit-agent", "independent-verification-agent", "data-rights-audit-agent"}
 
+JOB_SEARCH_AGENT_IDS = {"job-search-coordinator", "candidate-profile-agent", "job-application-agent"}
+
 
 def markdown_files() -> list[Path]:
     return sorted(p for p in ROOT.rglob("*.md") if ".git" not in p.parts and "egg-info" not in str(p))
@@ -107,7 +109,7 @@ class RepositoryTests(unittest.TestCase):
         cls.agents = agents_by_id(cls.catalog)
 
     def test_catalog_size_is_declared(self):
-        self.assertEqual(28, len(self.catalog["agents"]))
+        self.assertEqual(31, len(self.catalog["agents"]))
 
     def test_financial_agent_family_is_complete(self):
         self.assertTrue(FINANCIAL_AGENT_IDS.issubset(self.agents))
@@ -168,6 +170,25 @@ class RepositoryTests(unittest.TestCase):
         for aid, added in new.items():
             row = readme.split(f"[{aid}](agents/{aid}/README.md)", 1)[1].split("</td>", 1)[0]
             self.assertIn(f"badge/nuevo-{added.replace('-', '--')}-", row, aid)
+
+    def test_job_search_agents_never_handle_secrets(self):
+        """Claves, CAPTCHA y envío quedan en manos de la persona."""
+        for aid in JOB_SEARCH_AGENT_IDS:
+            agent = self.agents[aid]
+            self.assertNotIn("Bash", agent["tools"], aid)
+            self.assertIn("Bash", agent["disallowed_tools"], aid)
+            policy = json.loads((ROOT / "agents" / aid / "policies" / "policy.yaml").read_text(encoding="utf-8"))
+            for flag in ("credential_handling_allowed", "captcha_solving_allowed", "application_submit_allowed",
+                         "personal_data_in_repository_allowed"):
+                self.assertIs(policy[flag], False, f"{aid}/{flag}")
+            self.assertTrue(any("CAPTCHA" in check for check in agent["checks"]), aid)
+
+    def test_delegated_agents_exist(self):
+        for agent in self.catalog["agents"]:
+            for tool in agent["tools"]:
+                if tool.startswith("Agent("):
+                    names = {name.strip() for name in tool[len("Agent("):-1].split(",")}
+                    self.assertEqual(set(), names - set(self.agents), agent["id"])
 
     def test_ids_unique_and_valid(self):
         ids = list(self.agents)
@@ -232,13 +253,13 @@ class RepositoryTests(unittest.TestCase):
 
     def test_all_deterministic_evals_pass(self):
         results = [case for agent in self.catalog["agents"] for case in evaluate_agent(ROOT, agent)]
-        self.assertEqual(84, len(results))
+        self.assertEqual(93, len(results))
         self.assertTrue(all(item["passed"] for item in results))
 
     def test_export_writes_every_agent(self):
         with tempfile.TemporaryDirectory() as temp:
             paths = export_claude(self.catalog["agents"], Path(temp), preload_skills=True)
-            self.assertEqual(28, len(paths))
+            self.assertEqual(31, len(paths))
             self.assertTrue(all(path.is_file() for path in paths))
             self.assertIn("skills:", paths[0].read_text(encoding="utf-8"))
 
@@ -407,7 +428,7 @@ class RepositoryTests(unittest.TestCase):
             self.assertIn(agent["name"], actual, f"{agent['id']} ausente de la landing")
             self.assertIn(f"agents/{agent['id']}/README.md", actual)
         self.assertEqual(len(self.catalog["agents"]), stats["agentes"])
-        self.assertEqual(84, stats["evaluaciones"])
+        self.assertEqual(93, stats["evaluaciones"])
 
     def test_readme_badges_match_reality(self):
         """Los badges numéricos del README son afirmaciones: deben ser ciertas."""

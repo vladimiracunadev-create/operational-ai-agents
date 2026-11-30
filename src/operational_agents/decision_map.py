@@ -26,6 +26,10 @@ COLUMNS: list[list[tuple[str, str, list[tuple[str, str]]]]] = [
             ("portfolio-publication-agent", "Un sitio desactualizado"),
             ("professional-profile-agent", "Un perfil profesional"),
         ]),
+        ("Algo que falló", "#cf222e", [
+            ("incident-root-cause-agent", "Un incidente sin causa clara"),
+            ("security-remediation-agent", "Hallazgos de seguridad"),
+        ]),
     ],
     [
         ("Contenidos y datos", "#0a7d83", [
@@ -34,13 +38,10 @@ COLUMNS: list[list[tuple[str, str, list[tuple[str, str]]]]] = [
             ("independent-verification-agent", "Falta una segunda lectura"),
             ("data-rights-audit-agent", "Datos antes de publicar"),
         ]),
-        ("Formación", "#1a7f37", [
-            ("learning-program-architect", "El curso todavía no existe"),
-            ("curriculum-evolution-agent", "El curso existe y envejeció"),
-        ]),
-        ("Algo que falló", "#cf222e", [
-            ("incident-root-cause-agent", "Un incidente sin causa clara"),
-            ("security-remediation-agent", "Hallazgos de seguridad"),
+        ("Búsqueda de trabajo", "#bf3989", [
+            ("job-search-coordinator", "Que lleven toda mi búsqueda"),
+            ("candidate-profile-agent", "Definir qué trabajo buscar"),
+            ("job-application-agent", "Evaluar ofertas y postular"),
         ]),
     ],
     [
@@ -55,6 +56,10 @@ COLUMNS: list[list[tuple[str, str, list[tuple[str, str]]]]] = [
             ("financial-root-cause-agent", "Un fallo financiero sin causa"),
             ("compliance-evidence-agent", "Demostrar un control"),
             ("executive-reporting-agent", "Explicarlo a quien decide"),
+        ]),
+        ("Formación", "#1a7f37", [
+            ("learning-program-architect", "El curso todavía no existe"),
+            ("curriculum-evolution-agent", "El curso existe y envejeció"),
         ]),
     ],
 ]

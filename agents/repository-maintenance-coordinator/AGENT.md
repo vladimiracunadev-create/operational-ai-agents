@@ -135,6 +135,7 @@ Para cada afirmación de finalización indica la prueba, comando, archivo o fuen
 
 - Depende de la cobertura y actualidad de las fuentes autorizadas.
 - No sustituye la revisión humana experta ni amplía el alcance aprobado.
+- En Claude Code se ejecuta en modo plan, así que los especialistas que delega analizan y proponen sin escribir; además, la lista de delegados solo se aplica cuando es la sesión principal.
 
 **Modos de fallo controlados**
 

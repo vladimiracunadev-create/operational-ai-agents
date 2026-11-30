@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Añadido
 
+- Búsqueda de trabajo: `job-search-coordinator`, `candidate-profile-agent` y `job-application-agent`, con 9 evaluaciones. Ninguno maneja credenciales ni CAPTCHA, ni envía postulaciones.
+- Pruebas sobre el manejo de secretos de esos agentes y sobre la existencia de los delegados de cada coordinador.
 - Cinco agentes: `repository-documentation-agent`, `content-audit-agent`, `content-correction-agent`, `independent-verification-agent` y `data-rights-audit-agent`, con 15 evaluaciones.
 - Prueba que mantiene sin herramientas de edición a quienes auditan o verifican.
 - Marca «nuevo» con fecha de alta (`added`) en el mapa, las tablas del README, la matriz de compatibilidad, las fichas y la landing.
@@ -25,6 +27,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 - Afirmaciones desactualizadas tras ampliar el catálogo: la plantilla de propuesta hablaba de diez agentes, la arquitectura de trece contratos y el índice del README de diez invariantes.
 - El roadmap incorpora el hito `v0.2` y ordena el bloque financiero; el README lo sitúa después de v0.3.0 e indexa su documento.
+- Documentado que la lista de delegados solo se aplica en la sesión principal y que el modo plan se hereda.
 - El modelo de seguridad ya no afirma que `scope_expansion` cubra a todos los agentes que pueden ampliar alcance.
 - El roadmap deja de llamar «publicadas» a las versiones: son hitos del código, sin releases.
 - La prueba de conteos revisa también «contratos» y las plantillas de issues.

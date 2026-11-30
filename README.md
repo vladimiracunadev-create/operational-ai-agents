@@ -4,19 +4,19 @@
 
 ### ⚡ Agentes operativos con contrato, gates humanos y evidencia verificable para [Claude Code](https://claude.com/claude-code) y runtimes compatibles
 
-Trabajadores digitales que reciben una **misión completa** — ingeniería, producto, formación, publicación, seguridad, calidad de contenidos y datos, y control financiero sin autoridad autónoma sobre activos.
+Trabajadores digitales que reciben una **misión completa** — ingeniería, producto, formación, publicación, seguridad, calidad de contenidos y datos, búsqueda de trabajo y control financiero sin autoridad autónoma sobre activos.
 **Cero dependencias de runtime** — la CLI usa solo Python stdlib.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.3.0-8957e5?logo=github)](CHANGELOG.md)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![Agents](https://img.shields.io/badge/agentes-28-1f6feb)](#-catálogo)
+[![Agents](https://img.shields.io/badge/agentes-31-1f6feb)](#-catálogo)
 [![Runtimes](https://img.shields.io/badge/runtimes-claude%20%7C%20manual-8957e5)](docs/COMPATIBILITY_MATRIX.md)
 [![Platforms](https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-555?logo=linux&logoColor=white)](#-instalación)
 [![CI](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/codeql.yml)
-[![Tests](https://img.shields.io/badge/tests-85-brightgreen?logo=pytest&logoColor=white)](tests/)
-[![Evals](https://img.shields.io/badge/evals_deterministas-84-2da44e)](docs/EVALUATION.md)
+[![Tests](https://img.shields.io/badge/tests-87-brightgreen?logo=pytest&logoColor=white)](tests/)
+[![Evals](https://img.shields.io/badge/evals_deterministas-93-2da44e)](docs/EVALUATION.md)
 [![Maturity](https://img.shields.io/badge/madurez-IMPLEMENTED-1f6feb)](docs/MATURITY_MODEL.md)
 [![Supply chain](https://img.shields.io/badge/supply%20chain-0%20deps%20%C2%B7%20SHA%20pinned-2da44e?logo=shieldsdotio&logoColor=white)](SECURITY.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?logo=github)](CONTRIBUTING.md)
@@ -80,13 +80,13 @@ flowchart LR
 
 ## 📚 Catálogo
 
-**28 agentes operacionales**, agrupados por el tipo de trabajo del que responden: 18 sobre repositorios, formación, publicación, incidentes, seguridad, [contenidos y datos](#contenidos-y-datos), más 10 de [control financiero de solo lectura](#control-auditoría-y-reconciliación-financiera). La fuente canónica es **[`catalog/agents.yaml`](catalog/agents.yaml)**: los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas, el mapa de decisión y la landing page se generan desde ahí, y CI rechaza cualquier divergencia.
+**31 agentes operacionales**, agrupados por el tipo de trabajo del que responden: 21 sobre repositorios, formación, publicación, incidentes, seguridad, [contenidos y datos](#contenidos-y-datos) y [búsqueda de trabajo](#búsqueda-de-trabajo), más 10 de [control financiero de solo lectura](#control-auditoría-y-reconciliación-financiera). La fuente canónica es **[`catalog/agents.yaml`](catalog/agents.yaml)**: los manifiestos, las instrucciones, las definiciones de Claude Code, las fichas, el mapa de decisión y la landing page se generan desde ahí, y CI rechaza cualquier divergencia.
 
 ### ¿Cuál necesito?
 
 Empieza por lo que tienes delante, no por lo que el agente sabe hacer. Cada ficha abre con **tres casos trabajados**: el contexto concreto, el mensaje literal que le escribes, lo que hace paso a paso y la forma exacta de lo que te devuelve.
 
-![Mapa para elegir agente según tu situación: código que ya existe, algo que se publica, contenidos y datos, formación, algo que falló, supervisión financiera y coordinación](docs/assets/decision-map.svg)
+![Mapa para elegir agente según tu situación: código que ya existe, algo que se publica, contenidos y datos, búsqueda de trabajo, formación, algo que falló, supervisión financiera y coordinación](docs/assets/decision-map.svg)
 
 > [!TIP]
 > Si dudas entre dos, elige el que describa tu **situación**, no el que suene más potente. Un agente que no encaja te devuelve `NO_CHANGE` con el motivo, que también es información.
@@ -495,6 +495,132 @@ Audita y mejora un perfil profesional público alojado en un servicio de tercero
 </tbody>
 </table>
 
+### Búsqueda de trabajo
+
+Un coordinador reparte la búsqueda entre especialistas. **Ninguno pide contraseñas, resuelve CAPTCHA ni envía postulaciones:** eso lo haces tú. Los datos se piden la primera vez y se guardan en una carpeta privada que eliges, fuera de este repositorio.
+
+```mermaid
+flowchart LR
+    C["🧳 job-search-coordinator"] --> P["🎯 candidate-profile-agent<br/>perfil.md"]
+    C --> A["📮 job-application-agent<br/>borradores y reportes"]
+    C --> V["🧐 independent-verification-agent<br/>segunda lectura"]
+    C --> H{{"👤 tú apruebas, inicias sesión y envías"}}
+    style C fill:#8957e5,color:#fff
+    style H fill:#bf8700,color:#fff
+```
+
+```text
+tu-carpeta-privada/
+├── perfil.md          # datos y criterios, confirmados una vez
+├── registro.jsonl     # única fuente de los reportes
+├── postulaciones/     # un reporte por postulación
+├── portales/          # un reporte por portal
+└── fechas/            # un reporte por fecha
+```
+
+Se ejecuta como sesión principal, desde un repositorio git y sin modo plan:
+
+```bash
+claude --agent job-search-coordinator
+```
+
+<table>
+<thead>
+<tr>
+<th width="24%">Agente</th>
+<th width="36%">Qué resuelve</th>
+<th width="22%">Cuándo lo necesitas</th>
+<th width="18%">Se detiene ante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+### 🧳 [job-search-coordinator](agents/job-search-coordinator/README.md)
+
+<sub>10 fases · default · solo lectura</sub>
+
+![riesgo](https://img.shields.io/badge/riesgo-alto-cf222e) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37)
+
+</td>
+<td>
+
+Coordina la búsqueda de trabajo con subagentes: perfil, evaluación y redacción de postulaciones, segunda lectura y reportes, sin tocar credenciales ni enviar por la persona.
+
+**Misión —** Llevar una búsqueda de trabajo de principio a fin delegando cada parte en un especialista, con las decisiones reservadas a la persona y sin que ningún agente maneje sus secretos.
+
+</td>
+<td>
+
+🎯 La primera búsqueda desde cero<br>🎯 Una nueva tanda sin repetir datos<br>🎯 Un portal que pide iniciar sesión<br><br>💬 «Quiero empezar a postular: arma mi perfil y dime en qué ofertas tengo opciones.»<br><br>[Los 3 casos trabajados →](agents/job-search-coordinator/README.md#ejemplos-de-uso)
+
+</td>
+<td>
+
+🚦 `scope_expansion`<br>🚦 `profile_confirmation`<br>🚦 `personal_data_disclosure`<br>🚦 `application_submission`
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🎯 [candidate-profile-agent](agents/candidate-profile-agent/README.md)
+
+<sub>8 fases · default · worktree</sub>
+
+![riesgo](https://img.shields.io/badge/riesgo-alto-cf222e) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37)
+
+</td>
+<td>
+
+Pide una sola vez los datos de postulación, explora las fuentes públicas autorizadas y construye un perfil de búsqueda confirmado y reutilizable.
+
+**Misión —** Entender a una persona a partir de lo que declara y de sus fuentes públicas, y dejar un perfil de búsqueda con cada dato citado y confirmado, sin manejar secretos.
+
+</td>
+<td>
+
+🎯 Construir el perfil la primera vez<br>🎯 Actualizar sin empezar de nuevo<br>🎯 Dos fuentes que dicen cosas distintas<br><br>💬 «Arma mi perfil de búsqueda a partir de mis datos y de lo que tengo publicado.»<br><br>[Los 3 casos trabajados →](agents/candidate-profile-agent/README.md#ejemplos-de-uso)
+
+</td>
+<td>
+
+🚦 `public_source_exploration`<br>🚦 `personal_data_storage`<br>🚦 `profile_confirmation`<br>🚦 `scope_expansion`
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 📮 [job-application-agent](agents/job-application-agent/README.md)
+
+<sub>8 fases · default · worktree</sub>
+
+![riesgo](https://img.shields.io/badge/riesgo-alto-cf222e) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37)
+
+</td>
+<td>
+
+Evalúa ofertas contra un perfil confirmado, prepara cada postulación sin inventar experiencia y deja reportes por postulación, por portal y por fecha.
+
+**Misión —** Ayudar a postular solo donde la evidencia lo sostiene, dejando cada paquete listo para que la persona lo envíe y un registro fiel de cada decisión.
+
+</td>
+<td>
+
+🎯 Filtrar antes de redactar nada<br>🎯 Registrar lo que realmente salió<br>🎯 Una pregunta que el perfil no responde<br><br>💬 «Evalúa estas ofertas y prepara solo las que tengan sentido según mi perfil.»<br><br>[Los 3 casos trabajados →](agents/job-application-agent/README.md#ejemplos-de-uso)
+
+</td>
+<td>
+
+🚦 `personal_data_disclosure`<br>🚦 `salary_expectation`<br>🚦 `application_submission`<br>🚦 `scope_expansion`
+
+</td>
+</tr>
+</tbody>
+</table>
+
 ### Fiabilidad y seguridad
 
 Reducen incertidumbre y riesgo real, sin confundir ausencia de señal con ausencia de problema.
@@ -727,7 +853,7 @@ flowchart LR
 | 📊 [executive-reporting-agent](agents/executive-reporting-agent/README.md) | impacto, confianza y decisión | resumen ejecutivo trazable |
 
 > [!NOTE]
-> Los 28 agentes declaran `IMPLEMENTED`: contrato completo y validado, **no** adopción productiva. Ver [Madurez](#-madurez).
+> Los 31 agentes declaran `IMPLEMENTED`: contrato completo y validado, **no** adopción productiva. Ver [Madurez](#-madurez).
 
 ---
 
@@ -741,7 +867,7 @@ flowchart LR
 git clone https://github.com/vladimiracunadev-create/operational-ai-agents.git
 cd operational-ai-agents
 python -m pip install -e .
-operational-agents validate     # OK: 28 agentes válidos
+operational-agents validate     # OK: 31 agentes válidos
 ```
 
 ### 🔌 Instalar los agentes en Claude Code
@@ -973,6 +1099,7 @@ Cada garantía está cubierta por una prueba que corre en cada push. No son prom
 | Capacidad ausente | se declara y no se ejecuta nada | `test_run_refuses_when_a_required_capability_is_missing` |
 | Runtime desconocido | falla; nunca cae en otro proveedor | `test_unknown_runtime_fails_instead_of_falling_back` |
 | Agentes que revisan | auditoría y verificación con `Write` y `Edit` denegados | `test_review_agents_are_denied_write_tools` |
+| Búsqueda de trabajo | sin shell; políticas que niegan credenciales, CAPTCHA y envío | `test_job_search_agents_never_handle_secrets` |
 
 Modelo de amenazas, límites conocidos y política de reporte en **[docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md)** y **[SECURITY.md](SECURITY.md)**.
 
@@ -985,13 +1112,13 @@ Ningún agente se presenta como productivo solo porque su Markdown sea válido:
 | Estado | Requisito mínimo | Hoy |
 |---|---|:-:|
 | `DRAFT` | diseño incompleto; no instalable | — |
-| `IMPLEMENTED` | contrato, instrucciones, schemas y evals disponibles | **28** |
+| `IMPLEMENTED` | contrato, instrucciones, schemas y evals disponibles | **31** |
 | `OPERATIONAL_LOCAL` | usado en una tarea real con evidencia sanitizada | 0 |
 | `INTEGRATED` | conectado a servicios reales y probado end-to-end | 0 |
 | `PRODUCTION_OBSERVED` | uso recurrente con trazas, métricas y revisión humana | 0 |
 
 > [!NOTE]
-> Los 28 agentes declaran `IMPLEMENTED`. Eso demuestra **integridad del paquete**, no adopción productiva. Los criterios de promoción están en **[docs/MATURITY_MODEL.md](docs/MATURITY_MODEL.md)** y el formato de evidencia en **[docs/EVIDENCE_GUIDE.md](docs/EVIDENCE_GUIDE.md)**.
+> Los 31 agentes declaran `IMPLEMENTED`. Eso demuestra **integridad del paquete**, no adopción productiva. Los criterios de promoción están en **[docs/MATURITY_MODEL.md](docs/MATURITY_MODEL.md)** y el formato de evidencia en **[docs/EVIDENCE_GUIDE.md](docs/EVIDENCE_GUIDE.md)**.
 
 ---
 
@@ -1009,7 +1136,7 @@ O paso a paso:
 ruff check .
 operational-agents sync --check     # sin drift respecto del catálogo
 operational-agents validate         # integridad de los paquetes
-operational-agents eval --all       # 84 evaluaciones deterministas
+operational-agents eval --all       # 93 evaluaciones deterministas
 operational-agents capabilities     # resolución de capacidades por runtime
 python -m unittest discover -s tests -v
 ```
@@ -1094,9 +1221,11 @@ Resumen — versión completa con no-objetivos en [ROADMAP.md](ROADMAP.md). Las 
 
 **Posterior a v0.3.0 · ✅ en `main`** — 🧐 documentación desde cero, auditoría y corrección de contenidos, verificación independiente y derechos de datos; el catálogo pasa de 23 a 28.
 
+**Posterior a v0.3.0 · ✅ en `main`** — 🧳 búsqueda de trabajo con un coordinador y dos especialistas, sin manejo de credenciales; el catálogo pasa de 28 a 31.
+
 **v0.4.0 · uso real y evidencia:**
 
-- [ ] 🧪 Ejecutar cada agente sobre una tarea real controlada *(progreso: 0/28)*
+- [ ] 🧪 Ejecutar cada agente sobre una tarea real controlada *(progreso: 0/31)*
 - [ ] 📂 Incorporar casos sanitizados y promover solo los que cumplan `OPERATIONAL_LOCAL`
 - [ ] 📊 Métricas de éxito, duración, costo, intervención humana y retrabajo
 - [ ] 🎯 Evaluaciones model-graded versionadas por runtime y modelo

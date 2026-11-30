@@ -52,6 +52,9 @@
 | [`content-correction-agent`](../agents/content-correction-agent/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
 | [`independent-verification-agent`](../agents/independent-verification-agent/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
 | [`data-rights-audit-agent`](../agents/data-rights-audit-agent/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`job-search-coordinator`](../agents/job-search-coordinator/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`candidate-profile-agent`](../agents/candidate-profile-agent/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`job-application-agent`](../agents/job-application-agent/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
 
 ## Runtimes
 
@@ -109,7 +112,7 @@ Prepara el paquete portable y las verificaciones; la ejecución la realiza una p
 
 Un `DEGRADED` no es un fallo: es una capacidad disponible con condiciones que el adaptador declara por escrito.
 
-- `manual` — 28 de 28 agentes, por: `filesystem.find`, `filesystem.read`, `filesystem.search`, `filesystem.write`, `network.fetch`, `orchestration.delegate`, `shell.execute`
+- `manual` — 31 de 31 agentes, por: `filesystem.find`, `filesystem.read`, `filesystem.search`, `filesystem.write`, `network.fetch`, `orchestration.delegate`, `shell.execute`
 
 ## Capacidades ofrecidas y denegadas por contrato
 
@@ -145,6 +148,9 @@ Acceso no es autorización: estas capacidades existen en el runtime y el agente 
 | `content-correction-agent` | `knowledge.skill`, `network.fetch`, `orchestration.delegate` | `network.fetch`, `orchestration.delegate` |
 | `independent-verification-agent` | `filesystem.write`, `knowledge.skill`, `orchestration.delegate` | `filesystem.write`, `orchestration.delegate` |
 | `data-rights-audit-agent` | `filesystem.write`, `knowledge.skill`, `orchestration.delegate` | `filesystem.write`, `orchestration.delegate` |
+| `job-search-coordinator` | `filesystem.write`, `knowledge.skill`, `network.fetch`, `shell.execute` | `filesystem.write`, `network.fetch`, `shell.execute` |
+| `candidate-profile-agent` | `knowledge.skill`, `orchestration.delegate`, `shell.execute` | `orchestration.delegate`, `shell.execute` |
+| `job-application-agent` | `knowledge.skill`, `orchestration.delegate`, `shell.execute` | `orchestration.delegate`, `shell.execute` |
 
 ## Reproducirlo
 

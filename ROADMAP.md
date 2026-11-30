@@ -52,6 +52,13 @@ El contrato deja de estar atado a un único ejecutor, sin que ninguna modalidad 
 - [x] Verificación en un contexto distinto del que escribió.
 - [x] Auditoría de licencias, texto de terceros y datos personales, sin asesoría legal.
 
+## Búsqueda de trabajo — contratos implementados ✅ · posterior a v0.3
+
+- [x] Coordinador que delega perfil, postulaciones y segunda lectura.
+- [x] Datos pedidos una vez y reutilizados desde una carpeta privada.
+- [x] Reportes por postulación, por portal y por fecha desde un único registro.
+- [x] Credenciales, CAPTCHA y envío fuera de los agentes.
+
 ## v0.4 — uso real y evidencia
 
 El salto que de verdad importa: hoy ningún agente ha demostrado resolver una misión real.

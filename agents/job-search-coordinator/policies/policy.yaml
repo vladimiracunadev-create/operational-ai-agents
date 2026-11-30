@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "job-search-coordinator",
+  "risk": "high",
+  "permission_mode": "default",
+  "read_first": true,
+  "write_allowed": false,
+  "publish_allowed_without_human": false,
+  "destructive_allowed_without_human": false,
+  "credential_handling_allowed": false,
+  "captcha_solving_allowed": false,
+  "application_submit_allowed": false,
+  "personal_data_in_repository_allowed": false,
+  "approval_points": [
+    "scope_expansion",
+    "profile_confirmation",
+    "personal_data_disclosure",
+    "application_submission"
+  ],
+  "evidence_required": true,
+  "secret_logging": "forbidden"
+}

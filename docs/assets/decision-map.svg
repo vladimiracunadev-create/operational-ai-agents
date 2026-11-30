@@ -1,9 +1,9 @@
 <!-- Generado por `operational-agents sync`. Edita decision_map.py o el catálogo, no este archivo. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="670" viewBox="0 0 900 670" role="img" aria-labelledby="titulo descripcion">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="742" viewBox="0 0 900 742" role="img" aria-labelledby="titulo descripcion">
 <title id="titulo">¿Cuál necesito?</title>
-<desc id="descripcion">Los 28 agentes del catálogo agrupados por la situación que atienden.</desc>
+<desc id="descripcion">Los 31 agentes del catálogo agrupados por la situación que atienden.</desc>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}.title{font-size:18px;font-weight:700}.header{font-size:14px;font-weight:700;fill:#ffffff}.need{font-size:13.5px;font-weight:600}.id{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;font-size:11px;fill:#57606a}.icon{font-size:16px}.new{font-size:9.5px;font-weight:700;letter-spacing:.3px;fill:#ffffff}</style>
-<rect width="900" height="670" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<rect width="900" height="742" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
 <text x="16" y="29" class="title">¿Qué tienes delante?</text>
 <rect x="12" y="44" width="284" height="266" rx="8" fill="#ffffff" stroke="#1f6feb"/>
 <path d="M12 78V52a8 8 0 0 1 8-8H288a8 8 0 0 1 8 8V78Z" fill="#1f6feb"/>
@@ -48,6 +48,16 @@
 <text x="22" y="508" class="icon">👤</text>
 <text x="50" y="500" class="need">Un perfil profesional</text>
 <text x="50" y="516" class="id">professional-profile-agent</text>
+<rect x="12" y="540" width="284" height="122" rx="8" fill="#ffffff" stroke="#cf222e"/>
+<path d="M12 574V548a8 8 0 0 1 8-8H288a8 8 0 0 1 8 8V574Z" fill="#cf222e"/>
+<text x="24" y="562" class="header">Algo que falló</text>
+<text x="22" y="600" class="icon">🩺</text>
+<text x="50" y="592" class="need">Un incidente sin causa clara</text>
+<text x="50" y="608" class="id">incident-root-cause-agent</text>
+<path d="M24 616H284" stroke="#eaeef2"/>
+<text x="22" y="642" class="icon">🛡️</text>
+<text x="50" y="634" class="need">Hallazgos de seguridad</text>
+<text x="50" y="650" class="id">security-remediation-agent</text>
 <rect x="308" y="44" width="284" height="278" rx="8" fill="#ffffff" stroke="#0a7d83"/>
 <path d="M308 78V52a8 8 0 0 1 8-8H584a8 8 0 0 1 8 8V78Z" fill="#0a7d83"/>
 <text x="320" y="66" class="header">Contenidos y datos</text>
@@ -78,26 +88,29 @@
 <text x="346" y="292" class="id">data-rights-audit-agent</text>
 <rect x="346" y="298" width="122" height="14" rx="7" fill="#1a7f37"/>
 <text x="354" y="308" class="new">NUEVO · 2026-11-30</text>
-<rect x="308" y="334" width="284" height="122" rx="8" fill="#ffffff" stroke="#1a7f37"/>
-<path d="M308 368V342a8 8 0 0 1 8-8H584a8 8 0 0 1 8 8V368Z" fill="#1a7f37"/>
-<text x="320" y="356" class="header">Formación</text>
-<text x="318" y="394" class="icon">🎓</text>
-<text x="346" y="386" class="need">El curso todavía no existe</text>
-<text x="346" y="402" class="id">learning-program-architect</text>
-<path d="M320 410H580" stroke="#eaeef2"/>
-<text x="318" y="436" class="icon">📡</text>
-<text x="346" y="428" class="need">El curso existe y envejeció</text>
-<text x="346" y="444" class="id">curriculum-evolution-agent</text>
-<rect x="308" y="468" width="284" height="122" rx="8" fill="#ffffff" stroke="#cf222e"/>
-<path d="M308 502V476a8 8 0 0 1 8-8H584a8 8 0 0 1 8 8V502Z" fill="#cf222e"/>
-<text x="320" y="490" class="header">Algo que falló</text>
-<text x="318" y="528" class="icon">🩺</text>
-<text x="346" y="520" class="need">Un incidente sin causa clara</text>
-<text x="346" y="536" class="id">incident-root-cause-agent</text>
-<path d="M320 544H580" stroke="#eaeef2"/>
-<text x="318" y="570" class="icon">🛡️</text>
-<text x="346" y="562" class="need">Hallazgos de seguridad</text>
-<text x="346" y="578" class="id">security-remediation-agent</text>
+<rect x="308" y="334" width="284" height="218" rx="8" fill="#ffffff" stroke="#bf3989"/>
+<path d="M308 368V342a8 8 0 0 1 8-8H584a8 8 0 0 1 8 8V368Z" fill="#bf3989"/>
+<text x="320" y="356" class="header">Búsqueda de trabajo</text>
+<rect x="312" y="370" width="276" height="56" rx="6" fill="#dafbe1"/>
+<text x="318" y="394" class="icon">🧳</text>
+<text x="346" y="386" class="need">Que lleven toda mi búsqueda</text>
+<text x="346" y="402" class="id">job-search-coordinator</text>
+<rect x="346" y="408" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="354" y="418" class="new">NUEVO · 2026-11-30</text>
+<rect x="312" y="430" width="276" height="56" rx="6" fill="#dafbe1"/>
+<path d="M320 428H580" stroke="#eaeef2"/>
+<text x="318" y="454" class="icon">🎯</text>
+<text x="346" y="446" class="need">Definir qué trabajo buscar</text>
+<text x="346" y="462" class="id">candidate-profile-agent</text>
+<rect x="346" y="468" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="354" y="478" class="new">NUEVO · 2026-11-30</text>
+<rect x="312" y="490" width="276" height="56" rx="6" fill="#dafbe1"/>
+<path d="M320 488H580" stroke="#eaeef2"/>
+<text x="318" y="514" class="icon">📮</text>
+<text x="346" y="506" class="need">Evaluar ofertas y postular</text>
+<text x="346" y="522" class="id">job-application-agent</text>
+<rect x="346" y="528" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="354" y="538" class="new">NUEVO · 2026-11-30</text>
 <rect x="604" y="44" width="284" height="458" rx="8" fill="#ffffff" stroke="#9a6700"/>
 <path d="M604 78V52a8 8 0 0 1 8-8H880a8 8 0 0 1 8 8V78Z" fill="#9a6700"/>
 <text x="616" y="66" class="header">Supervisión financiera</text>
@@ -140,8 +153,18 @@
 <text x="614" y="482" class="icon">📊</text>
 <text x="642" y="474" class="need">Explicarlo a quien decide</text>
 <text x="642" y="490" class="id">executive-reporting-agent</text>
-<rect x="12" y="602" width="876" height="56" rx="8" fill="#ffffff" stroke="#57606a" stroke-dasharray="5 4"/>
-<text x="26" y="637" class="icon">🎛️</text>
-<text x="56" y="626" class="need">¿Necesitas varios especialistas de código, release o contenidos? Este los coordina</text>
-<text x="56" y="645" class="id">repository-maintenance-coordinator</text>
+<rect x="604" y="514" width="284" height="122" rx="8" fill="#ffffff" stroke="#1a7f37"/>
+<path d="M604 548V522a8 8 0 0 1 8-8H880a8 8 0 0 1 8 8V548Z" fill="#1a7f37"/>
+<text x="616" y="536" class="header">Formación</text>
+<text x="614" y="574" class="icon">🎓</text>
+<text x="642" y="566" class="need">El curso todavía no existe</text>
+<text x="642" y="582" class="id">learning-program-architect</text>
+<path d="M616 590H876" stroke="#eaeef2"/>
+<text x="614" y="616" class="icon">📡</text>
+<text x="642" y="608" class="need">El curso existe y envejeció</text>
+<text x="642" y="624" class="id">curriculum-evolution-agent</text>
+<rect x="12" y="674" width="876" height="56" rx="8" fill="#ffffff" stroke="#57606a" stroke-dasharray="5 4"/>
+<text x="26" y="709" class="icon">🎛️</text>
+<text x="56" y="698" class="need">¿Necesitas varios especialistas de código, release o contenidos? Este los coordina</text>
+<text x="56" y="717" class="id">repository-maintenance-coordinator</text>
 </svg>
