@@ -42,6 +42,12 @@ def matrix(catalog: dict[str, Any], registry: RuntimeRegistry | None = None) -> 
     }
 
 
+def _new_badge(added: str | None) -> str:
+    if not added:
+        return ""
+    return f" ![nuevo](https://img.shields.io/badge/nuevo-{added.replace('-', '--')}-1a7f37)"
+
+
 def render_compatibility_matrix(catalog: dict[str, Any], registry: RuntimeRegistry | None = None) -> str:
     """Documento generado. Editarlo a mano hace fallar `sync --check`."""
     registry = registry or default_registry(with_plugins=False)
@@ -50,8 +56,9 @@ def render_compatibility_matrix(catalog: dict[str, Any], registry: RuntimeRegist
 
     cabecera = "| Agente | " + " | ".join(runtime.descriptor.id for runtime in runtimes) + " |"
     separador = "|---|" + "|".join([":-:"] * len(runtimes)) + "|"
+    added = {agent["id"]: agent.get("added") for agent in catalog["agents"]}
     filas = [
-        f"| [`{agent_id}`](../agents/{agent_id}/README.md) | "
+        f"| [`{agent_id}`](../agents/{agent_id}/README.md){_new_badge(added.get(agent_id))} | "
         + " | ".join(STATUS_ICON[resueltas[agent_id][runtime.descriptor.id].status] for runtime in runtimes)
         + " |"
         for agent_id in resueltas

@@ -15,7 +15,7 @@ Trabajadores digitales que reciben una **misión completa** — ingeniería, pro
 [![Platforms](https://img.shields.io/badge/platforms-linux%20%7C%20macOS%20%7C%20windows-555?logo=linux&logoColor=white)](#-instalación)
 [![CI](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/vladimiracunadev-create/operational-ai-agents/actions/workflows/codeql.yml)
-[![Tests](https://img.shields.io/badge/tests-84-brightgreen?logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/tests-85-brightgreen?logo=pytest&logoColor=white)](tests/)
 [![Evals](https://img.shields.io/badge/evals_deterministas-84-2da44e)](docs/EVALUATION.md)
 [![Maturity](https://img.shields.io/badge/madurez-IMPLEMENTED-1f6feb)](docs/MATURITY_MODEL.md)
 [![Supply chain](https://img.shields.io/badge/supply%20chain-0%20deps%20%C2%B7%20SHA%20pinned-2da44e?logo=shieldsdotio&logoColor=white)](SECURITY.md)
@@ -370,7 +370,7 @@ Reconcilia documentación, arquitectura, ejemplos y métricas con las fuentes de
 
 <sub>9 fases · default · worktree</sub>
 
-![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700)
+![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37)
 
 </td>
 <td>
@@ -589,7 +589,7 @@ Revisan material formativo y datasets separando a quien escribe de quien verific
 
 <sub>8 fases · plan · solo lectura</sub>
 
-![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700)
+![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37)
 
 </td>
 <td>
@@ -617,7 +617,7 @@ Audita la calidad de contenidos formativos sin modificarlos y entrega defectos c
 
 <sub>10 fases · default · worktree</sub>
 
-![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700)
+![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37)
 
 </td>
 <td>
@@ -645,7 +645,7 @@ Redacta correcciones para defectos ya identificados y aplica en la fuente solo l
 
 <sub>8 fases · plan · solo lectura</sub>
 
-![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700)
+![riesgo](https://img.shields.io/badge/riesgo-medio-bf8700) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37)
 
 </td>
 <td>
@@ -673,7 +673,7 @@ Hace la segunda lectura de un trabajo escrito en otro contexto: resuelve antes d
 
 <sub>9 fases · plan · solo lectura</sub>
 
-![riesgo](https://img.shields.io/badge/riesgo-alto-cf222e)
+![riesgo](https://img.shields.io/badge/riesgo-alto-cf222e) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37)
 
 </td>
 <td>

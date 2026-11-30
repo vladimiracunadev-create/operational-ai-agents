@@ -29,7 +29,7 @@ Un solapamiento parcial no descalifica la propuesta, pero el PR debe explicar **
 ## Flujo
 
 1. **Esbozar** — `operational-agents scaffold mi-agente --name "Mi Agente"` crea un borrador no catalogado.
-2. **Registrar** — añade la entrada canónica en `catalog/agents.yaml`.
+2. **Registrar** — añade la entrada canónica en `catalog/agents.yaml`, con `added` y la fecha de alta; añade la misma marca a su fila del README.
 3. **Escribir a mano** lo que no se genera: `policies/policy.yaml`, los dos schemas y al menos tres evaluaciones.
 4. **Generar** — declara a qué situación responde en `src/operational_agents/decision_map.py` y ejecuta `operational-agents sync`.
 5. **Verificar** — `make check` o la secuencia completa de abajo.

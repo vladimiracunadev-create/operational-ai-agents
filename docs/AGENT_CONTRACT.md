@@ -28,6 +28,7 @@ Un agente **no** es un prompt largo ni un archivo de instrucciones. Es un **cont
 | `name` | nombre legible |
 | `icon` | emoji de la ficha |
 | `version` | versión del contrato del agente, independiente de la del repositorio |
+| `added` | *(opcional)* fecha de alta `AAAA-MM-DD`; mientras esté, el agente se marca como nuevo en el mapa, la ficha, la matriz de compatibilidad y la landing |
 | `category` | dominio de trabajo |
 | `risk` | riesgo declarado de la misión; se muestra en las fichas y en la landing |
 | `color` | color en el runtime |

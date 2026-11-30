@@ -3,6 +3,7 @@
   "name": "Independent Verification Agent",
   "icon": "🧐",
   "version": "0.1.0",
+  "added": "2026-11-30",
   "status": "IMPLEMENTED",
   "category": "content-quality",
   "risk": "medium",

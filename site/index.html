@@ -135,6 +135,7 @@ td.num{text-align:right;font-family:var(--mono);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0}
 .chip{font-size:.74rem;padding:.22rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .chip code{color:inherit}
+.chip--new{color:#fff;background:#1a7f37;border-color:#1a7f37;font-weight:700}
 .chip--risk-low{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
 .chip--risk-medium{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
 .chip--risk-high{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
@@ -209,7 +210,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
   <div class="stats">
     <div class="stat"><b>28</b><span>agentes con contrato</span></div>
     <div class="stat"><b>84</b><span>evaluaciones deterministas</span></div>
-    <div class="stat"><b>84</b><span>pruebas automatizadas</span></div>
+    <div class="stat"><b>85</b><span>pruebas automatizadas</span></div>
     <div class="stat"><b>2</b><span>runtimes con adaptador</span></div>
     <div class="stat"><b>0</b><span>dependencias externas</span></div>
   </div>
@@ -1033,6 +1034,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
           <p class="card__mission">Documenta desde cero un repositorio ajeno o sin documentar, con cada afirmación anclada a evidencia leída y sus límites declarados.</p>
           <p class="card__ask">Le escribes: <q>Documenta este repositorio para que alguien nuevo pueda entenderlo y modificarlo.</q></p>
           <ul class="chips">
+            <li class="chip chip--new">Nuevo · 2026-11-30</li>
             <li class="chip chip--risk-medium">riesgo medio</li>
             <li class="chip">permisos <code>default</code></li>
             <li class="chip">documentation-engineering</li>
@@ -1065,6 +1067,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
           <p class="card__mission">Audita la calidad de contenidos formativos sin modificarlos y entrega defectos citados, clasificados, con certeza y cobertura declarada.</p>
           <p class="card__ask">Le escribes: <q>Audita las lecciones del primer módulo y muéstrame qué está mal, sin corregir nada.</q></p>
           <ul class="chips">
+            <li class="chip chip--new">Nuevo · 2026-11-30</li>
             <li class="chip chip--risk-medium">riesgo medio</li>
             <li class="chip">permisos <code>plan</code></li>
             <li class="chip">content-quality</li>
@@ -1097,6 +1100,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
           <p class="card__mission">Redacta correcciones para defectos ya identificados y aplica en la fuente solo las aprobadas, con cambio mínimo y cada diferencia explicada.</p>
           <p class="card__ask">Le escribes: <q>Corrige los hallazgos aprobados sin romper la generación del curso.</q></p>
           <ul class="chips">
+            <li class="chip chip--new">Nuevo · 2026-11-30</li>
             <li class="chip chip--risk-medium">riesgo medio</li>
             <li class="chip">permisos <code>default</code></li>
             <li class="chip">content-quality</li>
@@ -1129,6 +1133,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
           <p class="card__mission">Hace la segunda lectura de un trabajo escrito en otro contexto: resuelve antes de comparar, contrasta con la fuente y emite un veredicto por pieza.</p>
           <p class="card__ask">Le escribes: <q>Haz la segunda lectura de estos registros antes de que los publique.</q></p>
           <ul class="chips">
+            <li class="chip chip--new">Nuevo · 2026-11-30</li>
             <li class="chip chip--risk-medium">riesgo medio</li>
             <li class="chip">permisos <code>plan</code></li>
             <li class="chip">content-quality</li>
@@ -1161,6 +1166,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;color:var(--mute
           <p class="card__mission">Audita licencias, texto de terceros y datos personales de un dataset o corpus antes de publicarlo o entrenar con él. No da asesoría legal.</p>
           <p class="card__ask">Le escribes: <q>Dime si puedo publicar y entrenar comercialmente con este dataset.</q></p>
           <ul class="chips">
+            <li class="chip chip--new">Nuevo · 2026-11-30</li>
             <li class="chip chip--risk-high">riesgo alto</li>
             <li class="chip">permisos <code>plan</code></li>
             <li class="chip">data-governance</li>

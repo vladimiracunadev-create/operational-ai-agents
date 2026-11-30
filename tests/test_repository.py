@@ -156,6 +156,19 @@ class RepositoryTests(unittest.TestCase):
         for aid in self.agents:
             self.assertIn(f">{aid}</text>", svg, aid)
 
+    def test_new_agents_show_their_date(self):
+        """La marca «nuevo» sale del catálogo: ni falta ni sobra en ninguna vista."""
+        new = {aid: a["added"] for aid, a in self.agents.items() if "added" in a}
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        svg = (ROOT / "docs" / "assets" / "decision-map.svg").read_text(encoding="utf-8")
+        self.assertEqual(len(new), readme.count("![nuevo]("))
+        self.assertEqual(len(new), svg.count(">NUEVO · "))
+        matrix = (ROOT / "docs" / "COMPATIBILITY_MATRIX.md").read_text(encoding="utf-8")
+        self.assertEqual(len(new), matrix.count("![nuevo]("))
+        for aid, added in new.items():
+            row = readme.split(f"[{aid}](agents/{aid}/README.md)", 1)[1].split("</td>", 1)[0]
+            self.assertIn(f"badge/nuevo-{added.replace('-', '--')}-", row, aid)
+
     def test_ids_unique_and_valid(self):
         ids = list(self.agents)
         self.assertEqual(len(ids), len(set(ids)))

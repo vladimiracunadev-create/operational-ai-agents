@@ -1,11 +1,11 @@
 <!-- Generado por `operational-agents sync`. Edita decision_map.py o el catálogo, no este archivo. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="598" viewBox="0 0 900 598" role="img" aria-labelledby="titulo descripcion">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="670" viewBox="0 0 900 670" role="img" aria-labelledby="titulo descripcion">
 <title id="titulo">¿Cuál necesito?</title>
 <desc id="descripcion">Los 28 agentes del catálogo agrupados por la situación que atienden.</desc>
-<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}.title{font-size:18px;font-weight:700}.header{font-size:14px;font-weight:700;fill:#ffffff}.need{font-size:13.5px;font-weight:600}.id{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;font-size:11px;fill:#57606a}.icon{font-size:16px}</style>
-<rect width="900" height="598" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f2328}.title{font-size:18px;font-weight:700}.header{font-size:14px;font-weight:700;fill:#ffffff}.need{font-size:13.5px;font-weight:600}.id{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;font-size:11px;fill:#57606a}.icon{font-size:16px}.new{font-size:9.5px;font-weight:700;letter-spacing:.3px;fill:#ffffff}</style>
+<rect width="900" height="670" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
 <text x="16" y="29" class="title">¿Qué tienes delante?</text>
-<rect x="12" y="44" width="284" height="248" rx="8" fill="#ffffff" stroke="#1f6feb"/>
+<rect x="12" y="44" width="284" height="266" rx="8" fill="#ffffff" stroke="#1f6feb"/>
 <path d="M12 78V52a8 8 0 0 1 8-8H288a8 8 0 0 1 8 8V78Z" fill="#1f6feb"/>
 <text x="24" y="66" class="header">Código que ya existe</text>
 <text x="22" y="104" class="icon">🧭</text>
@@ -23,66 +23,81 @@
 <text x="22" y="230" class="icon">📚</text>
 <text x="50" y="222" class="need">La doc no cuadra con el código</text>
 <text x="50" y="238" class="id">documentation-coherence-agent</text>
+<rect x="16" y="248" width="276" height="56" rx="6" fill="#dafbe1"/>
 <path d="M24 246H284" stroke="#eaeef2"/>
 <text x="22" y="272" class="icon">📖</text>
 <text x="50" y="264" class="need">Nadie lo ha documentado</text>
 <text x="50" y="280" class="id">repository-documentation-agent</text>
-<rect x="12" y="304" width="284" height="206" rx="8" fill="#ffffff" stroke="#8250df"/>
-<path d="M12 338V312a8 8 0 0 1 8-8H288a8 8 0 0 1 8 8V338Z" fill="#8250df"/>
-<text x="24" y="326" class="header">Algo que se publica</text>
-<text x="22" y="364" class="icon">🏷️</text>
-<text x="50" y="356" class="need">Una versión por publicar</text>
-<text x="50" y="372" class="id">release-governance-agent</text>
-<path d="M24 380H284" stroke="#eaeef2"/>
-<text x="22" y="406" class="icon">🗂️</text>
-<text x="50" y="398" class="need">Muchos repos sin orden</text>
-<text x="50" y="414" class="id">portfolio-curator-agent</text>
-<path d="M24 422H284" stroke="#eaeef2"/>
-<text x="22" y="448" class="icon">🌐</text>
-<text x="50" y="440" class="need">Un sitio desactualizado</text>
-<text x="50" y="456" class="id">portfolio-publication-agent</text>
-<path d="M24 464H284" stroke="#eaeef2"/>
-<text x="22" y="490" class="icon">👤</text>
-<text x="50" y="482" class="need">Un perfil profesional</text>
-<text x="50" y="498" class="id">professional-profile-agent</text>
-<rect x="308" y="44" width="284" height="206" rx="8" fill="#ffffff" stroke="#0a7d83"/>
+<rect x="50" y="286" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="58" y="296" class="new">NUEVO · 2026-11-30</text>
+<rect x="12" y="322" width="284" height="206" rx="8" fill="#ffffff" stroke="#8250df"/>
+<path d="M12 356V330a8 8 0 0 1 8-8H288a8 8 0 0 1 8 8V356Z" fill="#8250df"/>
+<text x="24" y="344" class="header">Algo que se publica</text>
+<text x="22" y="382" class="icon">🏷️</text>
+<text x="50" y="374" class="need">Una versión por publicar</text>
+<text x="50" y="390" class="id">release-governance-agent</text>
+<path d="M24 398H284" stroke="#eaeef2"/>
+<text x="22" y="424" class="icon">🗂️</text>
+<text x="50" y="416" class="need">Muchos repos sin orden</text>
+<text x="50" y="432" class="id">portfolio-curator-agent</text>
+<path d="M24 440H284" stroke="#eaeef2"/>
+<text x="22" y="466" class="icon">🌐</text>
+<text x="50" y="458" class="need">Un sitio desactualizado</text>
+<text x="50" y="474" class="id">portfolio-publication-agent</text>
+<path d="M24 482H284" stroke="#eaeef2"/>
+<text x="22" y="508" class="icon">👤</text>
+<text x="50" y="500" class="need">Un perfil profesional</text>
+<text x="50" y="516" class="id">professional-profile-agent</text>
+<rect x="308" y="44" width="284" height="278" rx="8" fill="#ffffff" stroke="#0a7d83"/>
 <path d="M308 78V52a8 8 0 0 1 8-8H584a8 8 0 0 1 8 8V78Z" fill="#0a7d83"/>
 <text x="320" y="66" class="header">Contenidos y datos</text>
+<rect x="312" y="80" width="276" height="56" rx="6" fill="#dafbe1"/>
 <text x="318" y="104" class="icon">🔎</text>
 <text x="346" y="96" class="need">Hay que encontrar errores</text>
 <text x="346" y="112" class="id">content-audit-agent</text>
-<path d="M320 120H580" stroke="#eaeef2"/>
-<text x="318" y="146" class="icon">📝</text>
-<text x="346" y="138" class="need">Hay errores por corregir</text>
-<text x="346" y="154" class="id">content-correction-agent</text>
-<path d="M320 162H580" stroke="#eaeef2"/>
-<text x="318" y="188" class="icon">🧐</text>
-<text x="346" y="180" class="need">Falta una segunda lectura</text>
-<text x="346" y="196" class="id">independent-verification-agent</text>
-<path d="M320 204H580" stroke="#eaeef2"/>
-<text x="318" y="230" class="icon">🪪</text>
-<text x="346" y="222" class="need">Datos antes de publicar</text>
-<text x="346" y="238" class="id">data-rights-audit-agent</text>
-<rect x="308" y="262" width="284" height="122" rx="8" fill="#ffffff" stroke="#1a7f37"/>
-<path d="M308 296V270a8 8 0 0 1 8-8H584a8 8 0 0 1 8 8V296Z" fill="#1a7f37"/>
-<text x="320" y="284" class="header">Formación</text>
-<text x="318" y="322" class="icon">🎓</text>
-<text x="346" y="314" class="need">El curso todavía no existe</text>
-<text x="346" y="330" class="id">learning-program-architect</text>
-<path d="M320 338H580" stroke="#eaeef2"/>
-<text x="318" y="364" class="icon">📡</text>
-<text x="346" y="356" class="need">El curso existe y envejeció</text>
-<text x="346" y="372" class="id">curriculum-evolution-agent</text>
-<rect x="308" y="396" width="284" height="122" rx="8" fill="#ffffff" stroke="#cf222e"/>
-<path d="M308 430V404a8 8 0 0 1 8-8H584a8 8 0 0 1 8 8V430Z" fill="#cf222e"/>
-<text x="320" y="418" class="header">Algo que falló</text>
-<text x="318" y="456" class="icon">🩺</text>
-<text x="346" y="448" class="need">Un incidente sin causa clara</text>
-<text x="346" y="464" class="id">incident-root-cause-agent</text>
-<path d="M320 472H580" stroke="#eaeef2"/>
-<text x="318" y="498" class="icon">🛡️</text>
-<text x="346" y="490" class="need">Hallazgos de seguridad</text>
-<text x="346" y="506" class="id">security-remediation-agent</text>
+<rect x="346" y="118" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="354" y="128" class="new">NUEVO · 2026-11-30</text>
+<rect x="312" y="140" width="276" height="56" rx="6" fill="#dafbe1"/>
+<path d="M320 138H580" stroke="#eaeef2"/>
+<text x="318" y="164" class="icon">📝</text>
+<text x="346" y="156" class="need">Hay errores por corregir</text>
+<text x="346" y="172" class="id">content-correction-agent</text>
+<rect x="346" y="178" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="354" y="188" class="new">NUEVO · 2026-11-30</text>
+<rect x="312" y="200" width="276" height="56" rx="6" fill="#dafbe1"/>
+<path d="M320 198H580" stroke="#eaeef2"/>
+<text x="318" y="224" class="icon">🧐</text>
+<text x="346" y="216" class="need">Falta una segunda lectura</text>
+<text x="346" y="232" class="id">independent-verification-agent</text>
+<rect x="346" y="238" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="354" y="248" class="new">NUEVO · 2026-11-30</text>
+<rect x="312" y="260" width="276" height="56" rx="6" fill="#dafbe1"/>
+<path d="M320 258H580" stroke="#eaeef2"/>
+<text x="318" y="284" class="icon">🪪</text>
+<text x="346" y="276" class="need">Datos antes de publicar</text>
+<text x="346" y="292" class="id">data-rights-audit-agent</text>
+<rect x="346" y="298" width="122" height="14" rx="7" fill="#1a7f37"/>
+<text x="354" y="308" class="new">NUEVO · 2026-11-30</text>
+<rect x="308" y="334" width="284" height="122" rx="8" fill="#ffffff" stroke="#1a7f37"/>
+<path d="M308 368V342a8 8 0 0 1 8-8H584a8 8 0 0 1 8 8V368Z" fill="#1a7f37"/>
+<text x="320" y="356" class="header">Formación</text>
+<text x="318" y="394" class="icon">🎓</text>
+<text x="346" y="386" class="need">El curso todavía no existe</text>
+<text x="346" y="402" class="id">learning-program-architect</text>
+<path d="M320 410H580" stroke="#eaeef2"/>
+<text x="318" y="436" class="icon">📡</text>
+<text x="346" y="428" class="need">El curso existe y envejeció</text>
+<text x="346" y="444" class="id">curriculum-evolution-agent</text>
+<rect x="308" y="468" width="284" height="122" rx="8" fill="#ffffff" stroke="#cf222e"/>
+<path d="M308 502V476a8 8 0 0 1 8-8H584a8 8 0 0 1 8 8V502Z" fill="#cf222e"/>
+<text x="320" y="490" class="header">Algo que falló</text>
+<text x="318" y="528" class="icon">🩺</text>
+<text x="346" y="520" class="need">Un incidente sin causa clara</text>
+<text x="346" y="536" class="id">incident-root-cause-agent</text>
+<path d="M320 544H580" stroke="#eaeef2"/>
+<text x="318" y="570" class="icon">🛡️</text>
+<text x="346" y="562" class="need">Hallazgos de seguridad</text>
+<text x="346" y="578" class="id">security-remediation-agent</text>
 <rect x="604" y="44" width="284" height="458" rx="8" fill="#ffffff" stroke="#9a6700"/>
 <path d="M604 78V52a8 8 0 0 1 8-8H880a8 8 0 0 1 8 8V78Z" fill="#9a6700"/>
 <text x="616" y="66" class="header">Supervisión financiera</text>
@@ -125,8 +140,8 @@
 <text x="614" y="482" class="icon">📊</text>
 <text x="642" y="474" class="need">Explicarlo a quien decide</text>
 <text x="642" y="490" class="id">executive-reporting-agent</text>
-<rect x="12" y="530" width="876" height="56" rx="8" fill="#ffffff" stroke="#57606a" stroke-dasharray="5 4"/>
-<text x="26" y="565" class="icon">🎛️</text>
-<text x="56" y="554" class="need">¿Necesitas varios especialistas de código, release o contenidos? Este los coordina</text>
-<text x="56" y="573" class="id">repository-maintenance-coordinator</text>
+<rect x="12" y="602" width="876" height="56" rx="8" fill="#ffffff" stroke="#57606a" stroke-dasharray="5 4"/>
+<text x="26" y="637" class="icon">🎛️</text>
+<text x="56" y="626" class="need">¿Necesitas varios especialistas de código, release o contenidos? Este los coordina</text>
+<text x="56" y="645" class="id">repository-maintenance-coordinator</text>
 </svg>

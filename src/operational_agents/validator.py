@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -62,6 +63,8 @@ def validate(root: Path) -> list[dict[str, str]]:
             if not isinstance(agent[field], list) or not agent[field]:
                 issues.append(_issue("error", aid, f"{field} debe ser una lista no vacía"))
         _check_scenarios(agent, issues)
+        if "added" in agent and not _is_iso_date(agent["added"]):
+            issues.append(_issue("error", aid, "added debe ser una fecha AAAA-MM-DD"))
         write_capable = "Edit" in agent["tools"] or "Write" in agent["tools"]
         if write_capable and agent["permission_mode"] in {"bypassPermissions", "acceptEdits"}:
             issues.append(_issue("error", aid, "Un agente mutante no puede omitir aprobación de permisos"))
@@ -85,6 +88,13 @@ def validate(root: Path) -> list[dict[str, str]]:
     for orphan in sorted(folders - ids):
         issues.append(_issue("warning", orphan, "Carpeta sin entrada en el catálogo"))
     return issues
+
+
+def _is_iso_date(value: Any) -> bool:
+    try:
+        return date.fromisoformat(value).isoformat() == value
+    except (TypeError, ValueError):
+        return False
 
 
 def _check_scenarios(agent: dict[str, Any], issues: list[dict[str, str]]) -> None:

@@ -244,6 +244,8 @@ def render_agent_readme(agent: dict[str, Any]) -> str:
         _badge("version", agent["version"], "8957e5", "../../CHANGELOG.md"),
         _badge("permisos", agent["permission_mode"], "0969da", "../../docs/SECURITY_MODEL.md"),
     ])
+    if "added" in agent:
+        badges += " " + _badge("nuevo", agent["added"], "1a7f37", "../../CHANGELOG.md")
     phase_table = "\n".join(
         f"| {index} | `{phase}` | {agent['phase_details'][phase]} |"
         for index, phase in enumerate(agent["phases"], 1)

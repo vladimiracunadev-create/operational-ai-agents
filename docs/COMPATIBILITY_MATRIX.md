@@ -47,11 +47,11 @@
 | [`compliance-evidence-agent`](../agents/compliance-evidence-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
 | [`executive-reporting-agent`](../agents/executive-reporting-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
 | [`financial-root-cause-agent`](../agents/financial-root-cause-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
-| [`repository-documentation-agent`](../agents/repository-documentation-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
-| [`content-audit-agent`](../agents/content-audit-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
-| [`content-correction-agent`](../agents/content-correction-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
-| [`independent-verification-agent`](../agents/independent-verification-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
-| [`data-rights-audit-agent`](../agents/data-rights-audit-agent/README.md) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`repository-documentation-agent`](../agents/repository-documentation-agent/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`content-audit-agent`](../agents/content-audit-agent/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`content-correction-agent`](../agents/content-correction-agent/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`independent-verification-agent`](../agents/independent-verification-agent/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
+| [`data-rights-audit-agent`](../agents/data-rights-audit-agent/README.md) ![nuevo](https://img.shields.io/badge/nuevo-2026--11--30-1a7f37) | ✅ SUPPORTED | ⚠️ DEGRADED |
 
 ## Runtimes
 

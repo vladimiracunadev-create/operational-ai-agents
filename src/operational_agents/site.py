@@ -48,6 +48,12 @@ def site_stats(root: Path, catalog: dict[str, Any]) -> dict[str, int]:
     return {"agentes": len(catalog["agents"]), "evaluaciones": evals, "pruebas": tests, "runtimes": runtimes}
 
 
+def _new_chip(agent: dict[str, Any]) -> str:
+    if "added" not in agent:
+        return ""
+    return f'            <li class="chip chip--new">Nuevo · {_e(agent["added"])}</li>\n'
+
+
 def _agent_card(agent: dict[str, Any]) -> str:
     phases = "".join(
         f"<li>{_e(phase.replace('-', ' '))}</li>" for phase in agent["phases"]
@@ -77,7 +83,7 @@ def _agent_card(agent: dict[str, Any]) -> str:
           <p class="card__mission">{_e(agent['description'])}</p>
           <p class="card__ask">Le escribes: <q>{_e(agent['scenarios'][0]['ask'])}</q></p>
           <ul class="chips">
-            <li class="chip chip--risk-{_e(agent['risk'])}">{_e(RISK_LABEL.get(agent['risk'], agent['risk']))}</li>
+{_new_chip(agent)}            <li class="chip chip--risk-{_e(agent['risk'])}">{_e(RISK_LABEL.get(agent['risk'], agent['risk']))}</li>
             <li class="chip">permisos <code>{_e(agent['permission_mode'])}</code></li>
             <li class="chip">{_e(agent['category'])}</li>
           </ul>
@@ -245,6 +251,7 @@ td.num{{text-align:right;font-family:var(--mono);font-weight:700}}
 .chips{{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0}}
 .chip{{font-size:.74rem;padding:.22rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}}
 .chip code{{color:inherit}}
+.chip--new{{color:#fff;background:#1a7f37;border-color:#1a7f37;font-weight:700}}
 .chip--risk-low{{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}}
 .chip--risk-medium{{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}}
 .chip--risk-high{{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}}

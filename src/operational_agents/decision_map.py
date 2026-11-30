@@ -69,6 +69,7 @@ COLUMN_WIDTH = (WIDTH - 2 * MARGIN - (len(COLUMNS) - 1) * GAP) // len(COLUMNS)
 TITLE_HEIGHT = 44
 HEADER_HEIGHT = 34
 ROW_HEIGHT = 42
+NEW_ROW_HEIGHT = 60
 BANNER_HEIGHT = 56
 
 STYLE = (
@@ -79,6 +80,7 @@ STYLE = (
     ".need{font-size:13.5px;font-weight:600}"
     ".id{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;font-size:11px;fill:#57606a}"
     ".icon{font-size:16px}"
+    ".new{font-size:9.5px;font-weight:700;letter-spacing:.3px;fill:#ffffff}"
     "</style>"
 )
 
@@ -93,8 +95,12 @@ def _text(x: int, y: int, content: str, css: str) -> str:
     return f'<text x="{x}" y="{y}" class="{css}">{escape(content)}</text>'
 
 
-def _panel_height(rows: list[tuple[str, str]]) -> int:
-    return HEADER_HEIGHT + ROW_HEIGHT * len(rows) + 4
+def _row_height(agent: dict[str, Any]) -> int:
+    return NEW_ROW_HEIGHT if "added" in agent else ROW_HEIGHT
+
+
+def _panel_height(rows: list[tuple[str, str]], agents: dict[str, Any]) -> int:
+    return HEADER_HEIGHT + sum(_row_height(agents[aid]) for aid, _ in rows) + 4
 
 
 def render_decision_map(catalog: dict[str, Any]) -> str:
@@ -109,7 +115,7 @@ def render_decision_map(catalog: dict[str, Any]) -> str:
         )
 
     columns_height = max(
-        sum(_panel_height(rows) for _, _, rows in column) + GAP * (len(column) - 1) for column in COLUMNS
+        sum(_panel_height(rows, agents) for _, _, rows in column) + GAP * (len(column) - 1) for column in COLUMNS
     )
     banner_y = TITLE_HEIGHT + columns_height + GAP
     height = banner_y + BANNER_HEIGHT + MARGIN
@@ -129,7 +135,7 @@ def render_decision_map(catalog: dict[str, Any]) -> str:
         x = MARGIN + index * (COLUMN_WIDTH + GAP)
         y = TITLE_HEIGHT
         for title, color, rows in column:
-            panel = _panel_height(rows)
+            panel = _panel_height(rows, agents)
             parts.append(f'<rect x="{x}" y="{y}" width="{COLUMN_WIDTH}" height="{panel}" rx="8" fill="#ffffff" stroke="{color}"/>')
             parts.append(
                 f'<path d="M{x} {y + HEADER_HEIGHT}V{y + 8}a8 8 0 0 1 8-8H{x + COLUMN_WIDTH - 8}'
@@ -138,12 +144,22 @@ def render_decision_map(catalog: dict[str, Any]) -> str:
             parts.append(_text(x + 12, y + 22, title, "header"))
             row_y = y + HEADER_HEIGHT
             for number, (aid, need) in enumerate(rows):
+                row_height = _row_height(agents[aid])
+                added = agents[aid].get("added")
+                if added:
+                    parts.append(
+                        f'<rect x="{x + 4}" y="{row_y + 2}" width="{COLUMN_WIDTH - 8}" height="{row_height - 4}" '
+                        'rx="6" fill="#dafbe1"/>'
+                    )
                 if number:
                     parts.append(f'<path d="M{x + 12} {row_y}H{x + COLUMN_WIDTH - 12}" stroke="#eaeef2"/>')
                 parts.append(_text(x + 10, row_y + 26, agents[aid]["icon"], "icon"))
                 parts.append(_text(x + 38, row_y + 18, need, "need"))
                 parts.append(_text(x + 38, row_y + 34, aid, "id"))
-                row_y += ROW_HEIGHT
+                if added:
+                    parts.append(f'<rect x="{x + 38}" y="{row_y + 40}" width="122" height="14" rx="7" fill="#1a7f37"/>')
+                    parts.append(_text(x + 46, row_y + 50, f"NUEVO · {added}", "new"))
+                row_y += row_height
             y += panel + GAP
 
     aid, need = CROSS_CUTTING
