@@ -34,7 +34,7 @@ El contrato deja de estar atado a un único ejecutor, sin que ninguna modalidad 
 > [!NOTE]
 > La matriz demuestra que **el contrato encaja**, no que la ejecución cumpla la misión. Eso pertenece al hito siguiente y exige evidencia.
 
-## Control financiero — contratos implementados ✅ · sin publicar
+## Control financiero — contratos implementados ✅ · posterior a v0.3
 
 - [x] Diez especialistas de conciliación, IAM, wallets, blockchain, trading, evidencia, timeline, causa raíz, cumplimiento y reporte ejecutivo.
 - [x] Tools de solo lectura y denegación verificable de claves privadas, acciones financieras y mutación productiva.

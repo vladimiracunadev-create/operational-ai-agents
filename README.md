@@ -951,13 +951,13 @@ Criterios de aceptación completos en **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
 ## 🗺 Roadmap
 
-Resumen — versión completa con no-objetivos en [ROADMAP.md](ROADMAP.md).
+Resumen — versión completa con no-objetivos en [ROADMAP.md](ROADMAP.md). Las versiones marcan hitos del código en `main`: el repositorio no publica releases.
 
-**v0.1.0 · ✅ publicada 2026-08-13** — 🤖 diez agentes con contrato, CI multiplataforma, panel local y landing page.
+**v0.1.0 · ✅ 2026-08-13** — 🤖 diez agentes con contrato, CI multiplataforma, panel local y landing page.
 
-**v0.2.0 · ✅ publicada 2026-08-13** — 📡 `curriculum-evolution-agent` + 🌐 `portfolio-publication-agent`, fases explicadas y revisión completa de la documentación.
+**v0.2.0 · ✅ 2026-08-13** — 📡 `curriculum-evolution-agent` + 🌐 `portfolio-publication-agent`, fases explicadas y revisión completa de la documentación.
 
-**v0.3.0 · ✅ publicada 2026-08-17** — 🔌 capa de runtime y de capacidades: el contrato deja de estar atado a un único ejecutor.
+**v0.3.0 · ✅ 2026-08-17** — 🔌 capa de runtime y de capacidades: el contrato deja de estar atado a un único ejecutor.
 
 - [x] 👤 `professional-profile-agent` — audita un perfil profesional público contra la evidencia y publica solo lo aprobado
 - [x] 📖 `phase_details` — cada fase declara qué ocurre en ella; el validador rechaza una fase sin explicar
@@ -968,7 +968,7 @@ Resumen — versión completa con no-objetivos en [ROADMAP.md](ROADMAP.md).
 - [x] 🧭 [Matriz de compatibilidad](docs/COMPATIBILITY_MATRIX.md) generada desde el código, sin drift posible
 - [x] 📦 Sobre de evidencia portable, comparable entre runtimes
 
-**Sin publicar · ya en `main`** — 💰 diez especialistas de [control financiero](docs/FINANCIAL_CONTROL_AGENTS.md) de solo lectura; el catálogo pasa de 13 a 23.
+**Posterior a v0.3.0 · ✅ en `main`** — 💰 diez especialistas de [control financiero](docs/FINANCIAL_CONTROL_AGENTS.md) de solo lectura; el catálogo pasa de 13 a 23.
 
 **v0.4.0 · uso real y evidencia:**
 

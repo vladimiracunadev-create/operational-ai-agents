@@ -19,8 +19,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ### Corregido
 
 - Afirmaciones desactualizadas tras ampliar el catálogo: la plantilla de propuesta hablaba de diez agentes, la arquitectura de trece contratos y el índice del README de diez invariantes.
-- El roadmap incorpora el hito `v0.2` y ordena el bloque financiero; el README lo declara sin publicar e indexa su documento.
+- El roadmap incorpora el hito `v0.2` y ordena el bloque financiero; el README lo sitúa después de v0.3.0 e indexa su documento.
 - El modelo de seguridad ya no afirma que `scope_expansion` cubra a todos los agentes que pueden ampliar alcance.
+- El roadmap deja de llamar «publicadas» a las versiones: son hitos del código, sin releases.
 - La prueba de conteos revisa también «contratos» y las plantillas de issues.
 - Dos notas de CodeQL en el panel local y en las pruebas.
 
